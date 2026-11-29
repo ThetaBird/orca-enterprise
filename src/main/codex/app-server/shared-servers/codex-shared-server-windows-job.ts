@@ -1,5 +1,5 @@
 import { spawnProcess } from '@orca/process-host'
-import type { spawnCodexAppServerConnection } from '../codex-app-server-connection'
+import type { spawnCodexAppServerConnection } from '../codex-app-server-connection-entrypoints'
 import type { ProviderProcessSpawner } from '../../../provider-process/provider-process-spawn'
 import { readWindowsProcessIdentityTableFresh } from '../../../windows/windows-process-table'
 import { windowsJobObjectApi, type WindowsJobObjectApi } from '../../../windows/windows-job-object'

@@ -358,6 +358,17 @@ if (graphErrors.length > 0) {
   const providerSmoke = runProcessSync({
     program: process.execPath,
     args: [SERVER_OUT_FILE, '--orcad-structured-provider-load-check'],
+    // The query stub stops before spawning Claude; deployment credentials are not build inputs.
+    env: {
+      ...process.env,
+      ORCA_ENTERPRISE_LLM_URL: 'http://127.0.0.1:1/v1',
+      ORCA_ENTERPRISE_LLM_API_KEY: 'build-smoke',
+      ORCA_ENTERPRISE_LLM_MODEL: 'build-smoke',
+      ORCA_ENTERPRISE_LLM_MODELS: 'build-smoke',
+      ORCA_ENTERPRISE_CLAUDE_URL: 'http://127.0.0.1:1',
+      ORCA_ENTERPRISE_CLAUDE_MODEL: 'build-smoke',
+      ORCA_ENTERPRISE_CLAUDE_MODELS: 'build-smoke'
+    },
     timeoutMs: 60_000
   })
   if (providerSmoke.code !== 0 || providerSmoke.timedOut || providerSmoke.outputTruncated) {

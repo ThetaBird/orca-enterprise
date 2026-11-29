@@ -1,7 +1,7 @@
 import {
   spawnCodexAppServerConnection,
   spawnRelayedCodexAppServerConnection
-} from '../../app-server/codex-app-server-connection'
+} from '../../app-server/codex-app-server-connection-entrypoints'
 import { sharedCodexServerPool } from '../../app-server/shared-servers/codex-shared-server-pool'
 import { CodexSharedServerUncontainedError } from '../../app-server/shared-servers/codex-shared-server-windows-job'
 import { codexSkillRoots } from '../launch/codex-structured-skill-roots'

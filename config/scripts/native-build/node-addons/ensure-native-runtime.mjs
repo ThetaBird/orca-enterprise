@@ -2,14 +2,12 @@
 
 import { spawnSync } from 'node:child_process'
 import { createRequire } from 'node:module'
-import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, resolve } from 'node:path'
 import {
-  ensureWindowsProcessTreeCommandLinePatch,
   inspectWindowsProcessTreeAddon,
   nodeGypRebuildInvocation,
   nodeGypRebuildTimeoutMs,
-  stageWindowsProcessTreeNodeAddonApiHeaders,
   windowsProcessTreeAddonPath
 } from '../windows/windows-process-tree-gyp-rebuild.mjs'
 import { runProcessSync } from '@orca/process-host'
@@ -411,17 +409,14 @@ function requiresPatchedNodePtySourceBuild() {
 
 function rebuildNodeRuntimeModules(moduleNames) {
   for (const moduleName of moduleNames) {
-    let moduleDir = dirname(require.resolve(`${moduleName}/package.json`))
-    if (isSharedNativePackage(moduleName, projectDir)) {
-      // Why: other worktrees load this very dir, so build beside it instead of over it.
+    const moduleDir = dirname(require.resolve(`${moduleName}/package.json`))
+    if (
+      moduleName === '@vscode/windows-process-tree' ||
+      isSharedNativePackage(moduleName, projectDir)
+    ) {
+      // Scratch builds avoid MSBuild's path limit and replacing another worktree's loaded binary.
       buildSharedNodeRuntimeModule(moduleName, resolveNativePackageDir(moduleName, projectDir))
       continue
-    }
-    if (moduleName === '@vscode/windows-process-tree') {
-      // Reapply process-tree patch before rebuild or pnpm’s unpatched source reproduces the defect; physical-dir node-gyp and node-addon-api setup live in windows-process-tree-gyp-rebuild.mjs.
-      ensureWindowsProcessTreeCommandLinePatch(moduleDir)
-      stageWindowsProcessTreeNodeAddonApiHeaders(moduleDir)
-      moduleDir = realpathSync(moduleDir)
     }
     console.warn(`[native-runtime] Rebuilding ${moduleName} with node-gyp.`)
     // pnpm exec inside an installed addon cannot discover the root build tool.

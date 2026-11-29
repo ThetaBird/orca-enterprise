@@ -759,6 +759,8 @@ jobs:
     # Why ARM: source-only: tagged checkout plus in-process vitest, no docker or browser.
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 180
+    env:
+      ORCA_CROSS_VERSION_BASELINE_REF: ${{ vars.ORCA_CROSS_VERSION_BASELINE_REF }}
 
     steps:
       # Fetch tags/full history for newest-release skew; shallow unit shards cannot supply it.
@@ -769,6 +771,13 @@ jobs:
           fetch-depth: 0
           filter: blob:none
           persist-credentials: false
+
+      # The worktree downgrade journey exercises this pre-change reader, even on forks.
+      - name: Fetch upstream worktree downgrade fixture
+        run: |
+          if ! git show-ref --verify --quiet refs/tags/v1.4.199; then
+            git fetch --no-tags https://github.com/stablyai/orca.git refs/tags/v1.4.199:refs/tags/v1.4.199
+          fi
 
       - uses: ./.github/actions/install-node-dependencies
         with:
