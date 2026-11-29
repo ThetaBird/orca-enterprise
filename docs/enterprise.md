@@ -26,8 +26,14 @@ entries, including the restrictions on public sign-in and downloads.
 ## Configure enterprise chat
 
 Provision Codex and, if needed, Claude Code through your organization's software
-distribution. Set these variables in the managed launch environment for Orca
-and its local runtime.
+distribution. In the desktop app, open **Settings → Agents → Enterprise LLM
+gateway** to save the gateway base URL, access token, and model IDs for the
+current profile. For Claude Code, configure a Messages-compatible base URL on
+the same origin. Quit and reopen Orca to apply the settings. Orca requires OS
+credential protection to save the token.
+
+For automated deployments or standalone runtimes, set these variables in the
+managed launch environment. Deployment variables take precedence as a group.
 
 | Variable                        | Value                                                                                                                                                                                    |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -90,6 +90,7 @@ function expandAgentSearchText(value: string): string[] {
 }
 
 type AgentsPaneSearchOptions = {
+  includeEnterpriseGateway?: boolean
   includeAgentAwake?: boolean
   includeDeleteAgentHistory?: boolean
   /** Chat UI's per-agent Chat | CLI choice, shown in the Installed list. */
@@ -113,6 +114,20 @@ const AGENT_RUNTIME_SEARCH_ENTRY_ID = 'agent-runtime'
 const CODEX_TERMINAL_SERVER_ISOLATION_SEARCH_ENTRY_ID = 'codex-terminal-server-isolation'
 
 const getAllAgentsPaneSearchEntries = createLocalizedCatalog(() => [
+  {
+    id: 'enterprise-gateway',
+    targetSectionId: 'enterprise-gateway',
+    title: translate('settings.enterpriseGateway.title', 'Enterprise LLM gateway'),
+    description: translate(
+      'settings.enterpriseGateway.description',
+      'Configure the endpoint and models for this local Orca profile. Save, then quit and reopen Orca to apply changes.'
+    ),
+    keywords: [
+      ...translateSearchKeyword('settings.enterpriseGateway.search.endpoint', 'endpoint'),
+      ...translateSearchKeyword('settings.enterpriseGateway.search.token', 'token'),
+      ...translateSearchKeyword('settings.enterpriseGateway.search.models', 'models')
+    ]
+  },
   {
     title: translate('auto.components.settings.agents.search.bb9ad95777', 'Agents'),
     description: translate(
@@ -255,6 +270,7 @@ const getAllAgentsPaneSearchEntries = createLocalizedCatalog(() => [
 ])
 
 export function getAgentsPaneSearchEntries({
+  includeEnterpriseGateway = true,
   includeAgentAwake = true,
   includeDeleteAgentHistory = true,
   includeAgentChatChoice = false,
@@ -263,6 +279,9 @@ export function getAgentsPaneSearchEntries({
   includeCodexTerminalServerIsolation = true
 }: AgentsPaneSearchOptions = {}) {
   const hiddenIds = new Set<string>()
+  if (!includeEnterpriseGateway) {
+    hiddenIds.add('enterprise-gateway')
+  }
   if (!isEnterpriseFrameworkApproved('claude')) {
     hiddenIds.add('claude-subagent-navigation')
   }

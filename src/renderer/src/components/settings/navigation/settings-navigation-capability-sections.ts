@@ -49,6 +49,7 @@ export function buildCapabilitySettingsSections(
       ),
       icon: Bot,
       searchEntries: getAgentsPaneSearchEntries({
+        includeEnterpriseGateway: !isWebClient,
         includeAgentAwake: !isWebClient,
         includeAgentChatChoice: !isWebClient,
         includeAgentRuntime: isLocalWindowsHost,

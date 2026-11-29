@@ -5,6 +5,30 @@ import {
 import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
 import { isEnterpriseLoopbackHost } from '../../../shared/enterprise/enterprise-local-host'
 
+const gatewayEnvironmentKeys = [
+  'ORCA_ENTERPRISE_LLM_URL',
+  'ORCA_ENTERPRISE_LLM_API_KEY',
+  'ORCA_ENTERPRISE_LLM_MODEL',
+  'ORCA_ENTERPRISE_LLM_MODELS',
+  'ORCA_ENTERPRISE_CLAUDE_URL',
+  'ORCA_ENTERPRISE_CLAUDE_MODEL',
+  'ORCA_ENTERPRISE_CLAUDE_MODELS'
+] as const
+
+let savedGatewayEnvironment: NodeJS.ProcessEnv = {}
+
+export function enterpriseGatewayManagedByEnvironment(env = process.env): boolean {
+  return gatewayEnvironmentKeys.some((key) => env[key] !== undefined)
+}
+
+export function setSavedEnterpriseGatewayEnvironment(env: NodeJS.ProcessEnv): void {
+  savedGatewayEnvironment = { ...env }
+}
+
+function enterpriseGatewayEnvironment(): NodeJS.ProcessEnv {
+  return enterpriseGatewayManagedByEnvironment() ? process.env : savedGatewayEnvironment
+}
+
 export type EnterpriseLlmConfiguration = {
   url: string
   apiKey: string
@@ -44,7 +68,7 @@ function modelIds(value: string | undefined, defaultModel: string, name: string)
 }
 
 export function readEnterpriseLlmConfiguration(
-  env: NodeJS.ProcessEnv = process.env
+  env: NodeJS.ProcessEnv = enterpriseGatewayEnvironment()
 ): EnterpriseLlmConfiguration {
   const rawUrl = env.ORCA_ENTERPRISE_LLM_URL?.trim()
   const model = env.ORCA_ENTERPRISE_LLM_MODEL?.trim()

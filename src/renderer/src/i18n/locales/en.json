@@ -2281,6 +2281,34 @@
         "open": "Open {{file}}"
       },
       "unreadable": "Saved sign-in or key can’t be opened on this computer"
+    },
+    "enterpriseGateway": {
+      "title": "Enterprise LLM gateway",
+      "description": "Configure the endpoint and models for this local Orca profile. Save, then quit and reopen Orca to apply changes.",
+      "managed": "Managed by deployment environment variables. These settings are read-only.",
+      "needsReplacement": "Saved gateway settings could not be opened. Enter your settings and a new token to replace them.",
+      "retry": "Retry",
+      "loading": "Loading gateway settings…",
+      "url": "Responses base URL",
+      "model": "Default model",
+      "models": "Additional models (optional)",
+      "modelsHelp": "Comma-separated model IDs available in the model picker.",
+      "token": "Access token",
+      "tokenSaved": "A token is configured. Leave blank to keep it.",
+      "tokenMissing": "No token is configured.",
+      "claude": "Claude Code (optional)",
+      "claudeHelp": "Configure a Messages endpoint on the same origin. It uses the same access token.",
+      "claudeUrl": "Messages base URL",
+      "claudeModel": "Claude default model",
+      "claudeModels": "Additional Claude models (optional)",
+      "saved": "Saved. Quit and reopen Orca to use the new gateway settings.",
+      "saving": "Saving…",
+      "save": "Save gateway settings",
+      "search": {
+        "endpoint": "endpoint",
+        "token": "token",
+        "models": "models"
+      }
     }
   },
   "menu": {
