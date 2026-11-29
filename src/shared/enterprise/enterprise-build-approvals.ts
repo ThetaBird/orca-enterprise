@@ -13,7 +13,7 @@ type ProviderAccount =
 
 export const enterpriseBuildApprovals = {
   providers: [],
-  frameworks: []
+  frameworks: ['codex', 'claude', 'pi']
 } satisfies {
   providers: readonly ProviderAccount[]
   frameworks: readonly TuiAgent[]

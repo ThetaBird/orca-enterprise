@@ -11,12 +11,12 @@ integrations and downloads that use Orca's network clients fail under the same p
 ## Approve providers and frameworks before building
 
 Edit [enterprise-build-approvals.ts](../src/shared/enterprise/enterprise-build-approvals.ts)
-in the source checkout before building Orca. Both lists start empty. Use the
-`providers` list for provider accounts in Settings and `frameworks` for agent
-catalogs, installation and launch. Approving a framework and approving its
-provider account are independent. For managed Codex and Claude Code chat, add
-`codex` and `claude` to `frameworks`. Managed chat uses the gateway credential
-below and does not require an account in Settings.
+in the source checkout before building Orca. By default, `providers` is empty
+and `frameworks` contains `codex`, `claude` and `pi` (Pi Coding Agent).
+Approving a framework and approving its provider account are independent.
+Managed Codex and Claude Code chat uses the gateway credential below.
+Pi is visible in the approved catalog. Its managed launch requires an enterprise gateway
+integration, which is currently available for Codex and Claude Code.
 
 Distribute desktop and standalone runtime builds from the same allowlist.
 Changes require rebuilding. Launch environment variables and saved preferences
