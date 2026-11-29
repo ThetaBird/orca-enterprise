@@ -1,4 +1,4 @@
-import { enableEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
+import { enableEnterpriseEdition } from './enterprise-edition'
 import { installEnterpriseTcpPolicy } from './enterprise-tcp-policy'
 
 enableEnterpriseEdition()

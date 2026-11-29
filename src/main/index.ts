@@ -1,4 +1,4 @@
-import './network/enterprise/enterprise-tcp-startup'
+import '../shared/enterprise/enterprise-tcp-startup'
 import { app, clipboard, dialog, type BrowserWindow } from 'electron'
 import { installEnterpriseElectronEgress } from './network/enterprise/enterprise-electron-egress'
 import { isRoutedOrcaDeepLink } from './startup/open-routing/orca-deep-link-url'

@@ -1,5 +1,5 @@
 import { Socket, type SocketConnectOpts } from 'node:net'
-import { isEnterpriseLoopbackHost } from '../../../shared/enterprise/enterprise-local-host'
+import { isEnterpriseLoopbackHost } from './enterprise-local-host'
 
 function localSocketPath(path: string): boolean {
   return process.platform !== 'win32' || /^\\\\[.?]\\pipe\\/i.test(path)

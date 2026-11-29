@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import '../main/network/enterprise/enterprise-tcp-startup'
+import '../shared/enterprise/enterprise-tcp-startup'
 import './runtime/app-launch/packaged-cli-interpreter'
 import {
   findCommandSpec,
