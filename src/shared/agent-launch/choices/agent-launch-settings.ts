@@ -1,4 +1,5 @@
 import { resolveLocalWindowsAgentStartupShell } from '../../shell/launch/windows-terminal-shell'
+import { assertEnterpriseFrameworkApproved } from '../../enterprise/enterprise-allowlist'
 import { resolveStartupShell } from '../startup/tui-agent-startup-shell'
 import { agentPermissionHostPlatform } from '../permissions/agent-permission-env'
 import { isTuiAgent } from '../catalog/tui-agent-config'
@@ -11,6 +12,7 @@ import type { TuiAgent } from '../catalog/tui-agent'
 import { buildDefaultAgentSettingsUpdate } from './default-agent-settings'
 import {
   buildAgentAvailabilitySettingsUpdate,
+  normalizeDefaultTuiAgent,
   normalizeDisabledTuiAgents
 } from '../catalog/tui-agent-selection'
 import {
@@ -124,7 +126,7 @@ export function projectAgentLaunchSettings(
   const composed = composeAgentLaunchProfile(settings, hostPlatform)
   const permissionMode = resolveAgentPermissionModeSummary(composed)
   return {
-    defaultTuiAgent: settings.defaultTuiAgent ?? null,
+    defaultTuiAgent: normalizeDefaultTuiAgent(settings.defaultTuiAgent),
     newWorkspaceSetupOnly: false,
     disabledTuiAgents: normalizeDisabledTuiAgents(settings.disabledTuiAgents),
     agentCmdOverrides: { ...settings.agentCmdOverrides },
@@ -176,6 +178,9 @@ export function agentLaunchSettingsMutationUpdates(
   mutation: AgentLaunchSettingsMutation,
   platform: NodeJS.Platform
 ): AgentLaunchSettingsSource {
+  if ('agent' in mutation && mutation.agent && mutation.agent !== 'blank') {
+    assertEnterpriseFrameworkApproved(mutation.agent)
+  }
   const shell = resolveStartupShell(
     platform,
     resolveLocalWindowsAgentStartupShell({
