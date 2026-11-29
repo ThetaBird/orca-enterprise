@@ -1,3 +1,4 @@
+import { assertEnterpriseRuntimeUrl } from '../../enterprise/enterprise-local-host'
 import WebSocket from 'ws'
 import type { PairedRuntimeConnection } from '../pairing/paired-runtime-connection'
 import type { PairedE2EEClientHandshake } from '../e2ee/paired-e2ee-client-handshake'
@@ -106,6 +107,7 @@ function createSocket(
     }
   }
   try {
+    assertEnterpriseRuntimeUrl(connection.endpoint)
     return {
       ok: true,
       // Why: no runtime frame exceeds this, so a larger one is a broken peer, not a payload to buffer.

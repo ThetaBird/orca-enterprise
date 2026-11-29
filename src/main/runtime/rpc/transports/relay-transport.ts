@@ -1,3 +1,4 @@
+import { assertEnterpriseRuntimeUrl } from '../../../../shared/enterprise/enterprise-local-host'
 import WebSocket, { type RawData } from 'ws'
 import { forEachWithConcurrency } from '../../../../shared/concurrency/map-with-concurrency'
 import type { RpcTransport } from '../transport'
@@ -57,6 +58,7 @@ export class CloudRelayTransport implements RpcTransport, MobileSocketTransport 
   private stopped = false
 
   constructor(options: CloudRelayTransportOptions) {
+    assertEnterpriseRuntimeUrl(options.cellUrl)
     this.cellWebSocketOrigin = relayWebSocketOrigin(options.cellUrl)
     this.relayHostId = options.relayHostId
     this.generation = options.generation
@@ -106,6 +108,7 @@ export class CloudRelayTransport implements RpcTransport, MobileSocketTransport 
 
   /** New data dials follow the control's path; open data sockets stay where they are. */
   setDataOrigin(cellUrl: string): void {
+    assertEnterpriseRuntimeUrl(cellUrl)
     this.cellWebSocketOrigin = relayWebSocketOrigin(cellUrl)
   }
 

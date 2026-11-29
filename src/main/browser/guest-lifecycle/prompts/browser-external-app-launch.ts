@@ -1,4 +1,5 @@
-import { app, shell } from 'electron'
+import { openEnterpriseExternalUrl } from '../../../network/enterprise/enterprise-electron-egress'
+import { app } from 'electron'
 
 import { DOC_PREVIEW_SCHEME } from '../../../../shared/document-preview/doc-preview-scheme'
 import { BROWSER_EXTENSION_API_SCHEME } from '../../../../shared/browser/extensions/browser-extension-worker-api'
@@ -84,7 +85,7 @@ export function initiatingFrameUrl(frame: Electron.WebFrameMain | null | undefin
 
 async function launchExternalApp(url: string): Promise<'failed' | undefined> {
   try {
-    await shell.openExternal(url)
+    await openEnterpriseExternalUrl(url)
     return undefined
   } catch (error) {
     console.warn('[browser] Could not open link in another app:', error)

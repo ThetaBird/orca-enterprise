@@ -1,3 +1,4 @@
+import { assertEnterpriseRuntimeUrl } from '../../enterprise/enterprise-local-host'
 import { closeRemoteRuntimeSocket } from '../remote-runtime-socket-close'
 import { throwIfSignalAborted, abortSignalReason } from '../../concurrency/abort-signal-reason'
 import { randomUUID } from 'node:crypto'
@@ -208,6 +209,7 @@ export async function subscribeRemoteRuntimeTransport<TResult>(
       options?.connectTimeoutMs
     )
     try {
+      assertEnterpriseRuntimeUrl(connection.endpoint)
       ws = new WebSocket(connection.endpoint, connectOptions)
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error)

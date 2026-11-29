@@ -55,3 +55,21 @@ export function isCodexMethodRefusal(error: unknown): boolean {
       error.message.includes('unknown variant'))
   )
 }
+
+export function isCodexAppServerUnsupportedError(error: unknown): boolean {
+  return error instanceof Error && error.name === 'CodexAppServerUnsupportedError'
+}
+
+const JSON_RPC_METHOD_NOT_FOUND = -32601
+
+// Only method-not-found responses prove absence rather than a transient failure.
+export function isCodexMethodNotFoundError(error: unknown): boolean {
+  if (typeof error !== 'object' || error === null) {
+    return false
+  }
+  const { code, message } = error as { code?: unknown; message?: unknown }
+  return (
+    code === JSON_RPC_METHOD_NOT_FOUND ||
+    /method not found/i.test(typeof message === 'string' ? message : '')
+  )
+}

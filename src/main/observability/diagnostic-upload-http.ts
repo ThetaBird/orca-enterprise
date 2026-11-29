@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
 import { request as httpRequest, type ClientRequest, type IncomingMessage } from 'node:http'
 import { request as httpsRequest } from 'node:https'
 import { URL } from 'node:url'
@@ -36,6 +37,9 @@ function postRaw(
   headers: Record<string, string>,
   timeoutMs: number
 ): Promise<unknown> {
+  if (isEnterpriseEdition()) {
+    return Promise.reject(new Error('Diagnostic uploads are disabled in Orca Enterprise.'))
+  }
   return new Promise((resolve, reject) => {
     let settled = false
     let req: ClientRequest | null = null

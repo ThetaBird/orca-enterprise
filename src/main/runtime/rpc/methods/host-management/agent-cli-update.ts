@@ -1,5 +1,6 @@
 // Updates for the user's own agent CLIs, checked and run on the host they are installed on.
 
+import { isEnterpriseEdition } from '../../../../../shared/enterprise/enterprise-edition'
 import {
   AgentCliUpdateCheckParams,
   AgentCliUpdateRunParams
@@ -18,15 +19,21 @@ export const AGENT_CLI_UPDATE_METHODS = [
     permission: 'workspace',
     params: AgentCliUpdateCheckParams,
     handler: async ({ agents }, { runtime }) => ({
-      updates: await checkAgentCliUpdates(runtime.requireStore().getSettings(), agents)
+      updates: isEnterpriseEdition()
+        ? []
+        : await checkAgentCliUpdates(runtime.requireStore().getSettings(), agents)
     })
   }),
   defineMethod({
     name: 'agentCliUpdate.run',
     permission: 'host-admin',
     params: AgentCliUpdateRunParams,
-    handler: ({ agent }, { runtime }) =>
-      runAgentCliUpdate(agent, runtime.requireStore().getSettings())
+    handler: async ({ agent }, { runtime }) => {
+      if (isEnterpriseEdition()) {
+        return { ok: false, output: 'Agent CLI updates are disabled in Orca Enterprise' }
+      }
+      return runAgentCliUpdate(agent, runtime.requireStore().getSettings())
+    }
   }),
   // Names each agent whose update finished, so every client checks again.
   defineStreamingMethod({

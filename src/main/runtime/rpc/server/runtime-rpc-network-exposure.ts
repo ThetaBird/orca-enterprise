@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
 import { WebSocketTransport } from '../transports/websocket/ws-transport'
 import { writeWsFallbackPort } from '../transports/websocket/ws-fallback-port-store'
 import { RuntimeRpcLifecycle } from './runtime-rpc-lifecycle'
@@ -16,6 +17,9 @@ export class RuntimeRpcNetworkExposure extends RuntimeRpcLifecycle {
 
   // LAN opt-in rebinds loopback and disconnects local clients; reuse their already-issued port so all endpoints can reconnect (STA-2370).
   async ensureNetworkExposure(): Promise<void> {
+    if (isEnterpriseEdition()) {
+      throw new Error('Network pairing is disabled by enterprise policy.')
+    }
     // A pinned bind is the operator's exposure choice: never widen it; offers advertise only what it answers.
     if (this.pinnedBindHost) {
       return

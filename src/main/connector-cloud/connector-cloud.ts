@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
 // This host's link to the Orca Cloud connector, as whichever Orca account it is signed in to.
 import { connectorAccountName } from './connector-token-mint'
 import type { z } from 'zod'
@@ -216,7 +217,9 @@ export class ConnectorCloud {
   }
 
   private activeAccount(): string | null {
-    return this.signingOut || this.options.isFenced() ? null : this.options.account()
+    return isEnterpriseEdition() || this.signingOut || this.options.isFenced()
+      ? null
+      : this.options.account()
   }
 
   private transportFor(account: string): ConnectorAccountTransport {

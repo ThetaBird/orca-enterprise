@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
 // All main/IPC telemetry shares shutdown → sampling → burst cap → consent → validation → capture ordering. Cap before settings reads to bound renderer flood cost; disable person profiles per capture because the Node SDK lacks an init-time equivalent.
 
 import { randomUUID } from 'node:crypto'
@@ -74,7 +75,13 @@ export function initTelemetry(store: Store, scheduleStart: postHogStart.StartSch
   postHogStart.resetStart()
   recordSharingAtLaunch(store)
 
-  if (!TELEMETRY_ENABLED || !IS_OFFICIAL_BUILD || BUILD_IDENTITY === null || WRITE_KEY === null) {
+  if (
+    isEnterpriseEdition() ||
+    !TELEMETRY_ENABLED ||
+    !IS_OFFICIAL_BUILD ||
+    BUILD_IDENTITY === null ||
+    WRITE_KEY === null
+  ) {
     return
   }
 
@@ -128,6 +135,7 @@ export const telemetrySettings = (): GlobalSettings['telemetry'] | undefined =>
 /** Lets producers avoid preparing usage payloads when transmission is disabled. */
 export function isTelemetryEnabled(): boolean {
   return (
+    !isEnterpriseEdition() &&
     (testTransportEnabled || (IS_OFFICIAL_BUILD && TELEMETRY_ENABLED)) &&
     !shuttingDown &&
     (posthog !== null || postHogStart.isStartDeferred()) &&
@@ -138,7 +146,10 @@ export function isTelemetryEnabled(): boolean {
 }
 
 export function track<N extends events.EventName>(name: N, props: events.EventProps<N>): boolean {
-  if (!testTransportEnabled && (!IS_OFFICIAL_BUILD || !TELEMETRY_ENABLED)) {
+  if (
+    isEnterpriseEdition() ||
+    (!testTransportEnabled && (!IS_OFFICIAL_BUILD || !TELEMETRY_ENABLED))
+  ) {
     return false
   }
 

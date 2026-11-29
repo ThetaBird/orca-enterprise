@@ -1,3 +1,5 @@
+import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
+import { installEnterpriseSessionRequestGuard } from '../../../network/enterprise/enterprise-electron-egress'
 import type { Session } from 'electron'
 
 type Listeners = {
@@ -74,7 +76,11 @@ export function holdBrowserSessionWebRequest<E extends BrowserSessionWebRequestE
       return
     }
     holders.delete(event)
-    install(session.webRequest, undefined, null)
+    if (isEnterpriseEdition() && event === 'onBeforeRequest') {
+      installEnterpriseSessionRequestGuard(session)
+    } else {
+      install(session.webRequest, undefined, null)
+    }
   }
 }
 

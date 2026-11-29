@@ -1,6 +1,5 @@
 import type { ProviderProcessSpawner } from '../../provider-process/provider-process-spawn'
 import { isJsonRpcAnswerAbove as isCodexAnswerAbove } from '../../provider-relay/relayed-json-rpc-lines'
-import { spawnProcess } from '@orca/process-host'
 import { spawnManagedProviderProcess } from '../../provider-process/managed-provider-process'
 import { awaitProviderChildSpawn } from '../../provider-process/provider-child'
 import { createClaudeChildTreeReaper } from '../../claude/child-process/claude-agent-sdk-exit-proof'
@@ -28,6 +27,11 @@ import {
   codexConnectionRelay,
   keptInitializeResult
 } from './codex-app-server-relay'
+import {
+  enterpriseCodexRequest,
+  configuredEnterpriseLlm,
+  prepareEnterpriseCodexLaunch
+} from '../structured/launch/enterprise-codex-provider'
 
 // Structured chat needs a persistent transport for approvals and streamed turns.
 export type CodexAppServerLaunch = ProviderProcessLaunch
@@ -35,18 +39,21 @@ export type CodexAppServerLaunch = ProviderProcessLaunch
 export const DEFAULT_CODEX_REQUEST_TIMEOUT_MS = 30_000
 
 /** Builds the transport so an owner can record its process before initialization. */
-async function connectCodexAppServer(
+export async function connectCodexAppServer(
   launch: CodexAppServerLaunch,
   handlers: CodexAppServerConnectionHandlers = {},
   spawnImpl: ProviderProcessSpawner,
   initialize: boolean,
   relayChatKey?: string
 ): Promise<CodexAppServerConnection> {
+  const enterprise = configuredEnterpriseLlm()
+  launch = prepareEnterpriseCodexLaunch(launch, enterprise)
   // Answers to this app's own requests pass a reattach's hold; everything else waits for the chat.
   let requestFloor = Number.POSITIVE_INFINITY
   const relayed = relayChatKey
     ? await launchRelayedProviderProcess(launch, {
         chatKey: relayChatKey,
+        ...(enterprise ? { only: 'spawn' } : {}),
         markers: CODEX_RELAY_WORK_MARKERS,
         passWhileHeld: (line) => isCodexAnswerAbove(line, requestFloor)
       })
@@ -173,6 +180,11 @@ async function connectCodexAppServer(
     params?: Record<string, unknown>,
     options: { timeoutMs?: number | null; onReply?: (result?: unknown) => void } = {}
   ): Promise<unknown> {
+    try {
+      params = enterpriseCodexRequest(method, params, enterprise)
+    } catch (error) {
+      return Promise.reject(error)
+    }
     if (closing) {
       return Promise.reject(new Error(`codex app-server connection is closed (${method})`))
     }
@@ -310,27 +322,8 @@ async function connectCodexAppServer(
   return connection
 }
 
-/** Publishes the transport after its process identity is recorded, before initialization. */
-export function spawnCodexAppServerConnection(
-  launch: CodexAppServerLaunch,
-  handlers: CodexAppServerConnectionHandlers = {},
-  spawnImpl: ProviderProcessSpawner = spawnProcess
-): Promise<CodexAppServerConnection> {
-  return connectCodexAppServer(launch, handlers, spawnImpl, false)
-}
-
-/** One chat's own app-server, run under the terminal daemon where it can, so it outlives a restart. */
-export function spawnRelayedCodexAppServerConnection(
-  chatKey: string
-): typeof spawnCodexAppServerConnection {
-  return (launch, handlers = {}) =>
-    connectCodexAppServer(launch, handlers, spawnProcess, false, chatKey)
-}
-
-export function openCodexAppServerConnection(
-  launch: CodexAppServerLaunch,
-  handlers: CodexAppServerConnectionHandlers = {},
-  spawnImpl: ProviderProcessSpawner = spawnProcess
-): Promise<CodexAppServerConnection> {
-  return connectCodexAppServer(launch, handlers, spawnImpl, true)
-}
+export {
+  openCodexAppServerConnection,
+  spawnCodexAppServerConnection,
+  spawnRelayedCodexAppServerConnection
+} from './codex-app-server-connection-entrypoints'

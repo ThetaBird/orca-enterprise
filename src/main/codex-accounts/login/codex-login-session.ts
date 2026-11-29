@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
 import { join } from 'node:path'
 import type { WindowsHostInteractiveLoginSpawn } from '../../providers/shell-launch/windows/windows-interactive-login-spawn'
 import { buildWindowsHostInteractiveLoginSpawn } from '../../providers/shell-launch/windows/windows-interactive-login-spawn'
@@ -108,9 +109,9 @@ async function runCodexLoginProcess(
   const initialAuthSnapshot = wslInfo
     ? null
     : readLoginAuthSnapshot(join(managedHomePath, 'auth.json'))
-  const hasAuthBaseline = !wslInfo
-  if (cancellation.isCancelled()) {
-    throw new Error(CODEX_LOGIN_CANCELLED_MESSAGE)
+  const refusal = isEnterpriseEdition() ? 'Codex sign-in disabled' : CODEX_LOGIN_CANCELLED_MESSAGE
+  if (isEnterpriseEdition() || cancellation.isCancelled()) {
+    throw new Error(refusal)
   }
 
   // Stock WSL distros may lack a browser opener.
@@ -212,8 +213,7 @@ async function runCodexLoginProcess(
       // Rejecting after credential changes would roll back an authenticated home.
       // Without a baseline, an existing WSL credential cannot justify refusing cancellation.
       const alreadyAuthenticated =
-        hasAuthBaseline &&
-        loginAuthChanged(initialAuthSnapshot, readLoginAuthSnapshot(authJsonPath))
+        !wslInfo && loginAuthChanged(initialAuthSnapshot, readLoginAuthSnapshot(authJsonPath))
       if (settled || alreadyAuthenticated) {
         return false
       }

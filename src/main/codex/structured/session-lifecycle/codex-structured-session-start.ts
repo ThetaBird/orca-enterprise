@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
 import { DEFAULT_CODEX_REQUEST_TIMEOUT_MS } from '../../app-server/codex-app-server-connection'
 import { restateKeptCodexBackgroundWork } from '../threads/codex-kept-turn-ordinals'
 import { openKeptCodexState, type KeptCodexSnapshot } from '../threads/codex-kept-snapshot'
@@ -97,10 +98,14 @@ export async function openCodexStructuredSession(
     openInput.signal
   )
   current()
-  // A read-only thread opens only with every MCP server its config has turned off.
-  const mcpOff = launch.readOnly
-    ? await waitForPromiseWithSignal(codexReadOnlyMcpOff(connection, launch.cwd), openInput.signal)
-    : null
+  // Enterprise threads disable inherited MCP servers before they can exchange data.
+  const mcpOff =
+    launch.readOnly || isEnterpriseEdition()
+      ? await waitForPromiseWithSignal(
+          codexReadOnlyMcpOff(connection, launch.cwd),
+          openInput.signal
+        )
+      : null
   current()
   const threadLaunch = await waitForPromiseWithSignal(
     withCodexSkillRootsThreadConfig(

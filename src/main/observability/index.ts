@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
 // Keep diagnostics isolated from product telemetry, including duplicated CI detection.
 // DNT/ORCA_TELEMETRY_DISABLED disable uploads but retain local logs;
 // ORCA_DIAGNOSTICS_DISABLED and CI disable both.
@@ -45,6 +46,7 @@ export type ObservabilityConsent = {
     | 'orca_telemetry_disabled'
     | 'orca_diagnostics_disabled'
     | 'ci'
+    | 'enterprise'
 }
 
 function envOn(name: string): boolean {
@@ -91,7 +93,8 @@ export function resolveObservabilityConsent(): ObservabilityConsent {
 
   return {
     localFileEnabled: true,
-    bundleEnabled: true
+    bundleEnabled: !isEnterpriseEdition(),
+    ...(isEnterpriseEdition() ? { disabledReason: 'enterprise' } : {})
   }
 }
 

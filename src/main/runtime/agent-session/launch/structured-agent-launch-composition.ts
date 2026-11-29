@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
 // Compose shared admission, cwd, environment, visuals and child sealing; agent parts add only agent-specific inputs and never set cwd/sealed env.
 
 import { toolFreeSession, type ReadOnlySessionMode } from '../../../bots/bot-look-around-policy'
@@ -152,6 +153,9 @@ function admittedRecord(
   store: StructuredAgentLaunchSources['store'],
   sessionId: string
 ): AgentSessionRecord {
+  if (isEnterpriseEdition() && definition.agent !== 'codex') {
+    throw new Error('Enterprise chats require Codex configured with the enterprise LLM endpoint.')
+  }
   if (store.selectWritableRecord(sessionId).kind === 'missing') {
     throw new Error(`no durable agent-session record for ${sessionId}`)
   }
@@ -218,9 +222,9 @@ async function composedPart<L>(
               )
             : linkedSkills)())
     })(),
-    // A read-only session gets none: Look around keeps every tool off.
+    // Enterprise launches cannot start configured MCP servers before thread admission.
     toolServers: once(async () =>
-      readOnly || !sources.resolveToolServers
+      readOnly || isEnterpriseEdition() || !sources.resolveToolServers
         ? SessionMcpTools.none
         : sources.resolveToolServers(record, await launchDirectory())
     ),

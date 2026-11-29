@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
 import { deliverHostMcpServers } from '../../../mcp-servers/session-host-mcp-delivery'
 import { agentOwnMcpServerNames } from '../../../mcp-servers/agent-own-mcp-server-names'
 import { withSessionMcpToolsEnv } from '../../../mcp-servers/session-mcp-tools'
@@ -45,6 +46,7 @@ import {
   nothingExchangedOn,
   type SavedProviderTurnReads
 } from '../../../native-chat/agent-session-journal/journal-provider-turn-saved'
+import { enterpriseCodexConfig, configuredEnterpriseLlm } from './enterprise-codex-provider'
 
 export type CodexStructuredLaunchPartDeps = {
   resolveLaunchArgs: () => Promise<string[]> | string[]
@@ -119,6 +121,9 @@ async function readCodexStructuredInvocation(
   const invocation = deps.resolveCommand
     ? deps.resolveCommand(options)
     : { command: resolveCodexCommand(options), prefixArgs: [] }
+  if (isEnterpriseEdition() && invocation.configuredProgram) {
+    throw new Error('Custom Codex commands are disabled for enterprise chats.')
+  }
   return { ...invocation, environment }
 }
 
@@ -136,6 +141,7 @@ export function codexStructuredLaunchPart(
   deps: CodexStructuredLaunchPartDeps
 ): StructuredAgentLaunchPartResolver<CodexStructuredLaunch> {
   return async (basis) => {
+    const enterprise = configuredEnterpriseLlm()
     const { record } = basis
     const recordHome = requireLegacyAgentSessionAccountHome(record.accountHome)
     const { command, prefixArgs, configuredProgram } = await resolveCodexStructuredInvocation({
@@ -149,7 +155,7 @@ export function codexStructuredLaunchPart(
     const head = agentSessionProviderHandleChainHead(record.providerHandleChain)
     const resumeThreadId = head?.handle.nativeId ?? null
     // Match the first turn's model to avoid duplicate prompt injection on a model switch.
-    const model = record.options?.model
+    const model = enterprise?.model ?? record.options?.model
     const visuals = await basis.visuals()
     const launchDirectory = await basis.launchDirectory()
     const selectedHome = await deps.prepareLaunchAccountHome?.(record, launchDirectory)
@@ -234,7 +240,11 @@ export function codexStructuredLaunchPart(
                 )
             }
           : {}),
-        ...(threadConfig ? { threadConfig } : {}),
+        ...(enterprise
+          ? { threadConfig: { ...threadConfig, ...enterpriseCodexConfig(enterprise) } }
+          : threadConfig
+            ? { threadConfig }
+            : {}),
         ...(basis.readOnly && threadConfig ? { readOnly: basis.readOnly } : {})
       },
       env: withNativeChatVisualsEnv(

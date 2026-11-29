@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
 import { z } from 'zod'
 import { ConnectorErrorResponse } from '../../shared/connectors/connector-cloud-contract'
@@ -130,6 +131,14 @@ export async function requestConnector<TSchema extends z.ZodType>(
   request: ConnectorRequest,
   schema: TSchema
 ): Promise<ConnectorResult<z.infer<TSchema>>> {
+  if (isEnterpriseEdition()) {
+    return failure(
+      403,
+      'enterprise_disabled',
+      null,
+      'Cloud connectors are disabled in Orca Enterprise.'
+    )
+  }
   const timeout = AbortSignal.timeout(request.timeoutMs ?? DEFAULT_REQUEST_TIMEOUT_MS)
   let response: Response
   try {

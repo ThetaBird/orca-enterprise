@@ -1,4 +1,5 @@
-import { app, nativeTheme, shell } from 'electron'
+import { openEnterpriseExternalUrl } from '../network/enterprise/enterprise-electron-egress'
+import { app, nativeTheme } from 'electron'
 import { performance } from 'node:perf_hooks'
 import type { AgentBrowserBridge } from '../browser/agent-browser/agent-browser-bridge'
 import { setAgentBrowserBridgeRef } from '../ipc/browser/browser'
@@ -129,7 +130,7 @@ function desktopCoreNative(store: Store): DesktopCoreNative {
     isNativeUpdateInstallUnderWay,
     isServeMode: () => state.isServeMode,
     servedOrcaProfileId: () => state.activeOrcaProfile?.profile.id,
-    openExternal: (url) => shell.openExternal(url),
+    openExternal: (url) => openEnterpriseExternalUrl(url),
     startObservers: () => initializeMainProcessObservers(store),
     getWorkingAgentCount: () => state.agentAwakeService?.getWorkingAgentCount() ?? 0,
     startUsageBackend,

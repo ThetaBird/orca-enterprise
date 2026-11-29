@@ -1,3 +1,4 @@
+import { assertEnterpriseRelayAllowed } from '../../../../shared/enterprise/enterprise-local-host'
 import { StaleRelayBrokerError } from './relay-session-broker-contract'
 import type { RelaySessionBrokerOptions } from './relay-session-broker-contract'
 import {
@@ -72,7 +73,7 @@ export class RelaySessionBroker {
   static async connect(options: RelaySessionBrokerOptions): Promise<RelaySessionBroker> {
     const broker = new RelaySessionBroker(options)
     try {
-      await broker.open(options.accessToken)
+      await broker.open(assertEnterpriseRelayAllowed(options.accessToken))
       return broker
     } catch (error) {
       broker.closeNow()

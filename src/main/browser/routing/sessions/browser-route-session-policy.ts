@@ -1,3 +1,4 @@
+import { requiresEnterpriseDirectSession } from '../../../network/enterprise/enterprise-direct-session'
 import type { BrowserClientProfileMetadata } from '../../../../shared/browser/client-hosting/browser-client-profile-switch-protocol'
 const PROXY_PROBE_URL = 'http://browser-route-probe.invalid/'
 
@@ -32,6 +33,9 @@ export async function prepareBrowserRouteSessionPolicy(input: {
   dependencies: BrowserRouteSessionPolicyDependencies
 }): Promise<BrowserRouteElectronSession> {
   const session = input.dependencies.getSession(input.partition)
+  if (requiresEnterpriseDirectSession(session)) {
+    throw new Error('Browser network routes are disabled in Orca Enterprise')
+  }
   let proxySetup: Promise<void> | null = null
   try {
     proxySetup = session.setProxy({

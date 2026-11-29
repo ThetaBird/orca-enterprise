@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
 import type {
   ClaudeAccountSignIn,
   ClaudeRateLimitAccountsState,
@@ -68,6 +69,9 @@ export class ClaudeAccountService {
     timeoutMs,
     options
   ) => {
+    if (isEnterpriseEdition() && args[0] === 'auth' && args[1] === 'login') {
+      return Promise.reject(new Error('Claude sign-in is disabled in Orca Enterprise'))
+    }
     const { httpProxyUrl, httpProxyBypassRules } = this.store.getSettings()
     return this.runLoginCommand(args, config, timeoutMs, {
       ...options,

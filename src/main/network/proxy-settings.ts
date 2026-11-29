@@ -1,3 +1,4 @@
+import { requiresEnterpriseDirectSession } from './enterprise/enterprise-direct-session'
 import {
   getProxyBypassRulesFromEnvironment,
   getProxyUrlFromEnvironment,
@@ -171,6 +172,9 @@ async function resolveAndApplySessionProxy(
   settings: NetworkProxySettings,
   options: { env?: Record<string, string | undefined>; probeUrl?: string }
 ): Promise<ProxyApplyResult> {
+  if (requiresEnterpriseDirectSession(proxySession)) {
+    return { source: 'none' }
+  }
   const env = options.env ?? process.env
   const configured = normalizeProxyUrl(settings.httpProxyUrl)
   if (configured.ok && configured.value) {
