@@ -1,4 +1,6 @@
 import { spawnProcess } from '@orca/process-host'
+import { assertEnterpriseProviderApproved } from '../../shared/enterprise/enterprise-allowlist'
+import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
 import { windowsSystem32Binary } from '@orca/process-host/windows-system-binary'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -259,6 +261,10 @@ export const ACCOUNT_HANDLERS: Record<string, CommandHandler> = {
         'invalid_argument',
         `Unsupported --agent "${agent}". Use "claude", "codex", "opencode", or "devin".`
       )
+    }
+    assertEnterpriseProviderApproved(agent)
+    if (isEnterpriseEdition()) {
+      throw new RuntimeClientError('unsupported', 'Provider sign-in is disabled in enterprise.')
     }
     rejectAccountRemoteSelectionFlags(ctx, 'orca account add')
     rejectOpenCodeLoginFlagsForAgent(ctx, agent)

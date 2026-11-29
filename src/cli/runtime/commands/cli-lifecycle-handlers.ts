@@ -1,4 +1,6 @@
 import { reenterPackagedElectron } from '../app-launch/packaged-cli-interpreter'
+import { assertEnterpriseFrameworkApproved } from '../../../shared/enterprise/enterprise-allowlist'
+import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
 import { spawn } from 'node:child_process'
 import { resolve } from 'node:path'
 import type { CommandHandler } from '../../dispatch/dispatch'
@@ -51,6 +53,10 @@ async function runClaudeAgentTeams(env: Record<string, string>, args: string[]):
 
 export const CORE_HANDLERS: Record<string, CommandHandler> = {
   'claude-teams': async ({ client, rawArgs }) => {
+    assertEnterpriseFrameworkApproved('claude-agent-teams')
+    if (isEnterpriseEdition()) {
+      throw new RuntimeClientError('unsupported', 'Claude Agent Teams is disabled in enterprise.')
+    }
     if (process.platform === 'win32') {
       throw new RuntimeClientError(
         'unsupported_platform',

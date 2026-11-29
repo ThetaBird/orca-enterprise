@@ -1,4 +1,5 @@
 import { ipcMain } from 'electron'
+import { assertEnterpriseProviderApproved } from '../../shared/enterprise/enterprise-allowlist'
 import type { RateLimitService } from '../rate-limits/service/rate-limit-service'
 import type {
   RateLimitRuntimeTarget,
@@ -23,9 +24,10 @@ export function registerRateLimitHandlers(
     rateLimits.refreshCodexForTarget(target)
   )
   // Why: managed desktop resets must share the mobile mutation queue and durable ledger.
-  ipc.handle('rateLimits:consumeCodexResetCredit', () =>
-    codexAccounts.consumeCurrentRateLimitResetCredit()
-  )
+  ipc.handle('rateLimits:consumeCodexResetCredit', () => {
+    assertEnterpriseProviderApproved('codex')
+    return codexAccounts.consumeCurrentRateLimitResetCredit()
+  })
   ipc.handle('rateLimits:refreshClaudeForTarget', (_event, target: RateLimitRuntimeTarget) =>
     rateLimits.refreshClaudeForTarget(target)
   )

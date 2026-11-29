@@ -1,3 +1,7 @@
+import {
+  assertEnterpriseFrameworkApproved,
+  isEnterpriseFrameworkApproved
+} from '../../../shared/enterprise/enterprise-allowlist'
 import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
 import { isEnterpriseLoopbackHost } from '../../../shared/enterprise/enterprise-local-host'
 
@@ -98,6 +102,9 @@ export function enterpriseModelsForAgent(
   agent: string,
   config: EnterpriseLlmConfiguration
 ): { models: readonly string[]; defaultModel: string } | null {
+  if (!isEnterpriseFrameworkApproved(agent)) {
+    return null
+  }
   if (agent === 'codex') {
     return { models: config.models, defaultModel: config.model }
   }
@@ -108,6 +115,7 @@ export function enterpriseModelsForAgent(
 }
 
 export function requireEnterpriseAgent(agent: string): void {
+  assertEnterpriseFrameworkApproved(agent)
   if (isEnterpriseEdition() && !enterpriseModelsForAgent(agent, readEnterpriseLlmConfiguration())) {
     throw new Error('This agent has no configured enterprise provider.')
   }

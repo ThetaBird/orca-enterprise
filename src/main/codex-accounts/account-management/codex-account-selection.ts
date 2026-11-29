@@ -1,3 +1,4 @@
+import { assertEnterpriseProviderApproved } from '../../../shared/enterprise/enterprise-allowlist'
 import { isDeepStrictEqual } from 'node:util'
 import type {
   CodexManagedAccount,
@@ -154,6 +155,7 @@ export class CodexAccountSelection {
     accountId: string | null,
     target?: CodexAccountSelectionTarget
   ): Promise<CodexRateLimitAccountsState> {
+    assertEnterpriseProviderApproved('codex')
     let effectiveTarget = target
     if (accountId !== null) {
       const accountTarget = getCodexSelectionTargetForAccount(this.requireAccount(accountId))

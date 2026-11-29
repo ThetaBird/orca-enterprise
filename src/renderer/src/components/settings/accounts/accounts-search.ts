@@ -1,3 +1,4 @@
+import { providerSearchCatalog } from './provider-account-search-catalog'
 import type { SettingsSearchEntry } from '../search/settings-search'
 import { translate } from '@/i18n/i18n'
 import { translateSearchKeyword } from '../search/settings-search-keywords'
@@ -31,7 +32,7 @@ export const getAccountsLocationSearchEntries = createLocalizedCatalog(() => [
   }
 ])
 
-export const getAccountsCodexSearchEntries = createLocalizedCatalog(() => [
+export const getAccountsCodexSearchEntries = providerSearchCatalog('codex', () => [
   {
     title: translate('auto.components.settings.accounts.search.54c541fc6e', 'Codex accounts'),
     description: translate(
@@ -84,7 +85,7 @@ export const getAccountsCodexSearchEntries = createLocalizedCatalog(() => [
   }
 ])
 
-export const getAccountsOpencodeSearchEntries = createLocalizedCatalog(() => [
+export const getAccountsOpencodeSearchEntries = providerSearchCatalog('opencode', () => [
   {
     title: translate(
       'auto.components.settings.accounts.search.f0e6678f99',
@@ -129,7 +130,7 @@ export const getAccountsOpencodeSearchEntries = createLocalizedCatalog(() => [
   }
 ])
 
-export const getAccountsMiniMaxSearchEntries = createLocalizedCatalog(() => [
+export const getAccountsMiniMaxSearchEntries = providerSearchCatalog('minimax', () => [
   {
     targetSectionId: ACCOUNTS_SECTION_IDS.minimax,
     title: translate('auto.components.settings.accounts.search.9b6ce52c36', 'MiniMax usage'),
@@ -154,7 +155,7 @@ export const getAccountsMiniMaxSearchEntries = createLocalizedCatalog(() => [
   }
 ])
 
-export const getAccountsGrokSearchEntries = createLocalizedCatalog(() => [
+export const getAccountsGrokSearchEntries = providerSearchCatalog('grok', () => [
   {
     targetSectionId: ACCOUNTS_SECTION_IDS.grok,
     title: translate('auto.components.settings.accounts.search.f4a8c2e1b7', 'Grok (xAI) Usage'),
@@ -176,7 +177,7 @@ export const getAccountsGrokSearchEntries = createLocalizedCatalog(() => [
   }
 ])
 
-export const getAccountsAntigravitySearchEntries = createLocalizedCatalog(() => [
+export const getAccountsAntigravitySearchEntries = providerSearchCatalog('antigravity', () => [
   {
     targetSectionId: ACCOUNTS_SECTION_IDS.antigravity,
     title: translate('accounts.antigravity.fd47b5a5dd', 'Antigravity accounts'),
@@ -196,7 +197,7 @@ export const getAccountsAntigravitySearchEntries = createLocalizedCatalog(() => 
   }
 ])
 
-export const getAccountsCursorSearchEntries = createLocalizedCatalog(() => [
+export const getAccountsCursorSearchEntries = providerSearchCatalog('cursor', () => [
   {
     targetSectionId: ACCOUNTS_SECTION_IDS.cursor,
     title: translate('auto.components.settings.accounts.search.cursor.39bbdebe13', 'Cursor usage'),
@@ -229,7 +230,7 @@ export const getAccountsCursorSearchEntries = createLocalizedCatalog(() => [
   }
 ])
 
-export const getAccountsZcodePlanSearchEntries = createLocalizedCatalog(() => [
+export const getAccountsZcodePlanSearchEntries = providerSearchCatalog('zcode', () => [
   {
     title: translate(
       'auto.components.settings.accounts.search.zcodePlan.0db9d0465f',

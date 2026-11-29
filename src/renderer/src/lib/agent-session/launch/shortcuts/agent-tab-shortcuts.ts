@@ -6,7 +6,7 @@ import type {
 } from '../../../../../../shared/keybindings/types'
 import { ALL_TUI_AGENTS } from '../../../../../../shared/agent-launch/catalog/tui-agent-display-names'
 import {
-  normalizeDisabledTuiAgents,
+  isTuiAgentEnabled,
   pickTuiAgent
 } from '../../../../../../shared/agent-launch/catalog/tui-agent-selection'
 import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
@@ -36,10 +36,9 @@ export function listBoundAgentTabActions(
   if (!keybindings) {
     return []
   }
-  const disabled = new Set(normalizeDisabledTuiAgents(disabledTuiAgents))
   const bound: BoundAgentTabAction[] = []
   for (const agent of ALL_TUI_AGENTS) {
-    if (disabled.has(agent)) {
+    if (!isTuiAgentEnabled(agent, disabledTuiAgents)) {
       continue
     }
     const actionId = agentTabActionId(agent)

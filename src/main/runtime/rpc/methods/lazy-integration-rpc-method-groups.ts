@@ -1,6 +1,29 @@
+import { isEnterpriseProviderApproved } from '../../../../shared/enterprise/enterprise-allowlist'
 import { prefixRpcMethodGroup, type LazyRpcMethodGroup } from '../lazy-rpc-method-group'
 
 export const LAZY_INTEGRATION_RPC_METHOD_GROUPS: readonly LazyRpcMethodGroup[] = [
+  prefixRpcMethodGroup(
+    ['accounts.'],
+    async () => {
+      const [{ ACCOUNT_METHODS }, { ANTIGRAVITY_ACCOUNT_METHODS }, { USAGE_CREDENTIAL_METHODS }] =
+        await Promise.all([
+          import('./accounts/accounts'),
+          import('./accounts/antigravity-accounts'),
+          import('./accounts/usage-credentials')
+        ])
+      // Filter the dispatcher while keeping the generated RPC contract independent of build approval.
+      return [
+        ...ACCOUNT_METHODS,
+        ...(isEnterpriseProviderApproved('antigravity') ? ANTIGRAVITY_ACCOUNT_METHODS : []),
+        ...USAGE_CREDENTIAL_METHODS.filter((method) =>
+          isEnterpriseProviderApproved(
+            method.name.startsWith('accounts.minimax') ? 'minimax' : 'zcode'
+          )
+        )
+      ]
+    },
+    { streamingNames: ['accounts.subscribe', 'accounts.antigravityChatSignInSubscribe'] }
+  ),
   prefixRpcMethodGroup(
     ['bots.', 'mcpServers.', 'webhooks.'],
     async () => (await import('./bot-rpc-methods')).BOT_RPC_METHODS,

@@ -1,3 +1,4 @@
+import { hasEnterpriseProviderApprovals } from '../../../../../shared/enterprise/enterprise-allowlist'
 import { runWithFinally } from '@/lib/run-with-finally'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
@@ -179,7 +180,8 @@ export function useStatusBarController(floatingTerminalOpen: boolean) {
   // Why: include Settings so durable managed accounts count — a configured user isn't shown the empty state while snapshots hydrate.
   const isEmptyUsageState = isUsageEmptyState(rateLimits, usageSettings)
   // Why: one-time nudge — once dismissed, stays hidden even if providers reconnect later.
-  const showEmptyUsageCta = isEmptyUsageState && !usageEmptyStateDismissed
+  const showEmptyUsageCta =
+    hasEnterpriseProviderApprovals() && isEmptyUsageState && !usageEmptyStateDismissed
   const anyFetching =
     claude?.status === 'fetching' ||
     codex?.status === 'fetching' ||

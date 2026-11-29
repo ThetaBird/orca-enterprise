@@ -110,6 +110,11 @@ const transforms = {
   },
   resolve: {
     alias: [
+      // Exercise provider integrations in unit tests even when the shipped approval lists are empty.
+      {
+        find: /^\.\/enterprise-build-approvals$/,
+        replacement: resolve('config/scripts/test-runtime/environment/enterprise-test-approvals.ts')
+      },
       ...(process.env.ORCA_UNIT_ZOD_BUNDLE
         ? [{ find: /^zod$/, replacement: process.env.ORCA_UNIT_ZOD_BUNDLE }]
         : []),

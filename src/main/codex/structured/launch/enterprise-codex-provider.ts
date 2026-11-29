@@ -1,3 +1,4 @@
+import { assertEnterpriseFrameworkApproved } from '../../../../shared/enterprise/enterprise-allowlist'
 import type { ProviderProcessLaunch } from '../../../provider-process/provider-process-launch'
 import {
   configuredEnterpriseLlm,
@@ -54,6 +55,7 @@ export function prepareEnterpriseCodexLaunch(
   launch: ProviderProcessLaunch,
   configuration: EnterpriseLlmConfiguration | null
 ): ProviderProcessLaunch {
+  assertEnterpriseFrameworkApproved('codex')
   if (!configuration) {
     return launch
   }

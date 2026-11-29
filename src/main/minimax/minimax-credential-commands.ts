@@ -1,3 +1,4 @@
+import { assertEnterpriseProviderApproved } from '../../shared/enterprise/enterprise-allowlist'
 // Share host-local credential commands across IPC/RPC so paired saves reach the usage poller.
 import {
   clearMiniMaxSessionCookie,
@@ -78,6 +79,7 @@ export async function saveMiniMaxSessionCookieCredential(
   rateLimits: UsageRefresher | null,
   cookie: unknown
 ): Promise<MiniMaxCredentialsStatus> {
+  assertEnterpriseProviderApproved('minimax')
   // IPC/RPC values remain untrusted despite the declared type.
   if (typeof cookie !== 'string') {
     throw new Error('MiniMax session cookie must be a string')
@@ -110,6 +112,7 @@ export async function saveMiniMaxApiKeyCredential(
   rateLimits: UsageRefresher | null,
   key: unknown
 ): Promise<MiniMaxCredentialsStatus> {
+  assertEnterpriseProviderApproved('minimax')
   if (typeof key !== 'string') {
     throw new Error('MiniMax API key must be a string')
   }

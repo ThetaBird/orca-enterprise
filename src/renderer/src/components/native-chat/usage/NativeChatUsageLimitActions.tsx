@@ -8,6 +8,7 @@ import {
   useState
 } from 'react'
 import type { ReactNode } from 'react'
+import { isEnterpriseProviderApproved } from '../../../../../shared/enterprise/enterprise-allowlist'
 import { useAppStore } from '@/store/index'
 import { structuredChatTabById } from '@/lib/agent-session/tab-identity/structured-chat-tab-index'
 import { useStructuredChatTabConversationName } from '@/runtime/native-chat/naming/structured-conversation-name'
@@ -121,6 +122,7 @@ export function NativeChatUsageLimitActionsProvider({
   let account: ReactNode = null
   if (
     pane.agent === 'antigravity' &&
+    isEnterpriseProviderApproved(pane.agent) &&
     active &&
     pane.isVisible &&
     recovery.canSwitchAntigravityAccount
@@ -135,7 +137,12 @@ export function NativeChatUsageLimitActionsProvider({
       />
     )
   }
-  if (pane.agent === 'claude' && active && pane.isVisible) {
+  if (
+    pane.agent === 'claude' &&
+    isEnterpriseProviderApproved(pane.agent) &&
+    active &&
+    pane.isVisible
+  ) {
     if (canSwitchAccount === undefined) {
       account = <ProviderAccountChatButton provider="claude" target={pane.target} disabled busy />
     } else if (canSwitchAccount) {

@@ -1,8 +1,8 @@
+import { providerSearchCatalog } from './provider-account-search-catalog'
 import { translate } from '@/i18n/i18n'
-import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 import { translateSearchKeyword } from '../search/settings-search-keywords'
 
-export const getAccountsClaudeSearchEntries = createLocalizedCatalog(() => [
+export const getAccountsClaudeSearchEntries = providerSearchCatalog('claude', () => [
   {
     title: translate('auto.components.settings.accounts.search.be3a748ebb', 'Claude accounts'),
     description: translate(

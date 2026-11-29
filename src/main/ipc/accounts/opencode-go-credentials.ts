@@ -1,3 +1,4 @@
+import { assertEnterpriseProviderApproved } from '../../../shared/enterprise/enterprise-allowlist'
 import { ipcMain } from 'electron'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import {
@@ -34,6 +35,7 @@ export function registerOpenCodeGoCredentialsHandlers(
 ): void {
   ipc.handle('opencodeGoCredentials:getStatus', () => getOpenCodeGoCredentialsStatus())
   ipc.handle('opencodeGoCredentials:saveApiKey', async (_event, key: unknown) => {
+    assertEnterpriseProviderApproved('opencode')
     if (typeof key !== 'string') {
       throw new Error('OpenCode Go API key must be a string')
     }

@@ -8,6 +8,21 @@ disabled. Orca Mobile is unavailable in this edition, including for previously p
 phones. The local Android and iOS emulator tools remain available. Local Git status, diffs, commits, and worktrees still work. Public
 integrations and downloads that use Orca's network clients fail under the same policy.
 
+## Approve providers and frameworks before building
+
+Edit [enterprise-build-approvals.ts](../src/shared/enterprise/enterprise-build-approvals.ts)
+in the source checkout before building Orca. Both lists start empty. Use the
+`providers` list for provider accounts in Settings and `frameworks` for agent
+catalogs, installation and launch. Approving a framework and approving its
+provider account are independent. For managed Codex and Claude Code chat, add
+`codex` and `claude` to `frameworks`. Managed chat uses the gateway credential
+below and does not require an account in Settings.
+
+Distribute desktop and standalone runtime builds from the same allowlist.
+Changes require rebuilding. Launch environment variables and saved preferences
+cannot grant approval. Existing enterprise restrictions still apply to approved
+entries, including the restrictions on public sign-in and downloads.
+
 ## Configure enterprise chat
 
 Provision Codex and, if needed, Claude Code through your organization's software

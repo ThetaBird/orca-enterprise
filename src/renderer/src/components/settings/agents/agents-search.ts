@@ -1,3 +1,4 @@
+import { isEnterpriseFrameworkApproved } from '../../../../../shared/enterprise/enterprise-allowlist'
 import { getAgentSettingsRowId } from './agent-settings-navigation'
 import {
   getClaudeSubagentNavigationTitle,
@@ -202,6 +203,7 @@ const getAllAgentsPaneSearchEntries = createLocalizedCatalog(() => [
     keywords: getAgentWorkspaceTrustSearchKeywords()
   },
   {
+    id: 'codex-history-sharing',
     title: getCodexHistorySharingTitle(),
     description: getCodexHistorySharingDescription(),
     keywords: getCodexHistorySharingSearchKeywords()
@@ -249,7 +251,7 @@ const getAllAgentsPaneSearchEntries = createLocalizedCatalog(() => [
       ...translateSearchKeyword('auto.components.settings.agents.search.checks', 'checks')
     ]
   },
-  ...getAgentCacheTimerSearchEntries()
+  ...(isEnterpriseFrameworkApproved('claude') ? getAgentCacheTimerSearchEntries() : [])
 ])
 
 export function getAgentsPaneSearchEntries({
@@ -261,6 +263,13 @@ export function getAgentsPaneSearchEntries({
   includeCodexTerminalServerIsolation = true
 }: AgentsPaneSearchOptions = {}) {
   const hiddenIds = new Set<string>()
+  if (!isEnterpriseFrameworkApproved('claude')) {
+    hiddenIds.add('claude-subagent-navigation')
+  }
+  if (!isEnterpriseFrameworkApproved('codex')) {
+    hiddenIds.add('codex-history-sharing')
+    hiddenIds.add(CODEX_TERMINAL_SERVER_ISOLATION_SEARCH_ENTRY_ID)
+  }
   if (!includeAgentAwake) {
     hiddenIds.add(AGENT_AWAKE_SEARCH_ENTRY_ID)
   }

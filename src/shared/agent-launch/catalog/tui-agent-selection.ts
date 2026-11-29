@@ -1,5 +1,6 @@
 import type { TuiAgent } from './tui-agent'
 import type { GlobalSettings } from '../../settings/global-settings-types'
+import { isEnterpriseFrameworkApproved } from '../../enterprise/enterprise-allowlist'
 import { isTuiAgent } from './tui-agent-config'
 
 // Match desktop catalog order: this determines fallback priority without a selected default.
@@ -67,13 +68,14 @@ export function pickTuiAgent(
   // An older host can still name a removed agent (Gemini CLI) as its default.
   if (
     isTuiAgent(preferred) &&
+    isEnterpriseFrameworkApproved(preferred) &&
     (detectedSet.has(preferred) || chosenUsable?.(preferred)) &&
     !disabledSet.has(preferred)
   ) {
     return preferred
   }
   for (const agent of TUI_AGENT_AUTO_PICK_ORDER) {
-    if (detectedSet.has(agent) && !disabledSet.has(agent)) {
+    if (isEnterpriseFrameworkApproved(agent) && detectedSet.has(agent) && !disabledSet.has(agent)) {
       return agent
     }
   }
@@ -82,7 +84,9 @@ export function pickTuiAgent(
 
 /** A saved default naming a removed agent (Gemini CLI) falls back to automatic selection. */
 export function normalizeDefaultTuiAgent(value: unknown): TuiAgent | 'blank' | null {
-  return value === 'blank' || isTuiAgent(value) ? value : null
+  return value === 'blank' || (isTuiAgent(value) && isEnterpriseFrameworkApproved(value))
+    ? value
+    : null
 }
 
 export function normalizeDisabledTuiAgents(value: unknown): TuiAgent[] {
@@ -105,7 +109,9 @@ export function haveSameDisabledTuiAgents(left: unknown, right: unknown): boolea
 }
 
 export function isTuiAgentEnabled(agent: TuiAgent, disabled?: Iterable<unknown> | null): boolean {
-  return !normalizeDisabledTuiAgents(disabled).includes(agent)
+  return (
+    isEnterpriseFrameworkApproved(agent) && !normalizeDisabledTuiAgents(disabled).includes(agent)
+  )
 }
 
 export function buildAgentAvailabilitySettingsUpdate(
@@ -131,5 +137,7 @@ export function filterEnabledTuiAgents<T extends TuiAgent>(
   disabled?: Iterable<unknown> | null
 ): T[] {
   const disabledSet = new Set(normalizeDisabledTuiAgents(disabled))
-  return [...agents].filter((agent) => !disabledSet.has(agent))
+  return [...agents].filter(
+    (agent) => isEnterpriseFrameworkApproved(agent) && !disabledSet.has(agent)
+  )
 }

@@ -1,3 +1,4 @@
+import { ALL_TUI_AGENTS } from '../../../../../shared/agent-launch/catalog/tui-agent-display-names'
 import {
   KEYBINDING_DEFINITIONS,
   agentTabActionId
@@ -6,7 +7,7 @@ import type {
   KeybindingActionId,
   KeybindingDefinition
 } from '../../../../../shared/keybindings/types'
-import { normalizeDisabledTuiAgents } from '../../../../../shared/agent-launch/catalog/tui-agent-selection'
+import { isTuiAgentEnabled } from '../../../../../shared/agent-launch/catalog/tui-agent-selection'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import { localizeKeybindingDefinition } from './keybinding-title-copy'
 
@@ -20,7 +21,9 @@ export const EMPTY_DISABLED_TUI_AGENTS: readonly TuiAgent[] = []
 export function disabledAgentTabActionIds(
   disabledTuiAgents: readonly TuiAgent[]
 ): KeybindingActionId[] {
-  return normalizeDisabledTuiAgents(disabledTuiAgents).map((agent) => agentTabActionId(agent))
+  return ALL_TUI_AGENTS.filter((agent) => !isTuiAgentEnabled(agent, disabledTuiAgents)).map(
+    (agent) => agentTabActionId(agent)
+  )
 }
 
 export function groupDefinitions(

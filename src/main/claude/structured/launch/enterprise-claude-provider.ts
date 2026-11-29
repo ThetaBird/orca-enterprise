@@ -1,3 +1,4 @@
+import { assertEnterpriseFrameworkApproved } from '../../../../shared/enterprise/enterprise-allowlist'
 import type { Options } from '@anthropic-ai/claude-agent-sdk'
 import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
 import {
@@ -6,6 +7,7 @@ import {
 } from '../../../network/enterprise/enterprise-llm-configuration'
 
 function configuration() {
+  assertEnterpriseFrameworkApproved('claude')
   const config = readEnterpriseLlmConfiguration()
   if (!config.claudeUrl) {
     throw new Error(

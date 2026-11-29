@@ -1,3 +1,5 @@
+import { renderProviderAccountsSections } from './accounts-pane-sections'
+import { isEnterpriseProviderApproved } from '../../../../../shared/enterprise/enterprise-allowlist'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { withManagedAccountDisplayNames } from '../../../../../shared/agent-accounts/managed-account-display-names'
 import type {
@@ -19,16 +21,7 @@ import {
   watchProviderAccounts
 } from '@/runtime/provider-accounts/observations/runtime-provider-accounts-client'
 import { getAccountsClaudeSearchEntries } from './accounts-claude-search'
-import {
-  getAccountsCodexSearchEntries,
-  getAccountsCursorSearchEntries,
-  getAccountsGrokSearchEntries,
-  getAccountsAntigravitySearchEntries,
-  getAccountsLocationSearchEntries,
-  getAccountsMiniMaxSearchEntries,
-  getAccountsOpencodeSearchEntries,
-  getAccountsZcodePlanSearchEntries
-} from './accounts-search'
+import { getAccountsCodexSearchEntries } from './accounts-search'
 import { getRemoteAccountsPaneScope } from '../../provider-accounts/provider-account-scope'
 import { ProviderHostScopeControl } from '../../provider-accounts/ProviderHostScopeControl'
 import { SettingsSectionStack } from '../section-layout/SettingsSectionStack'
@@ -39,12 +32,8 @@ import {
   getProviderAccountActiveIdForView,
   providerAccountMatchesView
 } from '../../provider-accounts/provider-account-visibility'
-import { GrokAccountsSection } from './providers/GrokAccountsSection'
-import { AntigravityAccountsSection } from './providers/AntigravityAccountsSection'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client-target'
-import { CursorAccountsSection } from './providers/CursorAccountsSection'
-import { ZcodePlanAccountsSection } from './usage/ZcodePlanAccountsSection'
 import type {
   AccountsPaneProps,
   AccountsPaneSectionModel,
@@ -57,14 +46,8 @@ import { EMPTY_WSL_DISTROS, getSelectedAccountRuntime } from './scope/accounts-p
 import { getRuntimeSentenceLabel } from '../../../lib/provider-accounts/account-runtime-label'
 import { watchCodexConfigSyncStatus } from '../../../runtime/provider-accounts/codex-config-sync-observer'
 import { createAccountsPaneRunners } from './accounts-pane-account-actions'
-import { renderAccountsLocationSection } from './scope/accounts-pane-location-section'
 import { isSystemDefaultActive } from './scope/system-default-lanes'
-import { renderClaudeAccountsSection } from './claude/accounts-pane-claude-section'
-import { renderCodexAccountsSection } from './codex/accounts-pane-codex-section'
-import { renderOpenCodeAccountsSection } from './providers/accounts-pane-opencode-section'
-import { MiniMaxAccountsSection } from './usage/MiniMaxAccountsSection'
 import { useUsageHostSettings } from './usage/use-usage-host-settings'
-import { ManagedDataAccountsSection } from './providers/ManagedDataAccountsSection'
 import { renderAccountsRemovalDialogs } from './accounts-pane-removal-dialogs'
 
 export function AccountsPane({
@@ -151,8 +134,12 @@ export function AccountsPane({
     environmentId: string
     rateLimits: RateLimitState | null
   } | null>(null)
-  const claudeSectionShown = matchesSettingsSearch(searchQuery, getAccountsClaudeSearchEntries())
-  const codexSectionShown = matchesSettingsSearch(searchQuery, getAccountsCodexSearchEntries())
+  const claudeSectionShown =
+    isEnterpriseProviderApproved('claude') &&
+    matchesSettingsSearch(searchQuery, getAccountsClaudeSearchEntries())
+  const codexSectionShown =
+    isEnterpriseProviderApproved('codex') &&
+    matchesSettingsSearch(searchQuery, getAccountsCodexSearchEntries())
   const { claudeAccountPlans, codexAccountPlans } = useObservedAccountPlans({
     isRemoteAccountScope,
     ownerUsage:
@@ -220,7 +207,11 @@ export function AccountsPane({
   const [codexConfigSync, setCodexConfigSync] = useState<CodexConfigSyncStatus | null>(null)
   useEffect(() => {
     // Sync status describes local host homes; WSL/remote scopes mirror unrelated homes.
-    if (isRemoteAccountScope || accountRuntime.runtime !== 'host') {
+    if (
+      !isEnterpriseProviderApproved('codex') ||
+      isRemoteAccountScope ||
+      accountRuntime.runtime !== 'host'
+    ) {
       setCodexConfigSync(null)
       return
     }
@@ -251,6 +242,9 @@ export function AccountsPane({
   )
 
   useEffect(() => {
+    if (!isEnterpriseProviderApproved('claude') && !isEnterpriseProviderApproved('codex')) {
+      return
+    }
     const owner: RuntimeClientTarget = scopeEnvironmentId
       ? { kind: 'environment', environmentId: scopeEnvironmentId }
       : { kind: 'local' }
@@ -354,63 +348,16 @@ export function AccountsPane({
     runCodexAccountAction,
     recordOpenCodeSettingEdit
   }
-  // A desktop reads Grok/Cursor from its own files; the web client gets its server's meter.
-  const readsOwnerGrokCursor = !isRemoteAccountScope || isWebClientLocation()
-  const managedDataShown = !searchQuery || /opencode|devin|account/i.test(searchQuery)
-  const visibleSections = [
-    wslSupportedPlatform &&
-    !isRemoteAccountScope &&
-    !wslHostDistro &&
-    matchesSettingsSearch(searchQuery, getAccountsLocationSearchEntries())
-      ? renderAccountsLocationSection(model, t)
-      : null,
-    claudeSectionShown ? renderClaudeAccountsSection(model, t, intlLocale) : null,
-    codexSectionShown ? renderCodexAccountsSection(model, t, intlLocale) : null,
-    matchesSettingsSearch(searchQuery, getAccountsAntigravitySearchEntries()) ? (
-      <AntigravityAccountsSection
-        key={`antigravity:${accountOwnerKey}:${accountRuntime.runtime}:${accountRuntime.wslDistro ?? ''}`}
-        owner={accountOwner}
-        target={{ runtime: accountRuntime.runtime, wslDistro: accountRuntime.wslDistro }}
-        label={accountRuntimeSentenceLabel}
-        ownerPlatform={accountOwnerPlatform}
-      />
-    ) : null,
-    readsOwnerGrokCursor && matchesSettingsSearch(searchQuery, getAccountsGrokSearchEntries()) ? (
-      <GrokAccountsSection key="grok" />
-    ) : null,
-    managedDataShown ? (
-      <ManagedDataAccountsSection key={accountOwnerKey} provider="opencode" target={accountOwner} />
-    ) : null,
-    matchesSettingsSearch(searchQuery, getAccountsOpencodeSearchEntries())
-      ? renderOpenCodeAccountsSection(model, t)
-      : null,
-    managedDataShown ? (
-      <ManagedDataAccountsSection
-        key={`devin:${accountOwnerKey}`}
-        provider="devin"
-        target={accountOwner}
-      />
-    ) : null,
-    matchesSettingsSearch(searchQuery, getAccountsMiniMaxSearchEntries()) ? (
-      <MiniMaxAccountsSection
-        key={`minimax:${accountOwnerKey}`}
-        host={usageCredentialHost}
-        usageSettings={usageHostSettings}
-        miniMaxRateLimits={isRemoteAccountScope ? null : miniMaxRateLimits}
-        recordFeatureInteraction={recordFeatureInteraction}
-      />
-    ) : null,
-    readsOwnerGrokCursor && matchesSettingsSearch(searchQuery, getAccountsCursorSearchEntries()) ? (
-      <CursorAccountsSection key="cursor" />
-    ) : null,
-    matchesSettingsSearch(searchQuery, getAccountsZcodePlanSearchEntries()) ? (
-      <ZcodePlanAccountsSection
-        key={`zcode:${accountOwnerKey}`}
-        host={usageCredentialHost}
-        usageSettings={usageHostSettings}
-      />
-    ) : null
-  ]
+  const visibleSections = renderProviderAccountsSections(model, t, {
+    intlLocale,
+    accountOwnerKey,
+    claudeSectionShown,
+    codexSectionShown,
+    wslHostDistro,
+    usageCredentialHost,
+    usageHostSettings,
+    miniMaxRateLimits
+  })
 
   return (
     <div className="space-y-8">

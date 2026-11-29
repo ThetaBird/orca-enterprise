@@ -1,3 +1,4 @@
+import { assertEnterpriseProviderApproved } from '../../shared/enterprise/enterprise-allowlist'
 import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
 import type {
   ClaudeAccountSignIn,
@@ -102,6 +103,7 @@ export class ClaudeAccountService {
     channel: HostAccountSignInChannel,
     accountId?: string
   ): Promise<ClaudeRateLimitAccountsState> {
+    assertEnterpriseProviderApproved('claude')
     this.supersedePendingLogin()
     return this.serializeMutation(() =>
       this.registration.signIn(accountId ? { accountId } : { runtime: 'host' }, (folder) =>
@@ -126,12 +128,14 @@ export class ClaudeAccountService {
   }
 
   beginSignIn(request: ClaudeSignInRequest = {}): Promise<ClaudeAccountSignIn> {
+    assertEnterpriseProviderApproved('claude')
     return this.serializeMutation(() => this.registration.begin(request))
   }
 
   finishSignIn(
     signIn: Omit<ClaudeAccountSignIn, 'configDir'>
   ): Promise<ClaudeRateLimitAccountsState> {
+    assertEnterpriseProviderApproved('claude')
     return this.serializeMutation(() => this.registration.finish(signIn))
   }
 
@@ -168,6 +172,7 @@ export class ClaudeAccountService {
   }
 
   selectAccount(accountId: string | null): Promise<ClaudeRateLimitAccountsState> {
+    assertEnterpriseProviderApproved('claude')
     this.supersedePendingLogin()
     return this.serializeMutation(() => this.trackSelection(() => this.selection.select(accountId)))
   }
@@ -176,6 +181,7 @@ export class ClaudeAccountService {
     accountId: string | null,
     target?: ClaudeAccountSelectionTarget
   ): Promise<ClaudeRateLimitAccountsState> {
+    assertEnterpriseProviderApproved('claude')
     this.supersedePendingLogin()
     return this.serializeMutation(() =>
       this.trackSelection(() => this.selection.select(accountId, target))
@@ -248,6 +254,7 @@ export class ClaudeAccountService {
     request: ClaudeSignInRequest,
     copyLink: boolean
   ): Promise<ClaudeRateLimitAccountsState> {
+    assertEnterpriseProviderApproved('claude')
     this.supersedePendingLogin()
     // Expose the link promise before queueing so the renderer can request it immediately.
     const signInLink = copyLink ? Promise.withResolvers<string | null>() : null
