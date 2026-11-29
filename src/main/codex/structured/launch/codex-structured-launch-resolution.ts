@@ -46,7 +46,11 @@ import {
   nothingExchangedOn,
   type SavedProviderTurnReads
 } from '../../../native-chat/agent-session-journal/journal-provider-turn-saved'
-import { enterpriseCodexConfig, configuredEnterpriseLlm } from './enterprise-codex-provider'
+import {
+  enterpriseCodexConfig,
+  configuredEnterpriseLlm,
+  selectEnterpriseModel
+} from './enterprise-codex-provider'
 
 export type CodexStructuredLaunchPartDeps = {
   resolveLaunchArgs: () => Promise<string[]> | string[]
@@ -155,7 +159,9 @@ export function codexStructuredLaunchPart(
     const head = agentSessionProviderHandleChainHead(record.providerHandleChain)
     const resumeThreadId = head?.handle.nativeId ?? null
     // Match the first turn's model to avoid duplicate prompt injection on a model switch.
-    const model = enterprise?.model ?? record.options?.model
+    const model = enterprise
+      ? selectEnterpriseModel(record.options?.model, enterprise.models, enterprise.model)
+      : record.options?.model
     const visuals = await basis.visuals()
     const launchDirectory = await basis.launchDirectory()
     const selectedHome = await deps.prepareLaunchAccountHome?.(record, launchDirectory)
@@ -241,7 +247,7 @@ export function codexStructuredLaunchPart(
             }
           : {}),
         ...(enterprise
-          ? { threadConfig: { ...threadConfig, ...enterpriseCodexConfig(enterprise) } }
+          ? { threadConfig: { ...threadConfig, ...enterpriseCodexConfig(enterprise, model) } }
           : threadConfig
             ? { threadConfig }
             : {}),

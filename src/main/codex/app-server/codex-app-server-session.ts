@@ -24,7 +24,7 @@ import {
 import { createProviderRecordReader } from '../../provider-process/provider-record-reader'
 import { oversizedLineError } from './codex-app-server-frame-size-error'
 import {
-  enterpriseCodexArgs,
+  prepareEnterpriseCodexLaunch,
   enterpriseCodexRequest,
   configuredEnterpriseLlm
 } from '../structured/launch/enterprise-codex-provider'
@@ -76,15 +76,15 @@ export async function runCodexAppServerSession<T>(
   invocation.signal?.throwIfAborted()
   const enterprise = configuredEnterpriseLlm()
   // Strip CODEX_HOME after the overlay so default-home grants target the real ~/.codex.
-  const childEnv = resolveProviderChildEnv(invocation, processEnvWithoutAgentSession())
-  Object.assign(childEnv, enterprise && { ORCA_ENTERPRISE_LLM_API_KEY: enterprise.apiKey })
+  const launch = prepareEnterpriseCodexLaunch(invocation, enterprise)
+  const childEnv = resolveProviderChildEnv(launch, processEnvWithoutAgentSession())
   const pairedEnv = invocation.cliPath
     ? withCliRuntimeOnPath(invocation.cliPath, childEnv)
     : childEnv
   const managed = spawnManagedProviderProcess(
     {
       command: invocation.command,
-      args: enterprise ? enterpriseCodexArgs(invocation.args, enterprise) : invocation.args,
+      args: launch.args,
       cwd: invocation.cwd
     },
     {

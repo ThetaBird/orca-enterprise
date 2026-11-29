@@ -1,3 +1,4 @@
+import { enterpriseAgentModelCatalog } from '../../agent-model-catalog/enterprise-agent-model-catalog'
 import { readAcpForkSupport } from '../../../acp/capabilities/acp-fork-support'
 import { supportsSessionAccountUsage } from '../../../../shared/agent-session/lifecycle/accounts/agent-session-account-usage'
 import { structuredAgentSessionCatalogScopeOwned } from './structured-agent-session-catalog-reads'
@@ -243,6 +244,7 @@ export async function readStructuredAgentSessionOptions(
       current.serviceTier = projected.options.serviceTier
     }
   }
+  const enterprise = enterpriseAgentModelCatalog(agent)
   return {
     ...options,
     ...recovery,
@@ -259,6 +261,13 @@ export async function readStructuredAgentSessionOptions(
             ...row,
             efforts: []
           }))
+        }
+      : {}),
+    ...(enterprise.origin !== 'unknown'
+      ? {
+          models: enterprise.models,
+          modelsKnown: undefined,
+          listedModelIds: enterprise.models.map(({ id }) => id)
         }
       : {}),
     current: {

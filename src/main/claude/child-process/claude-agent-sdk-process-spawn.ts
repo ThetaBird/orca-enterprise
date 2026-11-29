@@ -1,3 +1,5 @@
+import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
+import { enterpriseClaudeEnvironment } from '../structured/launch/enterprise-claude-provider'
 import { withOrcaClaudeChatEntrypoint } from '../../../shared/agent-launch/startup/claude-chat-entrypoint'
 import { awaitProviderChildSpawn, type ProviderChild } from '../../provider-process/provider-child'
 import type { ProviderProcessSpawner } from '../../provider-process/provider-process-spawn'
@@ -86,13 +88,16 @@ export function createClaudeCodeProcessSpawn(
   },
   onStdout?: (chunk: Buffer | string) => void
 ): ClaudeCodeProcessSpawn {
-  const relayChatKey = launch?.relayChatKey
+  const relayChatKey = isEnterpriseEdition() ? undefined : launch?.relayChatKey
   let managed: ManagedProviderProcess | null = null
   let relayed = false
   let taking: ReturnType<typeof claudeRelaySdkRecordTaking> | null = null
   let bound: Promise<void> = Promise.resolve()
   return {
     spawn: (options) => {
+      if (isEnterpriseEdition() && launch?.prefixArgs?.length) {
+        throw new Error('Enterprise Claude does not allow custom command arguments')
+      }
       const args = [...options.args]
       // The SDK runs script programs through a runtime, keeping the script at argv[0].
       const script = launch && /\.(?:js|mjs|ts|tsx|jsx)$/.test(launch.pathToClaudeCodeExecutable)
@@ -102,7 +107,10 @@ export function createClaudeCodeProcessSpawn(
         args,
         ...(options.cwd === undefined ? {} : { cwd: options.cwd })
       }
-      const inheritedEnv = withOrcaClaudeChatEntrypoint(definedEnv(options.env), platform)
+      const inheritedEnv = withOrcaClaudeChatEntrypoint(
+        enterpriseClaudeEnvironment(definedEnv(options.env)),
+        platform
+      )
       // SDK abort would kill the child outside Orca's ladder, losing observed exit proof.
       const direct = (): ManagedProviderProcess =>
         spawnManagedProviderProcess(processLaunch, {

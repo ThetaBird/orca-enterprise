@@ -1,56 +1,24 @@
 import type { ProviderProcessLaunch } from '../../../provider-process/provider-process-launch'
-import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
+import {
+  configuredEnterpriseLlm,
+  readEnterpriseLlmConfiguration,
+  selectEnterpriseModel,
+  type EnterpriseLlmConfiguration
+} from '../../../network/enterprise/enterprise-llm-configuration'
+export { configuredEnterpriseLlm, readEnterpriseLlmConfiguration, selectEnterpriseModel }
+export type { EnterpriseLlmConfiguration }
 import { readRecord } from '../../app-server/codex-item-field-readers'
 export const ENTERPRISE_CODEX_PROVIDER = 'orca-enterprise'
 
-export type EnterpriseLlmConfiguration = {
-  url: string
-  model: string
-  apiKey: string
-}
-
-export function readEnterpriseLlmConfiguration(
-  env: NodeJS.ProcessEnv = process.env
-): EnterpriseLlmConfiguration {
-  const url = env.ORCA_ENTERPRISE_LLM_URL?.trim()
-  const model = env.ORCA_ENTERPRISE_LLM_MODEL?.trim()
-  const apiKey = env.ORCA_ENTERPRISE_LLM_API_KEY?.trim()
-  if (!url || !model || !apiKey) {
-    throw new Error(
-      'Configure ORCA_ENTERPRISE_LLM_URL, ORCA_ENTERPRISE_LLM_MODEL and ORCA_ENTERPRISE_LLM_API_KEY before starting an enterprise chat.'
-    )
-  }
-  let endpoint: URL
-  try {
-    endpoint = new URL(url)
-  } catch {
-    throw new Error('ORCA_ENTERPRISE_LLM_URL must be an absolute API base URL.')
-  }
-  const loopback = ['127.0.0.1', '[::1]', 'localhost'].includes(endpoint.hostname)
-  if (
-    (endpoint.protocol !== 'https:' && !(loopback && endpoint.protocol === 'http:')) ||
-    endpoint.username ||
-    endpoint.password ||
-    endpoint.search ||
-    endpoint.hash
-  ) {
-    throw new Error(
-      'ORCA_ENTERPRISE_LLM_URL requires HTTPS (or HTTP on loopback) without credentials, query or fragment.'
-    )
-  }
-  return { url: endpoint.href.replace(/\/$/, ''), model, apiKey }
-}
-
-export function configuredEnterpriseLlm(): EnterpriseLlmConfiguration | null {
-  return isEnterpriseEdition() ? readEnterpriseLlmConfiguration() : null
-}
-
 export function enterpriseCodexConfig(
-  configuration: EnterpriseLlmConfiguration
+  configuration: EnterpriseLlmConfiguration,
+  model: unknown = configuration.model
 ): Record<string, unknown> {
+  const selected = selectEnterpriseModel(model, configuration.models, configuration.model)
   return {
     model_provider: ENTERPRISE_CODEX_PROVIDER,
-    model: configuration.model,
+    model: selected,
+    review_model: selected,
     [`model_providers.${ENTERPRISE_CODEX_PROVIDER}`]: {
       name: 'Enterprise',
       base_url: configuration.url,
@@ -93,7 +61,15 @@ export function prepareEnterpriseCodexLaunch(
     ...launch,
     args: enterpriseCodexArgs(launch.args, configuration),
     env: { ...launch.env, ORCA_ENTERPRISE_LLM_API_KEY: configuration.apiKey },
-    envToDelete: launch.envToDelete?.filter((key) => key !== 'ORCA_ENTERPRISE_LLM_API_KEY')
+    envToDelete: [
+      ...(launch.envToDelete ?? []).filter((key) => key !== 'ORCA_ENTERPRISE_LLM_API_KEY'),
+      'HTTP_PROXY',
+      'HTTPS_PROXY',
+      'ALL_PROXY',
+      'http_proxy',
+      'https_proxy',
+      'all_proxy'
+    ]
   }
 }
 
@@ -108,22 +84,34 @@ export function enterpriseCodexRequest(
   if (method.startsWith('account/login') || /^config\/.*write/i.test(method)) {
     throw new Error('Account login and provider configuration changes are disabled in enterprise.')
   }
-  if (method === 'thread/start' || method === 'thread/fork') {
+  if (method === 'thread/start' || method === 'thread/fork' || method === 'thread/resume') {
+    const model = selectEnterpriseModel(params?.model, configuration.models, configuration.model)
     const inherited = Object.entries(readRecord(params?.config)).filter(
       ([key]) => key !== 'model_providers' && !key.startsWith('model_providers.')
     )
+    const config = {
+      ...Object.fromEntries(inherited),
+      ...enterpriseCodexConfig(configuration, model)
+    }
+    if (method === 'thread/resume' && params?.model == null) {
+      delete config.model
+    }
     return {
       ...params,
-      model: configuration.model,
+      ...(method === 'thread/resume' && params?.model == null ? {} : { model }),
       modelProvider: ENTERPRISE_CODEX_PROVIDER,
-      config: {
-        ...Object.fromEntries(inherited),
-        ...enterpriseCodexConfig(configuration)
-      }
+      config
     }
   }
-  if (method === 'turn/start') {
-    return { ...params, model: configuration.model }
+  const collaborationModel = readRecord(readRecord(params?.collaborationMode).settings).model
+  if (collaborationModel != null) {
+    selectEnterpriseModel(collaborationModel, configuration.models, configuration.model)
+  }
+  if (params?.model != null) {
+    return {
+      ...params,
+      model: selectEnterpriseModel(params.model, configuration.models, configuration.model)
+    }
   }
   return params
 }

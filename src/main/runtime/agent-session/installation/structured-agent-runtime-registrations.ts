@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
 import { registerAcpRelayAgent } from '../../../acp/process/acp-relay-work-markers'
 import { AcpAtRestCommandCatalog } from '../../../acp/discovery/acp-at-rest-commands'
 import { resolveNativeChatVisualsSkillLocation } from '../../../native-chat/conversation-files/native-chat-visuals-skill-location'
@@ -125,11 +126,17 @@ function createClaudeAdapter(
   const resolveAccountHome = deps.resolveAgentAccountHome
   return createStructuredClaudeRuntimeAdapter({
     store,
-    namingInputs: claudeNamingInvocation(
-      structuredAgentLaunchSources(context),
-      () => deps.resolveLaunchArgs('claude'),
-      deps.resolveClaudeCommand
-    ),
+    ...(!isEnterpriseEdition()
+      ? {
+          namingInputs: claudeNamingInvocation(
+            structuredAgentLaunchSources(context),
+            () => deps.resolveLaunchArgs('claude'),
+            deps.resolveClaudeCommand
+          ),
+          atRestCommandProbe: createClaudeCommandCatalogProbe(claudeListingDeps(context)),
+          atRestDiscovery: claudeAtRestDiscovery(deps)
+        }
+      : {}),
     resolveWorkspacePath: deps.resolveWorkspacePath,
     ...(resolveAccountHome ? { resolveAccountHome: () => resolveAccountHome('claude') } : {}),
     resolveLaunch: composeStructuredLaunch(
@@ -150,8 +157,6 @@ function createClaudeAdapter(
     ...(deps.claudeCliFlags ? { claudeCliFlags: deps.claudeCliFlags } : {}),
     ...(overlay ? { resolveClaudeLaunchEnv: overlay } : {}),
     resolveClaudeInheritedEnv: context.environment.resolveBaseEnvironment,
-    atRestCommandProbe: createClaudeCommandCatalogProbe(claudeListingDeps(context)),
-    atRestDiscovery: claudeAtRestDiscovery(deps),
     onLifecycleEvent: context.deliverLifecycle,
     logger: deps.logger,
     onChildWorkEvidence: (sessionId, evidence, producer) =>

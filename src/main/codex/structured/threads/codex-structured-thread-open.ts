@@ -21,7 +21,8 @@ import {
   ENTERPRISE_CODEX_PROVIDER,
   assertEnterpriseCodexConfig,
   enterpriseCodexConfig,
-  configuredEnterpriseLlm
+  configuredEnterpriseLlm,
+  selectEnterpriseModel
 } from '../launch/enterprise-codex-provider'
 
 export type CodexOpenedThread = {
@@ -105,7 +106,7 @@ export async function openCodexThread(
   const config = {
     ...launch.threadConfig,
     ...shellEnvironmentSetConfig(launch.commandEnv),
-    ...(enterprise && enterpriseCodexConfig(enterprise))
+    ...(enterprise && enterpriseCodexConfig(enterprise, launch.model))
   }
   const threadSettings = {
     cwd: launch.cwd,
@@ -226,6 +227,12 @@ export async function openCodexThread(
       ? (result.thread as Record<string, unknown>)
       : {}
   const model = nonEmptyString(result.model)
+  if (enterprise) {
+    if (!model) {
+      throw new Error('Codex did not report its enterprise model. Chat is blocked.')
+    }
+    selectEnterpriseModel(model, enterprise.models, enterprise.model)
+  }
   const effort = nonEmptyString(result.reasoningEffort)
   const serviceTierKnown = Object.hasOwn(result, 'serviceTier')
   const serviceTier = nonEmptyString(result.serviceTier)

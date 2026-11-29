@@ -1,3 +1,4 @@
+import { requireEnterpriseAgent } from '../../../network/enterprise/enterprise-llm-configuration'
 import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
 // Compose shared admission, cwd, environment, visuals and child sealing; agent parts add only agent-specific inputs and never set cwd/sealed env.
 
@@ -153,9 +154,7 @@ function admittedRecord(
   store: StructuredAgentLaunchSources['store'],
   sessionId: string
 ): AgentSessionRecord {
-  if (isEnterpriseEdition() && definition.agent !== 'codex') {
-    throw new Error('Enterprise chats require Codex configured with the enterprise LLM endpoint.')
-  }
+  requireEnterpriseAgent(definition.agent)
   if (store.selectWritableRecord(sessionId).kind === 'missing') {
     throw new Error(`no durable agent-session record for ${sessionId}`)
   }

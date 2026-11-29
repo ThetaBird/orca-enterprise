@@ -8,31 +8,41 @@ disabled. Orca Mobile is unavailable in this edition, including for previously p
 phones. The local Android and iOS emulator tools remain available. Local Git status, diffs, commits, and worktrees still work. Public
 integrations and downloads that use Orca's network clients fail under the same policy.
 
-## Configure Codex chat
+## Configure enterprise chat
 
-Provision Codex on the workstation through your organization's software distribution.
-Set these variables in the managed launch environment for Orca and its local runtime.
+Provision Codex and, if needed, Claude Code through your organization's software
+distribution. Set these variables in the managed launch environment for Orca
+and its local runtime.
 
-| Variable                      | Value                                                                                                                                             |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ORCA_ENTERPRISE_LLM_URL`     | Base URL of the organization's OpenAI Responses-compatible gateway, such as `https://models.corp.example/v1`. HTTPS is required outside loopback. |
-| `ORCA_ENTERPRISE_LLM_MODEL`   | Exact model ID at that gateway.                                                                                                                   |
-| `ORCA_ENTERPRISE_LLM_API_KEY` | Bearer credential for the gateway, supplied by your organization's secret delivery system.                                                        |
+| Variable                        | Value                                                                                                                                                                                    |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ORCA_ENTERPRISE_LLM_URL`       | Required. OpenAI Responses-compatible gateway base URL, such as `https://models.corp.example/openai/v1`.                                                                                 |
+| `ORCA_ENTERPRISE_LLM_API_KEY`   | Required. Gateway credential supplied by your organization's secret delivery system.                                                                                                     |
+| `ORCA_ENTERPRISE_LLM_MODEL`     | Required. Default Codex model ID.                                                                                                                                                        |
+| `ORCA_ENTERPRISE_LLM_MODELS`    | Optional. Comma-separated additional model IDs for Codex.                                                                                                                                |
+| `ORCA_ENTERPRISE_CLAUDE_URL`    | Optional. Enables Claude Code through an Anthropic Messages-compatible base URL on the same origin, such as `https://models.corp.example/anthropic`. Claude Code appends `/v1/messages`. |
+| `ORCA_ENTERPRISE_CLAUDE_MODEL`  | Optional. Default Claude Code model ID. Defaults to the value of `ORCA_ENTERPRISE_LLM_MODEL`.                                                                                            |
+| `ORCA_ENTERPRISE_CLAUDE_MODELS` | Optional. Comma-separated additional model IDs for Claude Code.                                                                                                                          |
 
-Restart Orca and the local runtime after changing these values. Start a new Codex
-chat. Managed Codex chat requires all three values and uses the enterprise provider.
-Existing vendor-provider conversations remain available in local history. Start a
-new chat to submit prompts to the enterprise gateway.
+HTTPS is required outside loopback. The gateway must accept the configured key
+on both routes when Claude Code is enabled. The model picker lists the default
+and any additional models for the selected agent. Switch models in the picker
+without restarting Orca. Changing the gateway, key, or approved model lists
+requires restarting Orca and its local runtime.
+
+Managed chat is available for Codex and for Claude Code when its gateway route
+is configured. Use a new chat when moving from an existing vendor-provider
+conversation. Other managed provider launches are disabled.
 
 ## Restrict workstation egress
 
 Deploy Orca under an OS or network policy that denies outbound traffic by default
 and permits only your model gateway and the infrastructure it needs. Apply the
-policy to Electron, the local runtime, Codex, and their child processes. Keep
+policy to Electron, the local runtime, the agent CLIs, and their child processes. Keep
 loopback available for local IPC and development previews.
 
 Orca's in-process checks cover its ordinary TCP and Chromium URL request paths.
-A terminal, Git hook, workspace script, native helper, local proxy, or Codex tool
+A terminal, Git hook, workspace script, native helper, local proxy, or agent tool
 can have network access of its own under the workstation's security policy.
 The network policy also governs redirects and secondary calls made by those
 processes. Configure the policy before handling enterprise data.

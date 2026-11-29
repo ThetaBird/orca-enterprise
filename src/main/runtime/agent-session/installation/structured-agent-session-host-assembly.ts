@@ -1,3 +1,4 @@
+import { enterpriseAgentAvailable } from '../../../network/enterprise/enterprise-llm-configuration'
 // Loaded on first host install: the host, router and every provider adapter stay out of startup.
 
 import { writeStructuredAgentSessionOrcaNote } from '../../../native-chat/agent-session-wire/structured-agent-session-orca-note'
@@ -60,9 +61,9 @@ export async function installOnJournal(
     }),
     host: () => host
   }
-  const registrations = STRUCTURED_AGENT_RUNTIME_REGISTRATIONS.map(
-    ({ definition, createAdapter }) => ({ definition, adapter: createAdapter(context) })
-  )
+  const registrations = STRUCTURED_AGENT_RUNTIME_REGISTRATIONS.filter(({ definition }) =>
+    enterpriseAgentAvailable(definition.agent)
+  ).map(({ definition, createAdapter }) => ({ definition, adapter: createAdapter(context) }))
   const agents = new StructuredAgentRegistry(registrations)
   const adapter = new StructuredAgentSessionAdapterRouter(agents, async () => {
     await Promise.all(registrations.map((registration) => registration.adapter.closeAll()))

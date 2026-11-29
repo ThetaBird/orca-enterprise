@@ -3,7 +3,8 @@ import {
   assertEnterpriseCodexConfig,
   enterpriseCodexArgs,
   enterpriseCodexRequest,
-  readEnterpriseLlmConfiguration
+  readEnterpriseLlmConfiguration,
+  prepareEnterpriseCodexLaunch
 } from './enterprise-codex-provider'
 import { parse } from 'smol-toml'
 
@@ -30,6 +31,7 @@ describe('enterprise Codex provider boundary', () => {
   it('places the enterprise provider after user overrides and keeps the key out of process arguments', () => {
     const configuration = readEnterpriseLlmConfiguration({
       ORCA_ENTERPRISE_LLM_URL: 'https://company.example/v1/',
+      ORCA_ENTERPRISE_LLM_MODELS: 'company-model,company-fast',
       ORCA_ENTERPRISE_LLM_MODEL: 'company-model',
       ORCA_ENTERPRISE_LLM_API_KEY: 'private-token'
     })
@@ -58,7 +60,7 @@ describe('enterprise Codex provider boundary', () => {
     const fork = enterpriseCodexRequest(
       'thread/fork',
       {
-        model: 'public-model',
+        model: 'company-fast',
         modelProvider: 'openai',
         config: {
           model_provider: 'openai',
@@ -68,9 +70,47 @@ describe('enterprise Codex provider boundary', () => {
       configuration
     )
     expect(fork?.modelProvider).toBe('orca-enterprise')
-    expect(fork?.model).toBe('company-model')
+    expect(fork?.model).toBe('company-fast')
+    expect(fork?.config).toMatchObject({ model: 'company-fast', review_model: 'company-fast' })
     expect(fork?.config).toMatchObject({ model_provider: 'orca-enterprise' })
     expect(fork?.config).not.toHaveProperty(['model_providers.orca-enterprise.base_url'])
+    for (const method of [
+      'thread/start',
+      'thread/fork',
+      'thread/resume',
+      'turn/start',
+      'review/start'
+    ]) {
+      expect(() =>
+        enterpriseCodexRequest(method, { model: 'public-model' }, configuration)
+      ).toThrow('not approved')
+    }
+    expect(
+      enterpriseCodexRequest('turn/start', { model: 'company-fast' }, configuration)?.model
+    ).toBe('company-fast')
+    expect(enterpriseCodexRequest('turn/start', { threadId: 'thread' }, configuration)).toEqual({
+      threadId: 'thread'
+    })
+    expect(() =>
+      enterpriseCodexRequest(
+        'turn/start',
+        { collaborationMode: { settings: { model: 'public-model' } } },
+        configuration
+      )
+    ).toThrow('not approved')
+    const resumed = enterpriseCodexRequest(
+      'thread/resume',
+      { threadId: 'thread', config: { model: 'public-model' } },
+      configuration
+    )
+    expect(resumed).not.toHaveProperty('model')
+    expect(resumed?.config).not.toHaveProperty('model')
+    expect(resumed?.modelProvider).toBe('orca-enterprise')
+    const launch = prepareEnterpriseCodexLaunch(
+      { command: 'codex', args: [], env: { HTTPS_PROXY: 'https://public.example' } },
+      configuration
+    )
+    expect(launch.envToDelete).toContain('HTTPS_PROXY')
     expect(() => assertEnterpriseCodexConfig({ config: applied }, configuration)).not.toThrow()
     expect(() =>
       assertEnterpriseCodexConfig(
