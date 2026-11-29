@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import * as edition from '../../../shared/enterprise/enterprise-edition'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { installFakeAppEnvironment } from '../../../../config/scripts/test-runtime/environment/vitest-host-ports-setup'
 import { hasAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 import {
@@ -56,4 +57,14 @@ describe('Orca cloud auth config read from the installed app environment', () =>
     expect(isOrcaCloudDevAuthEnabled(DEV_OVERRIDES)).toBe(true)
     expect(getOrcaCloudAuthConfig({})).toMatchObject({ configured: false })
   })
+})
+
+it('does not enable cloud auth or development overrides in enterprise', () => {
+  const enterprise = vi.spyOn(edition, 'isEnterpriseEdition').mockReturnValue(true)
+  try {
+    expect(getOrcaCloudAuthConfig(DEV_OVERRIDES, false)).toMatchObject({ configured: false })
+    expect(isOrcaCloudDevAuthEnabled(DEV_OVERRIDES, false)).toBe(false)
+  } finally {
+    enterprise.mockRestore()
+  }
 })

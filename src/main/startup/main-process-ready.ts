@@ -3,6 +3,7 @@ import { mainProcessState as state } from './main-process-state'
 import { markHostShuttingDown } from './quit/host-shutdown-state'
 import { initializeReadyFoundation } from './main-process-ready-foundation'
 import { initializeReadyRuntimeServices } from './main-process-ready-runtime'
+import { initializeEnterpriseGatewaySettings } from '../ipc/settings/enterprise-gateway-settings'
 import { releaseDesktopActivationAfter } from './serve-launch/serve-desktop-activation'
 import {
   initializeMainProcessRuntimeLaunch,
@@ -22,6 +23,9 @@ export async function initializeMainProcessReady(
   try {
     await initializeReadyFoundation()
     await state.wslMoveStartupRewriteReady
+    if (state.activeOrcaProfile) {
+      await initializeEnterpriseGatewaySettings(state.activeOrcaProfile.profileDirectory)
+    }
     await initializeReadyRuntimeServices()
     // Window creation can proceed while translations and the native menu initialize.
     const i18nAndMenuReady = initializeMainProcessI18nAndMenu()

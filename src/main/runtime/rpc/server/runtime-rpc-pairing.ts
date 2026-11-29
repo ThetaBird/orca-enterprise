@@ -1,3 +1,5 @@
+import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseLoopbackHost } from '../../../../shared/enterprise/enterprise-local-host'
 import type { RuntimeDeviceGrant } from '../callers/rpc-method-permission'
 import type { DeviceRegistry } from './pairing/device-registry'
 import type { DeviceScope } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
@@ -222,6 +224,12 @@ export class RuntimeRpcPairing extends RuntimeRpcNetworkExposure {
         webClientUrl: string | null
         offerExpiresAt: number | null
       } {
+    if (isEnterpriseEdition() && (args.scope === 'mobile' || args.reach !== 'this-computer')) {
+      return pairingUnavailable(
+        'network_exposure_failed',
+        'Remote pairing is disabled by enterprise policy.'
+      )
+    }
     if (this.pairingInitializationFailure) {
       return this.pairingInitializationFailure
     }
@@ -245,6 +253,12 @@ export class RuntimeRpcPairing extends RuntimeRpcNetworkExposure {
       return pairingUnavailable(advertised.reason, advertised.guidance)
     }
     const endpoint = advertised.endpoint
+    if (isEnterpriseEdition() && !isEnterpriseLoopbackHost(new URL(endpoint).hostname)) {
+      return pairingUnavailable(
+        'invalid_advertised_endpoint',
+        'Enterprise pairing requires a loopback address.'
+      )
+    }
     const deviceName = args.name ?? `CLI ${new Date().toLocaleDateString()}`
     const scope = args.scope ?? 'runtime'
     let device: TokenDeviceEntry

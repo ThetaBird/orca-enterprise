@@ -1,4 +1,4 @@
-import { shell } from 'electron'
+import { openEnterpriseExternalUrl } from '../../network/enterprise/enterprise-electron-egress'
 import { isClaudeLocalSignInLink } from '../../claude-accounts/sign-in/claude-sign-in-browser'
 import { isCodexLoginAuthUrl } from '../../codex-accounts/login/codex-login-auth-url'
 
@@ -31,7 +31,7 @@ export function openAccountSignInLink(provider: AccountSignInProvider, signInLin
     )
     return
   }
-  void shell.openExternal(new URL(signInLink).toString()).catch((error: unknown) => {
+  void openEnterpriseExternalUrl(new URL(signInLink).toString()).catch((error: unknown) => {
     console.warn(`[${provider}-accounts] Could not open the sign-in link:`, error)
   })
 }

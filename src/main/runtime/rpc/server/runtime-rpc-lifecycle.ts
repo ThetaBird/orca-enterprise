@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
 import { stat } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import { AGENT_LAUNCH_RUNTIME_CAPABILITY } from '../../../../shared/agent-launch/contracts/agent-launch-runtime-capability'
@@ -198,17 +199,16 @@ export class RuntimeRpcLifecycle extends RuntimeRpcWebSocketDispatch {
 
   // Default to loopback until explicit network pairing or a connected network-reach grant; local-only browser grants must never trigger reconnect exposure (STA-2370).
   protected resolveInitialWebSocketBindHost(): string {
-    if (this.pinnedBindHost) {
-      return this.pinnedBindHost
+    const pinnedHost = isEnterpriseEdition() ? WS_BIND_HOST_LOOPBACK : this.pinnedBindHost
+    if (pinnedHost) {
+      return pinnedHost
     }
-    if (this.exposeNetworkByDefault) {
-      return WS_BIND_HOST_ALL_INTERFACES
-    }
-    const hasConnectedNetworkDevice =
+    const exposeNetwork =
+      this.exposeNetworkByDefault ||
       this.deviceRegistry
         ?.listDevices()
-        .some((device) => device.lastSeenAt > 0 && device.pairingReach !== 'this-computer') ?? false
-    return hasConnectedNetworkDevice ? WS_BIND_HOST_ALL_INTERFACES : WS_BIND_HOST_LOOPBACK
+        .some((device) => device.lastSeenAt > 0 && device.pairingReach !== 'this-computer')
+    return exposeNetwork ? WS_BIND_HOST_ALL_INTERFACES : WS_BIND_HOST_LOOPBACK
   }
 
   // Share WS construction/wiring between startup and pairing-time rebind.

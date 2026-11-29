@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
 import { shell, type WebContents } from 'electron'
 import { normalizeExternalBrowserUrl } from '../../../shared/browser/navigation/browser-url'
 import { isRendererDocumentNavigation } from './renderer-document-navigation'
@@ -6,7 +7,7 @@ import { isRendererDocumentNavigation } from './renderer-document-navigation'
 export function installPrivilegedWindowNavigationPolicy(contents: WebContents): void {
   contents.setWindowOpenHandler(({ url }) => {
     const externalUrl = normalizeExternalBrowserUrl(url)
-    if (externalUrl) {
+    if (!isEnterpriseEdition() && externalUrl) {
       void shell.openExternal(externalUrl)
     }
     return { action: 'deny' }
@@ -18,7 +19,7 @@ export function installPrivilegedWindowNavigationPolicy(contents: WebContents): 
       return
     }
     const externalUrl = normalizeExternalBrowserUrl(url)
-    if (externalUrl) {
+    if (!isEnterpriseEdition() && externalUrl) {
       void shell.openExternal(externalUrl)
     }
     event.preventDefault()

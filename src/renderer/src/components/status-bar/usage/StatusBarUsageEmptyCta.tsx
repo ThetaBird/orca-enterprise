@@ -3,7 +3,7 @@ import { BarChart3 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { EyeOffDismissButton } from '@/components/dismiss/EyeOffDismissButton'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
-import { AgentIcon } from '@/components/agent/icons/AgentIcon'
+import { isEnterpriseProviderApproved } from '../../../../../shared/enterprise/enterprise-allowlist'
 import { useAppStore } from '../../../store/index'
 import { ClaudeIcon, OpenAIIcon, OpenCodeGoIcon } from '../accounts/provider-icons'
 import { useTranslate } from '@/i18n/use-translate'
@@ -121,16 +121,18 @@ export function StatusBarUsageEmptyCta({
                 'Connect your AI provider accounts to see their usage in real time and easily switch between accounts.'
               )}
             </p>
-            {/* Name the provider set so setup does not imply support for only one agent. */}
-            <div className="flex items-center gap-1.5 text-muted-foreground">
-              <span>
-                {t('auto.components.status.bar.StatusBarUsageEmptyCta.caa0f39811', 'Supports:')}
-              </span>
-              <ClaudeIcon size={13} />
-              <OpenAIIcon size={13} />
-              <OpenCodeGoIcon size={13} />
-              <AgentIcon agent="kimi" size={13} />
-            </div>
+            {(isEnterpriseProviderApproved('claude') ||
+              isEnterpriseProviderApproved('codex') ||
+              isEnterpriseProviderApproved('opencode')) && (
+              <div className="flex items-center gap-1.5 text-muted-foreground">
+                <span>
+                  {t('auto.components.status.bar.StatusBarUsageEmptyCta.caa0f39811', 'Supports:')}
+                </span>
+                {isEnterpriseProviderApproved('claude') && <ClaudeIcon size={13} />}
+                {isEnterpriseProviderApproved('codex') && <OpenAIIcon size={13} />}
+                {isEnterpriseProviderApproved('opencode') && <OpenCodeGoIcon size={13} />}
+              </div>
+            )}
             <Button
               type="button"
               variant="default"

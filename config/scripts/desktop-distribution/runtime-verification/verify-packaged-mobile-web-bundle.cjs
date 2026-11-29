@@ -7,7 +7,7 @@ const { darkBuildMarkerFileNames } = require('../../../dark-build-switches.cjs')
 
 const projectDir = resolve(__dirname, '../../..', '..')
 const MOBILE_WEB_BUNDLE_DIR = join(projectDir, 'out', 'mobile-web')
-const REMEDY = 'Run pnpm build:mobile-web (build:desktop and build:release already do).'
+const REMEDY = 'Run pnpm build:mobile-web.'
 const ENTRYPOINT = 'index.html'
 const SHA256_PATTERN = /^[0-9a-f]{64}$/
 

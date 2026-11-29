@@ -36,7 +36,6 @@ import { stageOrcadWindowsProcessTree } from './orcad-windows-process-tree.mjs'
 import { stageOrcadWindowsCliLauncher } from './orcad-windows-cli-launcher.mjs'
 import { stageOrcadWindowsSecurity } from './orcad-windows-security.mjs'
 import { stageOrcadLinearSdk } from './orcad-linear-sdk-package.mjs'
-import { stageOrcadMobileWebBundle } from './orcad-mobile-web-bundle.mjs'
 import {
   ORCAD_EMOJI_SHORTCODE_DATASET,
   ORCAD_CLI_ENTRY_FILENAME,
@@ -235,7 +234,6 @@ for (const artifact of ORCAD_COMPUTER_USE_RUNTIME_ARTIFACTS) {
   mkdirSync(dirname(join(OUT_DIR, artifact)), { recursive: true })
   copyFileSync(join(ROOT, 'native', ...artifact.split('/')), join(OUT_DIR, ...artifact.split('/')))
 }
-stageOrcadMobileWebBundle(OUT_DIR)
 
 // Build children individually to land flat beside orcad.js; multi-entry outdir mirrors source directories and breaks runtime resolution.
 function buildForkedChild(entryPoint, outfile) {
@@ -360,6 +358,17 @@ if (graphErrors.length > 0) {
   const providerSmoke = runProcessSync({
     program: process.execPath,
     args: [SERVER_OUT_FILE, '--orcad-structured-provider-load-check'],
+    // The query stub stops before spawning Claude; deployment credentials are not build inputs.
+    env: {
+      ...process.env,
+      ORCA_ENTERPRISE_LLM_URL: 'http://127.0.0.1:1/v1',
+      ORCA_ENTERPRISE_LLM_API_KEY: 'build-smoke',
+      ORCA_ENTERPRISE_LLM_MODEL: 'build-smoke',
+      ORCA_ENTERPRISE_LLM_MODELS: 'build-smoke',
+      ORCA_ENTERPRISE_CLAUDE_URL: 'http://127.0.0.1:1',
+      ORCA_ENTERPRISE_CLAUDE_MODEL: 'build-smoke',
+      ORCA_ENTERPRISE_CLAUDE_MODELS: 'build-smoke'
+    },
     timeoutMs: 60_000
   })
   if (providerSmoke.code !== 0 || providerSmoke.timedOut || providerSmoke.outputTruncated) {

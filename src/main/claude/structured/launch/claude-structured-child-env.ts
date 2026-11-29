@@ -1,3 +1,4 @@
+import { enterpriseClaudeEnvironment } from './enterprise-claude-provider'
 import { withOrcaClaudeChatEntrypoint } from '../../../../shared/agent-launch/startup/claude-chat-entrypoint'
 import { waitForPromiseWithSignal } from '../../../../shared/concurrency/abort-signal-reason'
 import {
@@ -99,7 +100,9 @@ export function claudeChildEnv(
 ): Record<string, string> {
   const inherited = withoutInheritedClaudeConfigDir(sources.inheritedEnv, process.platform)
   stripInheritedAgentSessionEnv(inherited)
-  const env = decorateEnv(overlayEnvironmentVariables(inherited, sources.overlay, process.platform))
+  const env = enterpriseClaudeEnvironment(
+    decorateEnv(overlayEnvironmentVariables(inherited, sources.overlay, process.platform))
+  )
   return runtimeOnPath
     ? withCliRuntimeOnPath(sources.command, env, { platform: process.platform })
     : env

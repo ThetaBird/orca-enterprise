@@ -1,3 +1,4 @@
+import { openEnterpriseExternalUrl } from '../../network/enterprise/enterprise-electron-egress'
 import { translateMain } from '../../i18n/main-i18n'
 import { BrowserWindow, ipcMain, shell } from 'electron'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
@@ -188,7 +189,7 @@ export function registerShellHandlers(
       return
     }
 
-    return shell.openExternal(parsed.toString())
+    return openEnterpriseExternalUrl(parsed.toString())
   })
 
   ipc.handle(

@@ -1,3 +1,4 @@
+import { isEnterpriseProviderApproved } from '../../../../../shared/enterprise/enterprise-allowlist'
 import { useEffect, useState } from 'react'
 import type { JSX, ReactNode } from 'react'
 import { Loader2, Plus } from 'lucide-react'
@@ -111,6 +112,9 @@ export function UsageAccountsCard(props: {
     void fetchRateLimits()
     void (async () => {
       try {
+        if (!isEnterpriseProviderApproved('claude')) {
+          return
+        }
         const next = await window.api.claudeAccounts.list()
         if (!stale) {
           setClaudeAccounts(next)
@@ -121,6 +125,9 @@ export function UsageAccountsCard(props: {
     })()
     void (async () => {
       try {
+        if (!isEnterpriseProviderApproved('codex')) {
+          return
+        }
         const next = await window.api.codexAccounts.list()
         if (!stale) {
           setCodexAccounts(next)
@@ -233,30 +240,34 @@ export function UsageAccountsCard(props: {
 
   return (
     <div className="flex flex-col gap-2.5">
-      <ProviderRow
-        icon={<ClaudeIcon size={16} />}
-        name="Claude"
-        description={t(
-          'auto.components.feature.wall.agents.orchestration.UsageAccountsCard.d90d2e1f6d',
-          'Track session and weekly usage.'
-        )}
-        connected={claudeConnection.connected}
-        connectionLabel={claudeConnection.label}
-        isAdding={claudeAction === 'adding'}
-        onSignIn={() => void handleClaudeSignIn()}
-      />
-      <ProviderRow
-        icon={<OpenAIIcon size={16} />}
-        name="Codex"
-        description={t(
-          'auto.components.feature.wall.agents.orchestration.UsageAccountsCard.6986b36708',
-          'Surface rate limits and swap accounts inline.'
-        )}
-        connected={codexConnection.connected}
-        connectionLabel={codexConnection.label}
-        isAdding={codexAction === 'adding'}
-        onSignIn={() => void handleCodexSignIn()}
-      />
+      {isEnterpriseProviderApproved('claude') && (
+        <ProviderRow
+          icon={<ClaudeIcon size={16} />}
+          name="Claude"
+          description={t(
+            'auto.components.feature.wall.agents.orchestration.UsageAccountsCard.d90d2e1f6d',
+            'Track session and weekly usage.'
+          )}
+          connected={claudeConnection.connected}
+          connectionLabel={claudeConnection.label}
+          isAdding={claudeAction === 'adding'}
+          onSignIn={() => void handleClaudeSignIn()}
+        />
+      )}
+      {isEnterpriseProviderApproved('codex') && (
+        <ProviderRow
+          icon={<OpenAIIcon size={16} />}
+          name="Codex"
+          description={t(
+            'auto.components.feature.wall.agents.orchestration.UsageAccountsCard.6986b36708',
+            'Surface rate limits and swap accounts inline.'
+          )}
+          connected={codexConnection.connected}
+          connectionLabel={codexConnection.label}
+          isAdding={codexAction === 'adding'}
+          onSignIn={() => void handleCodexSignIn()}
+        />
+      )}
     </div>
   )
 }

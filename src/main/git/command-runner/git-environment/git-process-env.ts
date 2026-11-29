@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
 import { addWslEnvKeys } from '../../../../shared/shell/wsl/wsl-env'
 import { gitCredentialPromptGuardEnv } from '../../../../shared/git/commands/git-credential-prompt-env'
 import { UNTRANSLATED_GIT_OUTPUT_ENV } from '../../../../shared/git/commands/git-output-locale'
@@ -28,7 +29,8 @@ export function offlineGitEnv(
 
 /** Pin Git diagnostics to English so parsers work under any user locale. */
 export function untranslatedGitOutputEnv(env: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
-  return { ...env, ...UNTRANSLATED_GIT_OUTPUT_ENV }
+  const localized = { ...env, ...UNTRANSLATED_GIT_OUTPUT_ENV }
+  return isEnterpriseEdition() ? offlineGitEnv(localized) : localized
 }
 
 export function promptGuardGitEnv(

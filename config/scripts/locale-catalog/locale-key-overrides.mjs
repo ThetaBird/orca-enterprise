@@ -17,11 +17,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
   // noun "Doublon" has the same problem.
   'auto.components.right.sidebar.FileExplorerRow.0fec99bfd7': { zh: '创建副本', fr: 'Dupliquer' },
   'menu.reportCrash': { ko: '크래시 신고...', zh: '报告崩溃...', ja: 'クラッシュを報告...' },
-  'menu.showMobileButton': {
-    ko: 'Orca 모바일 버튼 표시',
-    zh: '显示 Orca Mobile 按钮',
-    ja: 'Orca Mobile ボタンを表示'
-  },
   'menu.toggleLeftSidebar': {
     ko: '왼쪽 사이드바 표시/숨기기',
     zh: '显示/隐藏左侧边栏',
@@ -49,11 +44,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ko: '외관',
     zh: '外观',
     ja: '外観'
-  },
-  'auto.hooks.useSettingsNavigationMetadata.1cd25673df': {
-    ko: '모바일',
-    zh: '移动端',
-    ja: 'モバイル'
   },
   'auto.hooks.useSettingsNavigationMetadata.6a50cdcd7c': {
     ko: '음성',
@@ -176,11 +166,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ja: 'Linear タスクを開く'
   },
   // Onboarding pill beside Orca Mobile: "New" marks a new feature, not a create action.
-  'auto.components.sidebar.SidebarNav.c86d83b5c3': {
-    ko: '신규',
-    zh: '新功能',
-    ja: '新機能'
-  },
   // The worktree cards notice badge marks a new feature too.
   'sidebar.worktreeCardsUpdateNotice.newLabel': { zh: '新功能' },
   // Automation status: "Active" means enabled, not the generic "current" (当前).

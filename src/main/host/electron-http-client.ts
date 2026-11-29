@@ -1,3 +1,5 @@
+import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
+import { allowsEnterpriseBrowserRequest } from '../network/enterprise/enterprise-electron-egress'
 import { createHash } from 'node:crypto'
 import { session, type Session } from 'electron'
 import type { MainHttpClient } from '../network/http-client'
@@ -35,6 +37,9 @@ async function fetchFromSession(
   url: string,
   init: RequestInit | undefined
 ): Promise<Response> {
+  if (isEnterpriseEdition() && !allowsEnterpriseBrowserRequest(url)) {
+    throw new Error('External HTTP requests are disabled in Orca Enterprise')
+  }
   if (
     isHttpUrl(url) &&
     (await hasConfiguredProxyCredentials(proxySession, init?.signal ?? undefined))

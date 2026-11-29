@@ -1,6 +1,10 @@
 import type { ProviderRateLimits } from '../../../../../shared/agent-usage/rate-limits/rate-limit-types'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { hasUsageData } from '../../../../../shared/agent-usage/display/usage-provider-windows'
+import {
+  isEnterpriseFrameworkApproved,
+  isEnterpriseProviderApproved
+} from '../../../../../shared/enterprise/enterprise-allowlist'
 
 export type UsageProviderSettings = Pick<
   GlobalSettings,
@@ -118,6 +122,13 @@ export function getVisibleUsageProvider(
   provider: ProviderRateLimits | null | undefined,
   settings: Partial<UsageProviderSettings> | null | undefined
 ): ProviderRateLimits | null {
+  const approved =
+    providerId === 'kimi' || providerId === 'muse'
+      ? isEnterpriseFrameworkApproved(providerId)
+      : isEnterpriseProviderApproved(providerId === 'opencode-go' ? 'opencode' : providerId)
+  if (!approved) {
+    return null
+  }
   if (isProviderConfigured(provider)) {
     return provider
   }

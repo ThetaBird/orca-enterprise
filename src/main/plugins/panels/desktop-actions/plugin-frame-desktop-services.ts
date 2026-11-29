@@ -1,4 +1,5 @@
-import { app, BrowserWindow, dialog, shell, webContents } from 'electron'
+import { openEnterpriseExternalUrl } from '../../../network/enterprise/enterprise-electron-egress'
+import { app, BrowserWindow, dialog, webContents } from 'electron'
 import { writeFile } from 'node:fs/promises'
 import { extname, join } from 'node:path'
 import type { PanelMessageBudget } from '../../../../shared/plugins/frames/plugin-panel-message-budget'
@@ -167,7 +168,7 @@ export function installPluginDesktopFrameServices(
       }
       // The prompt may have stayed open while the plugin was disabled or removed.
       scope.assertActive()
-      await shell.openExternal(url)
+      await openEnterpriseExternalUrl(url)
       return { opened: true }
     },
     async saveFile(pluginId, input, scope) {

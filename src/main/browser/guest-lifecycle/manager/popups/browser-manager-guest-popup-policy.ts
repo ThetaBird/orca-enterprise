@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../../../../shared/enterprise/enterprise-edition'
 import { shell } from 'electron'
 import {
   normalizeExternalBrowserUrl,
@@ -117,7 +118,12 @@ export abstract class BrowserManagerGuestPopupPolicy extends BrowserManagerNavig
               webPreferences: { ...options.webPreferences, session: guest.session }
             })
         }
-      } else if (externalUrl && !postBody && observed?.byAgent === false) {
+      } else if (
+        !isEnterpriseEdition() &&
+        externalUrl &&
+        !postBody &&
+        observed?.byAgent === false
+      ) {
         // The OS browser takes the foreground, so only the desktop user's own click opens it. Redact Kagi's bearer token first.
         void shell.openExternal(redactKagiSessionToken(externalUrl))
         this.forwardOrQueuePopupEvent(guest.id, {

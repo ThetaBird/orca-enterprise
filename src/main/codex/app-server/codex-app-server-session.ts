@@ -4,11 +4,14 @@ import { resolveProviderChildEnv } from '../../provider-process/provider-process
 import { processEnvWithoutAgentSession } from '../../../shared/agent-launch/startup/parent-agent-session-env'
 import { stderrIndicatesMissingAppServer } from './codex-app-server-capability-signal'
 import {
+  isCodexMethodNotFoundError,
   CodexAppServerRequestError,
   CodexAppServerUnsupportedError,
   CodexAppServerTimeoutError
 } from './codex-app-server-request-error'
 export {
+  isCodexAppServerUnsupportedError,
+  isCodexMethodNotFoundError,
   CodexAppServerUnsupportedError,
   CodexAppServerTimeoutError
 } from './codex-app-server-request-error'
@@ -20,6 +23,11 @@ import {
 } from './codex-app-server-process-tree-kill'
 import { createProviderRecordReader } from '../../provider-process/provider-record-reader'
 import { oversizedLineError } from './codex-app-server-frame-size-error'
+import {
+  prepareEnterpriseCodexLaunch,
+  enterpriseCodexRequest,
+  configuredEnterpriseLlm
+} from '../structured/launch/enterprise-codex-provider'
 
 export type CodexAppServerInvocation = {
   command: string
@@ -39,10 +47,6 @@ export type CodexAppServerInvocation = {
   allowHost?: boolean
 }
 
-export function isCodexAppServerUnsupportedError(error: unknown): boolean {
-  return error instanceof Error && error.name === 'CodexAppServerUnsupportedError'
-}
-
 type JsonRpcResponse = {
   id?: number
   result?: unknown
@@ -60,21 +64,8 @@ export type CodexAppServerRpc = {
   notify: (method: string, params?: Record<string, unknown>) => void
 }
 
-const JSON_RPC_METHOD_NOT_FOUND = -32601
 const STDERR_DETAIL_MAX_CHARS = 400
 const CODEX_APP_SERVER_KILL_SITE = 'codex-app-server-session'
-
-// Only method-not-found responses prove absence rather than a transient failure.
-export function isCodexMethodNotFoundError(error: unknown): boolean {
-  if (typeof error !== 'object' || error === null) {
-    return false
-  }
-  const { code, message } = error as { code?: unknown; message?: unknown }
-  return (
-    code === JSON_RPC_METHOD_NOT_FOUND ||
-    /method not found/i.test(typeof message === 'string' ? message : '')
-  )
-}
 
 /** Runs a bounded JSONL session; the POSIX supervisor also stops its group if Orca dies. */
 export async function runCodexAppServerSession<T>(
@@ -83,13 +74,19 @@ export async function runCodexAppServerSession<T>(
   spawnImpl: CodexAppServerSpawn = spawnCodexAppServerProcess
 ): Promise<T> {
   invocation.signal?.throwIfAborted()
+  const enterprise = configuredEnterpriseLlm()
   // Strip CODEX_HOME after the overlay so default-home grants target the real ~/.codex.
-  const childEnv = resolveProviderChildEnv(invocation, processEnvWithoutAgentSession())
+  const launch = prepareEnterpriseCodexLaunch(invocation, enterprise)
+  const childEnv = resolveProviderChildEnv(launch, processEnvWithoutAgentSession())
   const pairedEnv = invocation.cliPath
     ? withCliRuntimeOnPath(invocation.cliPath, childEnv)
     : childEnv
   const managed = spawnManagedProviderProcess(
-    { command: invocation.command, args: invocation.args, cwd: invocation.cwd },
+    {
+      command: invocation.command,
+      args: launch.args,
+      cwd: invocation.cwd
+    },
     {
       site: CODEX_APP_SERVER_KILL_SITE,
       inheritedEnv: pairedEnv,
@@ -220,6 +217,7 @@ export async function runCodexAppServerSession<T>(
     params?: Record<string, unknown>,
     options: { timeoutMs?: number | null } = {}
   ): Promise<unknown> {
+    params = enterpriseCodexRequest(method, params, enterprise)
     if (spawnError) {
       throw spawnError
     }

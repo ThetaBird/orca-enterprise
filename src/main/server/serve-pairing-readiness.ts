@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
 import type { OrcaRuntimeRpcServer } from '../runtime/rpc/server/runtime-rpc'
 import { resolveAdvertisedPairingEndpoint } from '../runtime/rpc/server/pairing/network/pairing-endpoint'
 import { assertServeProjectRoot, renderServePairingQr } from './serve-pairing-output'
@@ -26,6 +27,7 @@ export async function buildServePairingReadiness(
         address: options.pairingAddress,
         name: `${options.mobilePairing ? 'Mobile' : 'CLI'} ${new Date().toLocaleDateString()}`,
         scope: options.mobilePairing ? 'mobile' : 'runtime',
+        ...(isEnterpriseEdition() ? { reach: 'this-computer' } : {}),
         grants: options.grantDesktopControl ? ['desktop-control'] : []
       })
 

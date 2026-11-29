@@ -15,6 +15,15 @@
   <sub><a href="docs/readme/README.zh-CN.md">中文</a> · <a href="docs/readme/README.ja.md">日本語</a> · <a href="docs/readme/README.ko.md">한국어</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.pt.md">Português</a> · <a href="docs/readme/README.tr.md">Türkçe</a> · <a href="docs/readme/README.ru.md">Русский</a></sub>
 </p>
 
+> [!NOTE]
+> **Orca Enterprise** is a fork of [upstream Orca](https://github.com/stablyai/orca) for local-first enterprise use.
+>
+> - Orca Mobile is removed. Public sign-in, telemetry, diagnostics uploads, automatic updates, managed Git remote operations, SSH, and cloud relay are disabled.
+> - Managed Codex and Claude Code chats use your configured enterprise gateway and support model switching in the UI.
+> - The build-time allowlist defaults to no provider accounts and approves Codex, Claude Code, and Pi. Pi appears in the catalog. Managed gateway chat currently supports Codex and Claude Code.
+>
+> The feature overview below describes upstream Orca. For this fork, see the [enterprise setup guide](docs/enterprise.md) and [enterprise releases](https://github.com/ThetaBird/orca-enterprise/releases).
+
 <h2 align="center">Bots inside your agent IDE.</h2>
 
 <p align="center">

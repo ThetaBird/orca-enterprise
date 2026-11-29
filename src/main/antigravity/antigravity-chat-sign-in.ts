@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
 // Signs agy itself in from Orca: `agy acp --login` on this host prints Google's link, which only the
 // starting client sees, and reads back the code that client pastes. One flow per host. Its login is
 // agy's own, the one terminal agy and every Antigravity chat use.
@@ -130,6 +131,9 @@ async function runFlow(current: Flow, host: AntigravityChatSignInHost): Promise<
 
 /** Runs `agy acp --login` to its end: null when it signed in, else what to tell the person. */
 async function logIn(current: Flow, host: AntigravityChatSignInHost): Promise<string | null> {
+  if (isEnterpriseEdition()) {
+    return 'Antigravity sign-in is disabled in Orca Enterprise.'
+  }
   const { signal } = current.ended
   const { command, env } = await host.agy(signal)
   signal.throwIfAborted()

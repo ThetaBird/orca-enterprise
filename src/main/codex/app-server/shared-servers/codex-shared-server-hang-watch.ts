@@ -1,4 +1,4 @@
-import type { spawnCodexAppServerConnection } from '../codex-app-server-connection'
+import type { spawnCodexAppServerConnection } from '../codex-app-server-connection-entrypoints'
 import type { CodexAppServerConnectionHandlers } from '../codex-app-server-connection-types'
 import { CodexAppServerTimeoutError } from '../codex-app-server-request-error'
 

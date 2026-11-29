@@ -1,3 +1,4 @@
+import { requiresEnterpriseDirectSession } from '../../../network/enterprise/enterprise-direct-session'
 import type { Session } from 'electron'
 import { requirePartitionSession } from '../../../network/http-client'
 import {
@@ -86,6 +87,9 @@ export async function createOpenCodeRequestSession(
   networkProxySettings?: NetworkProxySettings
 ): Promise<Session> {
   const openCodeSession = requirePartitionSession(OPENCODE_SESSION_PARTITION, 'OpenCode Go')
+  if (requiresEnterpriseDirectSession(openCodeSession)) {
+    throw new Error('OpenCode usage requests are disabled in Orca Enterprise')
+  }
   await clearOpenCodeSessionCookies(openCodeSession)
   // The isolated cookie jar must still honor Orca, environment, and system proxies.
   await ensureProxyForOpenCodeSession(openCodeSession, networkProxySettings)

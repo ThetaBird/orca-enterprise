@@ -1,3 +1,4 @@
+import { assertEnterpriseProviderApproved } from '../../../shared/enterprise/enterprise-allowlist'
 import { randomUUID } from 'node:crypto'
 import { copyFileSync, mkdirSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
@@ -65,6 +66,7 @@ export class CodexAccountRegistration {
     target?: CodexAccountAddTarget,
     login: (managedHomePath: string) => Promise<void> = this.dependencies.login
   ): Promise<CodexRateLimitAccountsState> {
+    assertEnterpriseProviderApproved('codex')
     const accountId = randomUUID()
     const managedHome = await this.dependencies.managedHomes.create(accountId, target)
     const { managedHomePath } = managedHome
@@ -82,6 +84,7 @@ export class CodexAccountRegistration {
     sourceHome: string,
     target?: CodexAccountAddTarget
   ): Promise<CodexRateLimitAccountsState> {
+    assertEnterpriseProviderApproved('codex')
     const accountId = randomUUID()
     const managedHome = await this.dependencies.managedHomes.create(accountId, target)
     const { managedHomePath } = managedHome
@@ -104,6 +107,7 @@ export class CodexAccountRegistration {
     options?: CodexAccountReauthenticateOptions,
     login: (managedHomePath: string) => Promise<void> = this.dependencies.login
   ): Promise<CodexRateLimitAccountsState> {
+    assertEnterpriseProviderApproved('codex')
     const account = this.dependencies.selection.requireAccount(accountId)
     const managedHomePath =
       await this.dependencies.managedHomePaths.ensureForReauthentication(account)

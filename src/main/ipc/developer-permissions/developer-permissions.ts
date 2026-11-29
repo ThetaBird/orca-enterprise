@@ -1,5 +1,4 @@
 import { execFile } from 'node:child_process'
-import dgram from 'node:dgram'
 import { ipcMain, shell, systemPreferences } from 'electron'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import { getMacosFullDiskAccessStatus } from '../../macos-permissions/macos-full-disk-access-status'
@@ -111,40 +110,6 @@ function triggerAppleEventsPrompt(): Promise<void> {
   })
 }
 
-function triggerLocalNetworkPrompt(): Promise<void> {
-  return new Promise((resolve) => {
-    const socket = dgram.createSocket({ type: 'udp4', reuseAddr: true })
-    let settled = false
-    let timeout: ReturnType<typeof setTimeout> | null = null
-    function finish(): void {
-      if (settled) {
-        return
-      }
-      settled = true
-      socket.removeListener('error', finish)
-      if (timeout) {
-        clearTimeout(timeout)
-        timeout = null
-      }
-      try {
-        socket.close()
-      } catch {
-        // Already closed or never fully bound.
-      }
-      resolve()
-    }
-    socket.on('error', finish)
-    socket.bind(() => {
-      const message = Buffer.from([0])
-      socket.send(message, 0, message.length, 5353, '224.0.0.251', finish)
-    })
-    timeout = setTimeout(finish, 1000)
-    if (typeof timeout.unref === 'function') {
-      timeout.unref()
-    }
-  })
-}
-
 async function getPermissionState(id: DeveloperPermissionId): Promise<DeveloperPermissionState> {
   switch (id) {
     case 'microphone':
@@ -164,8 +129,9 @@ async function getPermissionState(id: DeveloperPermissionId): Promise<DeveloperP
     // macOS exposes no per-app Files-and-Folders status; callers open its settings pane.
     case 'files-and-folders':
     case 'automation':
-    case 'local-network':
       return { id, status: unsupportedOffMac() ?? 'unknown' }
+    case 'local-network':
+      return { id, status: 'unsupported' }
     case 'usb':
     case 'bluetooth':
       return { id, status: unsupportedOffMac() ?? 'ready' }
@@ -209,8 +175,7 @@ async function requestPermission(
   }
 
   if (id === 'local-network') {
-    await triggerLocalNetworkPrompt()
-    return { id, status: 'unknown', openedSystemSettings: false }
+    return { id, status: 'unsupported', openedSystemSettings: false }
   }
 
   await openPrivacyPane(id)

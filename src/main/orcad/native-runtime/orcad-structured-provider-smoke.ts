@@ -1,6 +1,10 @@
 import { openClaudeStreamJsonConnection } from '../../claude/claude-stream-json-connection'
+import { isEnterpriseFrameworkApproved } from '../../../shared/enterprise/enterprise-allowlist'
 
 export async function smokeLoadOrcadStructuredProviders(): Promise<void> {
+  if (!isEnterpriseFrameworkApproved('claude')) {
+    return
+  }
   const loaded = new Error('structured provider module loaded')
   try {
     await openClaudeStreamJsonConnection(

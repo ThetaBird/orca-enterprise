@@ -1,4 +1,4 @@
-import { spawnCodexAppServerConnection } from '../codex-app-server-connection'
+import { spawnCodexAppServerConnection } from '../codex-app-server-connection-entrypoints'
 import type { CodexAppServerConnection } from '../codex-app-server-connection-types'
 import { initializeCodexAppServerConnection } from '../codex-app-server-handshake'
 import {

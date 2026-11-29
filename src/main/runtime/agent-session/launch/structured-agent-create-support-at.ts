@@ -1,3 +1,4 @@
+import { enterpriseAgentAvailable } from '../../../network/enterprise/enterprise-llm-configuration'
 import type { AgentSessionExecutionLocation } from '../../../../shared/agent-session/lifecycle/agent-session-record'
 import type { StructuredAgentId } from '../../../../shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle'
 import type { StructuredAgentCreateSupportReply } from '../../../../shared/agent-session/lifecycle/operations/structured-agent-create-support-reply'
@@ -13,6 +14,9 @@ export async function structuredAgentCreateSupportAt(
     requireInstalledChatProgram?: boolean
   }
 ): Promise<StructuredAgentCreateSupportReply & { installation?: AgentCliInstallationProblem }> {
+  if (!enterpriseAgentAvailable(input.agent)) {
+    return { supported: false, reason: 'agent' }
+  }
   const { resolveHostStructuredAgentCreateSupport: resolveSupport } =
     await import('./structured-agent-launch-support')
   const support = await resolveSupport(input)

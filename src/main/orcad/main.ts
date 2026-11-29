@@ -1,3 +1,4 @@
+import '../../shared/enterprise/enterprise-tcp-startup'
 import '../memory/host-malloc-tunables-claim'
 import '../ipc/pty/host-env/inherited-orca-identity-claim'
 import process from 'node:process'

@@ -1,6 +1,7 @@
 import type { ClaudeAccountSwitchRunningSessions } from '../../../../shared/agent-accounts/claude/claude-account-switch-settings'
 import type { ClaudeAccountService } from '../../../claude-accounts/service'
 import { hasAppEnvironment } from '../../../../shared/app-lifecycle/app-environment'
+import { assertEnterpriseProviderApproved } from '../../../../shared/enterprise/enterprise-allowlist'
 import { getManagedDataAccountService } from '../../../managed-data-accounts/service'
 import type {
   ClaudeAccountSelectedHandler,
@@ -251,6 +252,7 @@ export class RuntimeAccountController {
     idempotencyKey: string,
     expectedScope: CodexResetCreditExpectedScope
   ): Promise<CodexRateLimitResetRpcResult> {
+    assertEnterpriseProviderApproved('codex')
     const { claudeAccounts, codexAccounts } = this.requireServices()
     const result = await codexAccounts.consumeRateLimitResetCredit(idempotencyKey, expectedScope)
     // A phone replaces its whole snapshot with this one, so it keeps the OpenCode and Devin profiles.

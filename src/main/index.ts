@@ -1,4 +1,6 @@
+import '../shared/enterprise/enterprise-tcp-startup'
 import { app, clipboard, dialog, type BrowserWindow } from 'electron'
+import { installEnterpriseElectronEgress } from './network/enterprise/enterprise-electron-egress'
 import { isRoutedOrcaDeepLink } from './startup/open-routing/orca-deep-link-url'
 import { createMacAppActivationHandler } from './window/activation/macos-app-activation'
 import {
@@ -64,6 +66,7 @@ import { installWorkerThreadDiagnostics } from './worker-threads/worker-thread-d
 
 // Before anything spawns, so no daemon, PTY or agent inherits it outside e2e.
 dropE2eSpawnLogOutsideE2e()
+installEnterpriseElectronEgress()
 // A fatal OOM must crash with a report, never spin on its own trap.
 installFatalSignalListenerGuard()
 // A dead terminal or full log volume must not turn a console line into a modal crash dialog.

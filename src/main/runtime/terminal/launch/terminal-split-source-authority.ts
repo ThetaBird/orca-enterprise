@@ -1,4 +1,6 @@
 import type { TerminalIdentityReadContext } from '../query/terminal-identity-read-context'
+import { assertEnterpriseFrameworkApproved } from '../../../../shared/enterprise/enterprise-allowlist'
+import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
 import { OrcaRuntimeWithSplitPaneInMain } from './terminal-split-in-main'
 import { resolveTerminalSessionWorktreeId } from '../../workspaces/catalog/runtime-worktree-path-identity'
 import { makePaneKey } from '../../../../shared/workspace-layout/stable-pane-id'
@@ -159,6 +161,10 @@ export abstract class OrcaRuntimeWithResolveTerminalSplitSourceAuthority extends
     baseEnv?: Record<string, string>
     prepareAuth?: boolean
   }): Promise<{ env: Record<string, string>; envToDelete?: string[] }> {
+    assertEnterpriseFrameworkApproved('claude-agent-teams')
+    if (isEnterpriseEdition()) {
+      throw new Error('Claude Agent Teams is disabled in enterprise.')
+    }
     const baseEnv = {
       ...process.env,
       ...args.baseEnv

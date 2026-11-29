@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
 import type { BrowserWindow } from 'electron'
 import type {
   LinuxPackageInstallInstructions,
@@ -16,6 +17,12 @@ import type { UpdateInstallMode } from './lifecycle/updater-state'
 import { setDesktopReportUpdateStatus } from '../orca-profiles/cloud-auth/desktop-client-report'
 import { registerUpdaterService } from './updater-service-slot'
 
+function assertPublicUpdatesEnabled(): void {
+  if (isEnterpriseEdition()) {
+    throw new Error('Public software updates are disabled in Orca Enterprise.')
+  }
+}
+
 const updater = new UpdaterSetup()
 setDesktopReportUpdateStatus(() => updater.getUpdateStatus())
 registerUpdaterService({
@@ -24,7 +31,7 @@ registerUpdaterService({
   isNativeUpdateInstallUnderWay: () => updater.isNativeUpdateInstallUnderWay(),
   applyTeamPolicyBeforeQuit: () => updater.applyTeamPolicyBeforeQuit(),
   applyAutomaticUpdatesSetting: (enabled) => {
-    if (enabled === true) {
+    if (!isEnterpriseEdition() && enabled === true) {
       updater.applyAutomaticUpdatesSetting()
     }
   }
@@ -50,36 +57,44 @@ export function checkForRemoteServerUpdate(
   runtimeId: string,
   options?: UpdateCheckOptions
 ): RemoteServerUpdaterSnapshot {
+  assertPublicUpdatesEnabled()
   return updater.checkForRemoteServerUpdate(runtimeId, options)
 }
 
 export function downloadRemoteServerUpdate(runtimeId: string): RemoteServerUpdaterSnapshot {
+  assertPublicUpdatesEnabled()
   return updater.downloadRemoteServerUpdate(runtimeId)
 }
 
 export function installRemoteServerUpdate(runtimeId: string): RemoteServerUpdateInstallResult {
+  assertPublicUpdatesEnabled()
   return updater.installRemoteServerUpdate(runtimeId)
 }
 
 export function checkForUpdates(): void {
-  updater.checkForUpdates()
+  if (!isEnterpriseEdition()) {
+    updater.checkForUpdates()
+  }
 }
 
 export function checkForUpdatesFromMenu(options?: UpdateCheckOptions): void {
+  assertPublicUpdatesEnabled()
   updater.checkForUpdatesFromMenu(options)
 }
 
 export function applyAutomaticUpdatesSetting(enabled: boolean | undefined): void {
-  if (enabled === true) {
+  if (!isEnterpriseEdition() && enabled === true) {
     updater.applyAutomaticUpdatesSetting()
   }
 }
 
 export function downloadUpdate(): void {
+  assertPublicUpdatesEnabled()
   updater.downloadUpdate()
 }
 
 export function quitAndInstall(): void {
+  assertPublicUpdatesEnabled()
   updater.quitAndInstall('manual')
 }
 
@@ -111,6 +126,7 @@ export async function listAvailableReleaseBuilds(
   channel: ReleaseChannel,
   options?: ReleaseBuildListOptions
 ): Promise<ReleaseBuild[]> {
+  assertPublicUpdatesEnabled()
   return updater.listAvailableReleaseBuilds(channel, options)
 }
 
@@ -126,5 +142,7 @@ export function setupAutoUpdater(
   mainWindow: BrowserWindow | null,
   opts?: UpdaterSetupOptions
 ): void {
-  updater.setupAutoUpdater(mainWindow, opts)
+  if (!isEnterpriseEdition()) {
+    updater.setupAutoUpdater(mainWindow, opts)
+  }
 }

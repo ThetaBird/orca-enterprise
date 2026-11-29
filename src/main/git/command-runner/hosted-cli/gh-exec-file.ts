@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
 import {
   classifyGhRateLimitBucket,
   createGhRateLimitBlockedError,
@@ -56,7 +57,9 @@ function nonInteractiveGhEnv(env: NodeJS.ProcessEnv = process.env): NodeJS.Proce
     ...env,
     GH_PROMPT_DISABLED: env.GH_PROMPT_DISABLED ?? '1',
     // Why: gh 2.91-2.92 detach `gh send-telemetry` without a console, so its tzutil child flashes a window on Windows.
-    GH_TELEMETRY: env.GH_TELEMETRY ?? 'false'
+    GH_TELEMETRY: 'false',
+    GH_NO_UPDATE_NOTIFIER: '1',
+    GH_NO_EXTENSION_UPDATE_NOTIFIER: '1'
   }
 }
 
@@ -113,6 +116,9 @@ export async function ghExecFileWithScopeAsync(
   options: GhExecOptions = {},
   lifetimeHooks?: GhCaptureLifetimeHooks
 ): Promise<{ stdout: string; stderr: string; rateLimitScope: string }> {
+  if (isEnterpriseEdition() && !isGhLocalOnlyCommand(args) && args[0] !== '--version') {
+    throw new Error('GitHub network operations are disabled in Orca Enterprise')
+  }
   // Why: retry safety must reflect the original call even when fallbacks replace the resolved command.
   const idempotent = options.idempotent ?? argsLookIdempotent(args)
   // Legacy bound calls may omit host; pin it before selecting token variables or qualifying argv.

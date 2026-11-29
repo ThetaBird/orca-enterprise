@@ -1,6 +1,10 @@
 // Persist the default surface independently from per-agent overrides.
 
 import type { GlobalSettings } from '../../settings/global-settings-types'
+import {
+  assertEnterpriseFrameworkApproved,
+  isEnterpriseFrameworkApproved
+} from '../../enterprise/enterprise-allowlist'
 import type { TuiAgent } from '../../agent-launch/catalog/tui-agent'
 import { isStructuredAgentId } from '../../agent-session/lifecycle/provider-handles/agent-session-provider-handle-encoding'
 import type { AgentDefaultSurface } from './native-chat-appearance-settings'
@@ -23,7 +27,11 @@ export function normalizeNativeChatProviderChoices(value: unknown): NativeChatPr
     return choices
   }
   for (const [agent, on] of Object.entries(value)) {
-    if (isStructuredAgentId(agent) && typeof on === 'boolean') {
+    if (
+      isEnterpriseFrameworkApproved(agent) &&
+      isStructuredAgentId(agent) &&
+      typeof on === 'boolean'
+    ) {
       choices[agent] = on
     }
   }
@@ -35,6 +43,7 @@ export function buildNativeChatProviderUpdate(
   agent: TuiAgent,
   on: boolean
 ): Pick<GlobalSettings, 'nativeChatProviders'> {
+  assertEnterpriseFrameworkApproved(agent)
   const choices = normalizeNativeChatProviderChoices(settings?.nativeChatProviders)
   if (on === (settings?.agentDefaultSurface === 'chat')) {
     delete choices[agent]

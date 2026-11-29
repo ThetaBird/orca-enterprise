@@ -1,3 +1,4 @@
+import { enterpriseAgentModelCatalog } from '../../agent-model-catalog/enterprise-agent-model-catalog'
 import {
   IN_PROCESS_OPTIONS_READER,
   type StructuredAgentSessionOptionsReader
@@ -25,6 +26,12 @@ function acceptsOptionPick(
   key: string,
   value: string
 ): boolean {
+  if (key === 'model' && value) {
+    const catalog = enterpriseAgentModelCatalog(provider)
+    if (catalog.origin !== 'unknown' && !catalog.models.some(({ id }) => id === value)) {
+      return false
+    }
+  }
   const definition = agents.definition(provider)
   return key === AGENT_CHAT_PERMISSION_MODE_OPTION_ID
     ? definition !== null &&
@@ -48,7 +55,7 @@ export function structuredAgentSessionOptionOverridesRefusal(
     : refuse(
         'agent_session_operation_invalid',
         { reason: 'optionRejected' },
-        `${provider} has no session option named ${key}`
+        `Invalid ${provider} session option: ${key}`
       )
 }
 
@@ -71,7 +78,7 @@ export async function recordStructuredAgentSessionOptionIntent(
       refusal: refuse(
         'agent_session_operation_invalid',
         { reason: 'optionRejected' },
-        `${record?.provider ?? 'This session'} has no session option named ${input.key}`
+        `Invalid ${record?.provider ?? 'agent'} session option: ${input.key}`
       )
     }
   }

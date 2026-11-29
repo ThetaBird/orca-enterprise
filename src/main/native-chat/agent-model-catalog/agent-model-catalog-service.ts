@@ -1,3 +1,5 @@
+import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
+import { createEnterpriseModelCatalog } from './enterprise-agent-model-catalog'
 import { onAgentsRefreshedOnHost } from '../../preflight/agents-refreshed-on-host'
 import { onManagedRuntimeReleasesChanged } from '../../node-runtime/managed-runtime-installation'
 import { onLiveAccount } from './agent-model-catalog-running-account'
@@ -36,6 +38,9 @@ import {
 export function createAgentModelCatalogService(
   deps: AgentModelCatalogServiceDeps
 ): AgentModelCatalogService {
+  if (isEnterpriseEdition()) {
+    return createEnterpriseModelCatalog(deps)
+  }
   const unbindRefresh = onAgentsRefreshedOnHost((userInitiated) =>
     deps.store.refreshInputs(userInitiated)
   )

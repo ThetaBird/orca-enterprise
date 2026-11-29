@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
 // The only way Orca's sign-in code reaches an authorization server. Metadata names the endpoints the
 // code, verifier and refresh token are posted to, so every hop is checked here, not just the first.
 import { getMainHttpClient } from '../../network/http-client'
@@ -81,6 +82,9 @@ export function secureOAuthFetch(options: SecureOAuthFetchOptions): OAuthFetch {
     }
   }
   return async (input, init = {}) => {
+    if (isEnterpriseEdition()) {
+      throw new Error('Bot tool sign-in is disabled in Orca Enterprise')
+    }
     const deadline = AbortSignal.timeout(options.deadlineMs ?? REQUEST_DEADLINE_MS)
     const signal = AbortSignal.any(
       [deadline, options.signal, init.signal ?? undefined].filter((s): s is AbortSignal => !!s)

@@ -1,3 +1,5 @@
+import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
+import { allowsEnterpriseBrowserRequest } from '../../../network/enterprise/enterprise-electron-egress'
 import type { Session } from 'electron'
 
 import {
@@ -51,6 +53,10 @@ function refresh(session: Session): void {
 
 function listen(session: Session): () => void {
   return holdBrowserSessionWebRequest(session, 'onBeforeRequest', (details, callback) => {
+    if (isEnterpriseEdition() && !allowsEnterpriseBrowserRequest(details.url)) {
+      callback({ cancel: true })
+      return
+    }
     reportBrowserSessionWebRequest(session, 'onBeforeRequest', details)
     // Rechecked after every wait: a newer policy can start applying before the held request leaves.
     const decide = (): void => {

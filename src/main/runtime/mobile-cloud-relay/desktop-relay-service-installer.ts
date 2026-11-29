@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
 import type { MobileRelayPairingProvider } from '../rpc/server/runtime-rpc-pairing-types'
 import type { DesktopRelayService } from './desktop-relay-service'
 
@@ -41,6 +42,9 @@ export function createDesktopRelayServiceInstaller(
   let pending: Promise<boolean> | null = null
   let suspended = false
   const install = async (): Promise<boolean> => {
+    if (isEnterpriseEdition()) {
+      return false
+    }
     await options.whenNetworkReady
     if (installed || suspended || options.isFenced()) {
       return installed !== null

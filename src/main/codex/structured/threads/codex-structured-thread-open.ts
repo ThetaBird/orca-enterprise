@@ -1,3 +1,4 @@
+import { readRecord } from '../../app-server/codex-item-field-readers'
 import '../../../native-chat/agent-session-wire/providers/structured-agent-session-adapter'
 import { AgentSessionAcquisitionRefusal } from '../../../native-chat/agent-session-wire/providers/structured-agent-session-adapter-errors'
 import {
@@ -16,6 +17,13 @@ import {
   readCodexSandboxPolicy,
   type CodexSandboxPolicy
 } from '../launch/codex-structured-sandbox-policy'
+import {
+  ENTERPRISE_CODEX_PROVIDER,
+  assertEnterpriseCodexConfig,
+  enterpriseCodexConfig,
+  configuredEnterpriseLlm,
+  selectEnterpriseModel
+} from '../launch/enterprise-codex-provider'
 
 export type CodexOpenedThread = {
   threadId: string
@@ -86,8 +94,20 @@ export async function openCodexThread(
   timeoutMs: number | null | undefined,
   signal?: AbortSignal
 ): Promise<CodexOpenedThread> {
+  const enterprise = configuredEnterpriseLlm()
+  if (enterprise) {
+    throwIfSignalAborted(signal)
+    assertEnterpriseCodexConfig(
+      await connection.request('config/read', { cwd: launch.cwd }, { timeoutMs }),
+      enterprise
+    )
+  }
   const resumeThreadId = launch.resumeThreadId
-  const config = { ...launch.threadConfig, ...shellEnvironmentSetConfig(launch.commandEnv) }
+  const config = {
+    ...launch.threadConfig,
+    ...shellEnvironmentSetConfig(launch.commandEnv),
+    ...(enterprise && enterpriseCodexConfig(enterprise, launch.model))
+  }
   const threadSettings = {
     cwd: launch.cwd,
     ...launch.permissionPolicy,
@@ -115,6 +135,17 @@ export async function openCodexThread(
   if (!resumeThreadId) {
     opened = await startThread()
   } else {
+    if (enterprise) {
+      throwIfSignalAborted(signal)
+      const saved = await connection.request(
+        'thread/read',
+        { threadId: resumeThreadId, includeTurns: false },
+        { timeoutMs }
+      )
+      if (readRecord(readRecord(saved).thread).modelProvider !== ENTERPRISE_CODEX_PROVIDER) {
+        throw new Error('This saved chat uses a public provider. Start a new enterprise chat.')
+      }
+    }
     // Omitting model preserves the resumed thread's model, provider and effort.
     const resumeParams = {
       threadId: resumeThreadId,
@@ -196,6 +227,12 @@ export async function openCodexThread(
       ? (result.thread as Record<string, unknown>)
       : {}
   const model = nonEmptyString(result.model)
+  if (enterprise) {
+    if (!model) {
+      throw new Error('Codex did not report its enterprise model. Chat is blocked.')
+    }
+    selectEnterpriseModel(model, enterprise.models, enterprise.model)
+  }
   const effort = nonEmptyString(result.reasoningEffort)
   const serviceTierKnown = Object.hasOwn(result, 'serviceTier')
   const serviceTier = nonEmptyString(result.serviceTier)

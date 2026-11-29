@@ -1,4 +1,5 @@
 import { openNativeChatAccountUsageModal } from '@/components/native-chat/usage/native-chat-account-usage-modal'
+import { isEnterpriseProviderApproved } from '../../../../../../shared/enterprise/enterprise-allowlist'
 import { useNativeChatMcpTray } from '@/components/native-chat/mcp/use-native-chat-mcp-tray'
 import { useStructuredAgentSessionHostCapabilityState } from '@/runtime/native-chat/host-capabilities/structured-agent-session-host-capability'
 import { AGENT_SESSION_MCP_RUNTIME_CAPABILITY } from '../../../../../../shared/agent-session/capabilities/agent-session-runtime-capabilities'
@@ -149,7 +150,7 @@ export function useNativeChatStructuredComposerTransport(args: {
       : null
     return {
       accountUsage:
-        controller.accountUsage === true
+        controller.accountUsage === true && isEnterpriseProviderApproved(props.agent)
           ? {
               open: () =>
                 openNativeChatAccountUsageModal({

@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
 import type { MobilePairingConnectionMode } from '../../../../shared/remote-runtime/pairing/mobile-pairing-connection-mode'
 import {
   mobileRelayMintFailureFromUnknown,
@@ -60,7 +61,7 @@ export class RuntimeRpcMobilePairing extends RuntimeRpcPairing {
   }): Promise<MobilePairingOffer> {
     // Network pairing opts into LAN exposure: widen before advertising QR endpoints; failed widening stays unavailable on loopback (STA-2370).
     try {
-      if (args.exposure !== 'as-bound') {
+      if (isEnterpriseEdition() || args.exposure !== 'as-bound') {
         await this.ensureNetworkExposure()
       }
     } catch (error) {

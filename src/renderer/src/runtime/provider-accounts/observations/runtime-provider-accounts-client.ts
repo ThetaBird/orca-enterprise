@@ -1,3 +1,4 @@
+import { isEnterpriseProviderApproved } from '../../../../../shared/enterprise/enterprise-allowlist'
 import type {
   ClaudeRateLimitAccountsState,
   CodexRateLimitAccountsState
@@ -63,8 +64,12 @@ export function watchProviderAccounts(
   if (target.kind === 'local') {
     let closed = false
     void Promise.allSettled([
-      window.api.claudeAccounts.list(),
-      window.api.codexAccounts.list()
+      isEnterpriseProviderApproved('claude')
+        ? window.api.claudeAccounts.list()
+        : Promise.resolve(emptyClaudeAccountsState()),
+      isEnterpriseProviderApproved('codex')
+        ? window.api.codexAccounts.list()
+        : Promise.resolve(emptyCodexAccountsState())
     ]).then(([claudeResult, codexResult]) => {
       if (closed) {
         return

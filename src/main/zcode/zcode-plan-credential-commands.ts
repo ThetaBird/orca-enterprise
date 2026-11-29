@@ -1,3 +1,4 @@
+import { assertEnterpriseProviderApproved } from '../../shared/enterprise/enterprise-allowlist'
 /** Share host-local key ownership across IPC/RPC so paired clients save where usage polling runs; remain Electron-free. */
 import {
   clearZcodePlanApiKey,
@@ -54,6 +55,7 @@ export async function saveZcodePlanApiKeyCredential(
   rateLimits: UsageRefresher | null,
   key: unknown
 ): Promise<ZcodePlanCredentialsStatus> {
+  assertEnterpriseProviderApproved('zcode')
   // Runtime-check IPC/RPC input; compile-time types do not constrain the wire.
   if (typeof key !== 'string') {
     throw new Error('GLM Coding Plan API key must be a string')

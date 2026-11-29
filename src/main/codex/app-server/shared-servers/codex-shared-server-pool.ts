@@ -1,7 +1,5 @@
-import {
-  spawnCodexAppServerConnection,
-  type CodexAppServerLaunch
-} from '../codex-app-server-connection'
+import { spawnCodexAppServerConnection } from '../codex-app-server-connection-entrypoints'
+import type { CodexAppServerLaunch } from '../codex-app-server-connection'
 import type {
   CodexAppServerConnection,
   CodexAppServerConnectionHandlers

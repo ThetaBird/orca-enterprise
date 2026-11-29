@@ -1,3 +1,7 @@
+import {
+  assertEnterpriseFrameworkApproved,
+  isEnterpriseFrameworkApproved
+} from '../../../../../shared/enterprise/enterprise-allowlist'
 // Install on the agent's chat host without a workspace; negotiate install.v1/remove.v1 and stream a snapshot followed by state revisions.
 
 import type { OrcaRuntimeService } from '../../../orca-runtime'
@@ -58,6 +62,7 @@ function installationOf(
   program: ManagedRuntimeProgram,
   runtime: OrcaRuntimeService
 ): ManagedRuntimeInstallation {
+  assertEnterpriseFrameworkApproved(agent)
   const key = `${program}:${agent}`
   const existing = installations.get(key)
   if (existing) {
@@ -205,7 +210,7 @@ export function reclaimManagedRuntimeReleasesAtLaunch(runtime: OrcaRuntimeServic
     ...ACP_LAUNCH_SPECS.filter((spec) => spec.managedRuntime).map((spec) => spec.agent),
     ...MANAGED_AGENT_CLI_IDS
   ])
-  for (const agent of agents) {
+  for (const agent of [...agents].filter(isEnterpriseFrameworkApproved)) {
     for (const program of installationPrograms(agent)) {
       try {
         installationOf(agent, program, runtime)

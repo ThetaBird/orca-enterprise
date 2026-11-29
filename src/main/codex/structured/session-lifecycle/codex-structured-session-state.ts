@@ -9,7 +9,7 @@ import type { AgentJournalItemIdentity } from '../../../../shared/agent-session/
 import { randomUUID } from 'node:crypto'
 import type { AgentJournalDispatchRejection } from '../../../../shared/agent-session/failures/agent-session-failure-words'
 import type { CodexAppServerConnection } from '../../app-server/codex-app-server-connection-types'
-import type { openCodexAppServerConnection } from '../../app-server/codex-app-server-connection'
+import type { openCodexAppServerConnection } from '../../app-server/codex-app-server-connection-entrypoints'
 import { CodexAcquisitionWindow } from '../acquisition/codex-structured-acquisition-window'
 import type { CodexBotLaunchOptions } from '../launch/codex-bot-launch-options'
 import { AgentSessionStartEndings } from '../../../native-chat/agent-session-wire/startup/structured-agent-session-start-failure'

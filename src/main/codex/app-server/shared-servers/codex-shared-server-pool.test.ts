@@ -4,7 +4,7 @@ import {
   codexConnectionOpener,
   opensSharedCodexServer
 } from '../../structured/acquisition/codex-structured-connection-opener'
-import { spawnCodexAppServerConnection } from '../codex-app-server-connection'
+import { spawnCodexAppServerConnection } from '../codex-app-server-connection-entrypoints'
 import { chat, fakeCodex, launch, startThread } from './codex-shared-server-pool-fixture'
 import { field } from './codex-shared-server-frames'
 import {
