@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import type * as NodeFs from 'node:fs'
 import {
   chmodSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -19,7 +20,6 @@ import {
   type NodeRuntimeTarget
 } from '../../../shared/node-runtime/node-runtime-pin'
 import {
-  ORCAD_MOBILE_WEB_MANIFEST,
   ORCAD_NODE_RUNTIME_MARKER_FILENAME,
   ORCAD_SERVER_TARGET_FILENAME,
   ORCAD_TEMPLATE_MANIFEST_FILENAME,
@@ -42,7 +42,6 @@ import {
 } from './orcad-artifact-materializer'
 
 const TARGET = 'linux-x64-glibc' as const
-const PAGE_ASSETS = ['out/mobile-web/index.html']
 const fileReads = vi.hoisted(() => ({ count: 0 }))
 
 vi.mock('node:fs', async (importOriginal) => {
@@ -95,9 +94,6 @@ function targetContents(target: NodeRuntimeTarget, filename: string): string {
 }
 
 function commonContents(filename: string): string {
-  if (filename === ORCAD_MOBILE_WEB_MANIFEST) {
-    return JSON.stringify({ assets: [{ path: 'index.html' }] })
-  }
   return filename === 'orcad.js' ? 'orcad-entry' : filename
 }
 
@@ -110,7 +106,7 @@ function createTemplate(target: NodeRuntimeTarget = TARGET): {
   const templateDir = join(root, 'template')
   const cacheRoot = join(root, 'cache')
   const commonSha256: Record<string, string> = {}
-  for (const filename of orcadTemplateCommonFilenames(PAGE_ASSETS)) {
+  for (const filename of orcadTemplateCommonFilenames()) {
     write(join(templateDir, filename), commonContents(filename))
     commonSha256[filename] = sha256(join(templateDir, filename))
   }
@@ -185,16 +181,15 @@ describe('assembleOrcadArtifact', () => {
     )
   })
 
-  it('refuses a template page asset name that escapes the slot', async () => {
+  it('omits legacy mobile assets from materialized enterprise slots', async () => {
     const fixture = createTemplate()
     rewriteManifest(fixture.templateDir, (manifest) => {
-      manifest.commonSha256['out/mobile-web/../../escape.js'] = sha256(
-        join(fixture.templateDir, 'out/mobile-web/index.html')
-      )
+      manifest.commonSha256['out/mobile-web/index.html'] = '0'.repeat(64)
+      manifest.commonSha256['out/mobile-web/../../escape.js'] = '0'.repeat(64)
     })
-    await expect(assembleOrcadArtifact({ ...fixture, target: TARGET })).rejects.toThrow(
-      'unsafe page asset: out/mobile-web/../../escape.js'
-    )
+    const slot = await assembleOrcadArtifact({ ...fixture, target: TARGET })
+    expect(existsSync(join(slot, 'out/mobile-web'))).toBe(false)
+    expect(existsSync(join(slot, 'escape.js'))).toBe(false)
   })
 
   it('rejects a self-consistent target marker for a different native slot', async () => {

@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
 import { usesLegacyE2EE } from '../runtime/rpc/server/pairing/device-sighting'
 import { app, ipcMain, shell, type IpcMainInvokeEvent } from 'electron'
 import type { IpcHandleRegistrar } from './lazy-ipc-handle-group'
@@ -157,6 +158,9 @@ export function registerMobileHandlers(
   )
 
   ipc.handle('mobile:listDevices', () => {
+    if (isEnterpriseEdition()) {
+      return { devices: [] }
+    }
     const registry = rpcServer.getDeviceRegistry()
     if (!registry) {
       return { devices: [] }
@@ -211,7 +215,7 @@ export function registerMobileHandlers(
   })
 
   ipc.handle('mobile:repairWindowsFirewall', (event: IpcMainInvokeEvent) => {
-    if (!isWindowRenderer(event)) {
+    if (isEnterpriseEdition() || !isWindowRenderer(event)) {
       return { ok: false as const, reason: 'unsupported' as const }
     }
     // Firewall repair derives privileged inputs from runtime state, never renderer payloads.
@@ -220,7 +224,11 @@ export function registerMobileHandlers(
   })
 
   ipc.handle('mobile:openWindowsNetworkSettings', async (event: IpcMainInvokeEvent) => {
-    if (!isWindowRenderer(event) || firewallEnvironment.platform !== 'win32') {
+    if (
+      isEnterpriseEdition() ||
+      !isWindowRenderer(event) ||
+      firewallEnvironment.platform !== 'win32'
+    ) {
       return false
     }
     const openSettings =

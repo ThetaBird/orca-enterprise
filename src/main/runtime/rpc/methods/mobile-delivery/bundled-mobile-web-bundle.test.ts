@@ -1,3 +1,4 @@
+import * as edition from '../../../../../shared/enterprise/enterprise-edition'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -25,6 +26,18 @@ afterEach(() => {
 })
 
 describe('hasValidBundledMobileWebBundle', () => {
+  it('does not advertise or serve a previously validated bundle in enterprise', async () => {
+    writeSyntheticMobileWebBundle(join(scratch, 'out', 'mobile-web'), 1)
+    expect(hasValidBundledMobileWebBundle()).toBe(true)
+    const enterprise = vi.spyOn(edition, 'isEnterpriseEdition').mockReturnValue(true)
+    try {
+      expect(hasValidBundledMobileWebBundle()).toBe(false)
+      expect(await loadBundledMobileWebBundle()).toBeNull()
+    } finally {
+      enterprise.mockRestore()
+    }
+  })
+
   it('returns false when out/mobile-web/manifest.json does not exist', () => {
     expect(hasValidBundledMobileWebBundle()).toBe(false)
   })

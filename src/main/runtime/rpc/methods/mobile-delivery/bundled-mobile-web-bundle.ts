@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../../../../shared/enterprise/enterprise-edition'
 import { readFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -41,7 +42,7 @@ function candidateBundleRoots(appPath: string): string[] {
 }
 
 export async function loadBundledMobileWebBundle(): Promise<BundledMobileWebBundle | null> {
-  if (!hasAppEnvironment()) {
+  if (isEnterpriseEdition() || !hasAppEnvironment()) {
     return null
   }
   const appPath = getAppEnvironment().getAppPath()
@@ -73,7 +74,7 @@ export async function loadBundledMobileWebBundle(): Promise<BundledMobileWebBund
 
 /** Synchronous check for capability advertisement: only advertise when manifest.json parses and validates. */
 export function hasValidBundledMobileWebBundle(): boolean {
-  if (!hasAppEnvironment()) {
+  if (isEnterpriseEdition() || !hasAppEnvironment()) {
     return false
   }
   const appPath = getAppEnvironment().getAppPath()

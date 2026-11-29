@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BookOpen, ChevronDown, CircleUserRound, Files, Smartphone, X } from 'lucide-react'
+import { BookOpen, ChevronDown, CircleUserRound, Files, X } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { Button } from '../ui/button'
@@ -100,14 +100,6 @@ export function UnexpectedSignoutCardBody({
                 description={t(
                   'auto.components.UnexpectedSignoutCard.2c9a5b6e8d',
                   'Publish HTML and Markdown files and manage every shared link from Orca.'
-                )}
-              />
-              <FeatureRow
-                icon={Smartphone}
-                title={t('auto.components.UnexpectedSignoutCard.6e3f1a9c5b', 'Orca Relay')}
-                description={t(
-                  'auto.components.UnexpectedSignoutCard.4b7d2e8f1a',
-                  'Connect Orca Mobile to this desktop across cellular or any Wi-Fi.'
                 )}
               />
               <FeatureRow

@@ -4,7 +4,8 @@ The `enterprise` branch keeps Orca's desktop, local CLI, editor, workspaces, and
 terminal workflows available. Orca's built-in browser and Node connections are
 restricted to loopback. Public sign-in, telemetry, diagnostics upload, app and agent
 updates, managed Git remote operations, SSH, cloud relay, and mobile pairing are
-disabled. Local Git status, diffs, commits, and worktrees still work. Public
+disabled. Orca Mobile is unavailable in this edition, including for previously paired
+phones. The local Android and iOS emulator tools remain available. Local Git status, diffs, commits, and worktrees still work. Public
 integrations and downloads that use Orca's network clients fail under the same policy.
 
 ## Configure Codex chat

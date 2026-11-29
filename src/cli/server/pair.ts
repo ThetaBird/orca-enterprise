@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
 import type { CommandHandler } from '../dispatch/dispatch'
 import { getOptionalStringFlag } from '../arguments/flags'
 import { printResult } from '../output/command-result-output'
@@ -54,6 +55,9 @@ export function formatPairingOffer(offer: PairingCreateOfferResult): string {
 export const PAIR_HANDLERS: Record<string, CommandHandler> = {
   pair: async ({ client, flags, json }) => {
     const mobile = flags.get('mobile') === true
+    if (isEnterpriseEdition() && (mobile || flags.get('relay') === true)) {
+      throw new RuntimeClientError('invalid_argument', 'Orca Mobile is unavailable in enterprise.')
+    }
     if (flags.get('relay') === true && !mobile) {
       throw new RuntimeClientError('invalid_argument', '--relay applies only with --mobile')
     }
