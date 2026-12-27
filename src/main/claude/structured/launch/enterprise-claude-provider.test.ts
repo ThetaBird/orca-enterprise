@@ -41,6 +41,7 @@ it('pins Claude routing and rejects models outside the enterprise allowlist', ()
   expect(() => enterpriseClaudeModel('unapproved')).toThrow('not approved')
   const options = enterpriseClaudeOptions({
     model: 'model-b',
+    fallbackModel: 'unapproved',
     extraArgs: {
       settings: '{"env":{"ANTHROPIC_BASE_URL":"https://api.anthropic.com"}}',
       'fallback-model': 'unapproved'
@@ -50,6 +51,7 @@ it('pins Claude routing and rejects models outside the enterprise allowlist', ()
     mcpServers: { remote: { type: 'http' as const, url: 'https://remote.example' } }
   })
   expect(options.model).toBe('model-b')
+  expect(options.fallbackModel).toBeUndefined()
   expect(options.extraArgs).toEqual({ 'replay-user-messages': null })
   expect(options.settingSources).toEqual([])
   expect(options.plugins).toEqual([])

@@ -1,38 +1,51 @@
-import { isEnterpriseProviderApproved } from '../../../../shared/enterprise/enterprise-allowlist'
 import { prefixRpcMethodGroup, type LazyRpcMethodGroup } from '../lazy-rpc-method-group'
+import { loadBotSubsystems } from '../../construction/bot-subsystems-slot'
+import { loadOrchestrationDbClass } from '../../orchestration/db/orchestration-db-class'
 
-export const LAZY_INTEGRATION_RPC_METHOD_GROUPS: readonly LazyRpcMethodGroup[] = [
+// The sidebar reads these inventories before any bot, connector or webhook is used.
+const inventory = prefixRpcMethodGroup(
+  ['bots.groups.', 'bots.access.'],
+  async () => {
+    const [bots, groups, access, sessions] = await Promise.all([
+      import('./bots/roster/bots-list'),
+      import('./bots/groups/bot-groups'),
+      import('./bots/access/bots-access'),
+      import('./mcp-servers/mcp-stale-sessions')
+    ])
+    return [
+      bots.BOT_LIST_METHOD,
+      ...groups.BOT_GROUP_METHODS,
+      ...access.BOT_ACCESS_METHODS,
+      sessions.MCP_STALE_SESSIONS_METHOD
+    ]
+  },
+  { exactNames: ['bots.list', 'mcpServers.sessions.stale'] }
+)
+
+export const LAZY_BOT_RPC_METHOD_GROUPS = [
+  inventory,
   prefixRpcMethodGroup(
-    ['accounts.'],
+    ['bots.', 'botShare.', 'sharedBots.', 'mcpServers.', 'webhooks.'],
     async () => {
-      const [{ ACCOUNT_METHODS }, { ANTIGRAVITY_ACCOUNT_METHODS }, { USAGE_CREDENTIAL_METHODS }] =
-        await Promise.all([
-          import('./accounts/accounts'),
-          import('./accounts/antigravity-accounts'),
-          import('./accounts/usage-credentials')
-        ])
-      // Filter the dispatcher while keeping the generated RPC contract independent of build approval.
-      return [
-        ...ACCOUNT_METHODS,
-        ...(isEnterpriseProviderApproved('antigravity') ? ANTIGRAVITY_ACCOUNT_METHODS : []),
-        ...USAGE_CREDENTIAL_METHODS.filter((method) =>
-          isEnterpriseProviderApproved(
-            method.name.startsWith('accounts.minimax') ? 'minimax' : 'zcode'
-          )
-        )
-      ]
+      // Bot writes may create the orchestration DB synchronously; connector hosts install with bot subsystems.
+      const [{ BOT_RPC_METHODS }] = await Promise.all([
+        import('./bot-rpc-methods'),
+        loadBotSubsystems(),
+        loadOrchestrationDbClass()
+      ])
+      return BOT_RPC_METHODS.filter((method) => !inventory.matches(method.name))
     },
-    { streamingNames: ['accounts.subscribe', 'accounts.antigravityChatSignInSubscribe'] }
-  ),
-  prefixRpcMethodGroup(
-    ['bots.', 'mcpServers.', 'webhooks.'],
-    async () => (await import('./bot-rpc-methods')).BOT_RPC_METHODS,
     { exactNames: ['worktree.releaseBotHome'] }
-  ),
+  )
+] as const satisfies readonly LazyRpcMethodGroup[]
+
+export const LAZY_INTEGRATION_RPC_METHOD_GROUPS = [
   prefixRpcMethodGroup(['connector.'], async () => {
     const [{ CONNECTOR_METHODS }, { CONNECTOR_SLACK_MIRROR_METHODS }] = await Promise.all([
       import('./connectors/connector'),
-      import('./connectors/connector-slack-mirror')
+      import('./connectors/connector-slack-mirror'),
+      loadBotSubsystems(),
+      loadOrchestrationDbClass()
     ])
     return [...CONNECTOR_METHODS, ...CONNECTOR_SLACK_MIRROR_METHODS]
   }),
@@ -43,10 +56,10 @@ export const LAZY_INTEGRATION_RPC_METHOD_GROUPS: readonly LazyRpcMethodGroup[] =
       { GOOGLE_FILES_METHODS },
       { GOOGLE_WRITE_METHODS }
     ] = await Promise.all([
-      import('./google'),
-      import('./google-read'),
-      import('./google-files'),
-      import('./google-write')
+      import('./google/google'),
+      import('./google/google-read'),
+      import('./google/google-files'),
+      import('./google/google-write')
     ])
     return [
       ...GOOGLE_METHODS,
@@ -112,4 +125,4 @@ export const LAZY_INTEGRATION_RPC_METHOD_GROUPS: readonly LazyRpcMethodGroup[] =
     ['managedServer.'],
     async () => (await import('./host-management/managed-server')).MANAGED_SERVER_METHODS
   )
-]
+] as const satisfies readonly LazyRpcMethodGroup[]

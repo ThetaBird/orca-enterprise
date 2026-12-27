@@ -46,6 +46,7 @@ export function createEnterpriseModelCatalog(
     captureRead: (params) => captureAgentModelCatalogRead(deps, lifetime.signal, params),
     snapshot,
     read,
+    demandAndRead: read,
     prepareSaved: read,
     captureSource: () => () => !lifetime.signal.aborted,
     stop: () => lifetime.abort(),

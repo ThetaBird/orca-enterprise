@@ -20,7 +20,6 @@ import {
   type SourceControlAiActionDefaults
 } from '../../../../../shared/source-control/ai/recipes/source-control-ai-actions'
 import { Label } from '../../ui/label'
-import { useAppStore } from '@/store/index'
 import { useRepos } from '@/store/repos/use-repository-catalog'
 import {
   summarizeReposOverridingActionRecipe,
@@ -37,6 +36,8 @@ import { useSourceControlActionRecipeDraftState } from './source-control-action-
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { useSourceControlActionAgentInventory } from './use-source-control-action-agent'
+import { appStoreActions } from '@/store/actions'
+import { readIpcErrorDetail } from '@/runtime/errors/ipc-error'
 
 type SourceControlAiActionRecipeDefaultsProps = {
   config: SourceControlAiSettings
@@ -44,6 +45,8 @@ type SourceControlAiActionRecipeDefaultsProps = {
   onCustomPromptDirtyChange?: (dirty: boolean) => void
   searchQuery: string
   writeConfig: (patch: SourceControlAiSettingsPatch) => Promise<void>
+  /** The host selected in Settings, whose models this device's action recipes choose from. */
+  remoteEnvironmentId?: string
 }
 
 const ACTION_RECIPES_SEARCH_ENTRY = {
@@ -99,7 +102,8 @@ export function SourceControlAiActionRecipeDefaults({
   customPromptDiscardSignal,
   onCustomPromptDirtyChange,
   searchQuery,
-  writeConfig
+  writeConfig,
+  remoteEnvironmentId
 }: SourceControlAiActionRecipeDefaultsProps): React.JSX.Element | null {
   const t = useTranslate()
   useSourceControlActionAgentInventory(
@@ -118,8 +122,8 @@ export function SourceControlAiActionRecipeDefaults({
       ) as Record<SourceControlActionId, SourceControlActionRecipeOverrideSummary>,
     [repos]
   )
-  const openSettingsPage = useAppStore((state) => state.openSettingsPage)
-  const openSettingsTarget = useAppStore((state) => state.openSettingsTarget)
+  const openSettingsPage = appStoreActions.openSettingsPage
+  const openSettingsTarget = appStoreActions.openSettingsTarget
   const {
     actionRecipeDraftState,
     savingActionTemplateIds,
@@ -152,7 +156,7 @@ export function SourceControlAiActionRecipeDefaults({
         t(
           'auto.components.settings.SourceControlAiActionRecipeDefaults.b5f46664d3',
           'Failed to save Source Control AI action default: {{value0}}',
-          { value0: error instanceof Error ? error.message : 'Unknown error' }
+          { value0: readIpcErrorDetail(error) ?? 'Unknown error' }
         )
       )
       return false
@@ -218,7 +222,7 @@ export function SourceControlAiActionRecipeDefaults({
         <p className="text-xs text-muted-foreground">
           {t(
             'auto.components.settings.SourceControlAiActionRecipeDefaults.bf84dea6af',
-            'Use variables only when you want Orca to inject context. Leave the agent as default to follow your normal agent preference.'
+            'Use variables to include context. Default follows your preferred agent.'
           )}
         </p>
       </div>
@@ -236,6 +240,7 @@ export function SourceControlAiActionRecipeDefaults({
               key={actionId}
               actionId={actionId}
               sectionId={getSourceControlAiActionRecipeSectionId(actionId)}
+              remoteEnvironmentId={remoteEnvironmentId}
               selectedAgent={selectedAgent as TuiAgent | CustomAgentId | null}
               draftValue={actionRecipeDraftState.values[actionId]}
               baseValue={actionRecipeDraftState.baseValues[actionId]}

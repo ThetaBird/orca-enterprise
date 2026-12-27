@@ -71,6 +71,7 @@ export function enterpriseClaudeOptions<T extends Partial<Options>>(options: T):
     model: enterpriseClaudeModel(
       options.model ?? (typeof configuredModel === 'string' ? configuredModel : undefined)
     ),
+    fallbackModel: undefined,
     settingSources: [],
     plugins: [],
     mcpServers: {},

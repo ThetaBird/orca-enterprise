@@ -1,14 +1,17 @@
-import type { NativeChatComposerHandle } from '../../../composer/native-chat-composer-types'
+import type { NativeChatComposerHandle } from '@/store/native-chat/mounted-composers/native-chat-composer-handle'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { returnMessageToComposer } from '../../structured/delivery/structured-agent-session-message-hand-back'
+import { returnMessageToComposer } from '@/lib/agent-session/messaging/structured-delivery/structured-agent-session-message-hand-back'
+import { chatWorkspaceByTabId } from '@/lib/agent-session/tab-identity/structured-chat-tab-index'
+import { useAppStore } from '@/store/index'
 import { useTranslate } from '@/i18n/use-translate'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import type { AgentType } from '../../../../../../../shared/agent-status/contracts/agent-status-types'
 import type { NativeChatMessage } from '../../../../../../../shared/native-chat/native-chat-types'
 import {
-  pendingSendsAsMessages,
   prunePendingSends,
+  rejectNativeChatPendingSend,
   releaseEmptyTranscriptClaims,
+  visibleNativeChatPendingSends,
   type NativeChatPendingSend
 } from '../../../../../../../shared/native-chat/transcript/pending-sends/native-chat-pending-sends'
 import {
@@ -23,11 +26,14 @@ import type { ReadState } from '../read/native-chat-live-session-contract'
 /** Wait for transcript evidence after lost write acknowledgment; mobile uses the same hold. */
 export const NATIVE_CHAT_UNCONFIRMED_SEND_HOLD_MS = 20_000
 
+/** One shared value, so a rebuilt map re-renders no row still sending. */
+const PENDING_DELIVERY_SENDING: NativeChatDeliveryNotice = { sending: true }
 const NO_NOTICES: ReadonlyMap<string, NativeChatDeliveryNotice> = new Map()
 
 /** Keep optimistic PTY echoes and definite transport outcomes until reconciliation. */
 export function useNativeChatPendingDelivery(args: {
   paneKey: string
+  terminalTabId: string
   agent: AgentType
   composerRef?: { current: NativeChatComposerHandle | null }
   workingEpoch?: number | null
@@ -40,7 +46,7 @@ export function useNativeChatPendingDelivery(args: {
 }) {
   const t = useTranslate()
   const languageRevision = useUiLanguageRevision()
-  const { paneKey, agent, composerRef, workingEpoch } = args
+  const { paneKey, terminalTabId, agent, composerRef, workingEpoch } = args
   const { messages } = args.session
   const sessionId = args.session.sessionId ?? null
   // Without a sessionId, ready is an unread placeholder.
@@ -96,11 +102,27 @@ export function useNativeChatPendingDelivery(args: {
       save((entries) => entries.filter((entry) => entry.id !== id || (entry.recovery && !discard))),
     [save]
   )
+  const returnToDraft = useCallback(
+    (entry: NativeChatPendingSend) =>
+      returnMessageToComposer(paneKey, `pending-${entry.id}`, [
+        { type: 'text', text: entry.text },
+        ...(entry.imagePaths ?? []).map((path) => ({ type: 'image-ref' as const, path }))
+      ]),
+    [paneKey]
+  )
+  const returnToComposer = useCallback(
+    (id: string) => {
+      const entry = readPendingSendCache(scope).find((candidate) => candidate.id === id)
+      // Closing the tab already deleted its draft; a late return would leave one no chat can open.
+      if (entry && chatWorkspaceByTabId(useAppStore.getState().tabsByWorktree, terminalTabId)) {
+        returnToDraft(entry)
+      }
+      cancel(id, true)
+    },
+    [cancel, returnToDraft, scope, terminalTabId]
+  )
   const reject = useCallback(
-    (id: string) =>
-      save((entries) =>
-        entries.map((entry) => (entry.id === id ? { ...entry, delivery: 'rejected' } : entry))
-      ),
+    (id: string) => save((entries) => rejectNativeChatPendingSend(entries, id)),
     [save]
   )
   const holdUnconfirmed = useCallback(
@@ -144,27 +166,26 @@ export function useNativeChatPendingDelivery(args: {
       () => {
         const now = Date.now()
         save((entries) => {
-          const due = entries.filter(
-            (entry) =>
-              entry.writeUnconfirmedAt !== undefined &&
-              !entry.delivery &&
-              entry.writeUnconfirmedAt + NATIVE_CHAT_UNCONFIRMED_SEND_HOLD_MS <= now
+          // Other writes may already own a matching transcript row.
+          const visible = visibleNativeChatPendingSends(
+            releaseEmptyTranscriptClaims(entries, sessionId),
+            messages
           )
-          if (due.length === 0) {
-            return entries
-          }
-          const unmatched = new Set(
-            pendingSendsAsMessages(releaseEmptyTranscriptClaims(due, sessionId), messages).map(
-              (message) => message.id
-            )
+          const due = new Set(
+            visible
+              .filter(
+                (entry) =>
+                  entry.writeUnconfirmedAt !== undefined &&
+                  !entry.delivery &&
+                  entry.writeUnconfirmedAt + NATIVE_CHAT_UNCONFIRMED_SEND_HOLD_MS <= now
+              )
+              .map((entry) => entry.id)
           )
-          if (unmatched.size === 0) {
+          if (due.size === 0) {
             return entries
           }
           return entries.map((entry) =>
-            due.includes(entry) && unmatched.has(`pending:${entry.id}`)
-              ? { ...entry, delivery: 'unconfirmed' as const }
-              : entry
+            due.has(entry.id) ? { ...entry, delivery: 'unconfirmed' as const } : entry
           )
         })
       },
@@ -174,11 +195,19 @@ export function useNativeChatPendingDelivery(args: {
   }, [nextHoldDeadline, messages, save, sessionId])
 
   const notices = useMemo(() => {
-    if (!pending.some((entry) => entry.delivery === 'rejected')) {
+    if (!pending.some((entry) => entry.delivery !== 'unconfirmed')) {
       return NO_NOTICES
     }
     const result = new Map<string, NativeChatDeliveryNotice>()
     for (const entry of pending) {
+      // In flight: the transcript works the chat from Send, as for structured chats.
+      if (
+        entry.delivery === undefined &&
+        !entry.recovery &&
+        entry.writeUnconfirmedAt === undefined
+      ) {
+        result.set(`pending:${entry.id}`, PENDING_DELIVERY_SENDING)
+      }
       if (entry.delivery !== 'rejected') {
         continue
       }
@@ -194,12 +223,7 @@ export function useNativeChatPendingDelivery(args: {
             }
           : {}),
         onEdit: () => {
-          if (
-            returnMessageToComposer(paneKey, `pending-${entry.id}`, [
-              { type: 'text', text: entry.text },
-              ...(entry.imagePaths ?? []).map((path) => ({ type: 'image-ref' as const, path }))
-            ])
-          ) {
+          if (returnToDraft(entry)) {
             cancel(entry.id, true)
           }
         },
@@ -208,8 +232,8 @@ export function useNativeChatPendingDelivery(args: {
     }
     return result
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- translate() reads the UI language implicitly.
-  }, [pending, cancel, paneKey, composerRef, languageRevision, t])
-  return { pending, record, cancel, reject, holdUnconfirmed, clear, notices }
+  }, [pending, cancel, returnToDraft, composerRef, languageRevision, t])
+  return { pending, record, cancel, reject, returnToComposer, holdUnconfirmed, clear, notices }
 }
 
 export function useNativeChatOptimisticSend(

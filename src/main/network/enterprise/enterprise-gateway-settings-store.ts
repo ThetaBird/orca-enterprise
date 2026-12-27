@@ -38,16 +38,14 @@ function parseInput(input: unknown): EnterpriseGatewaySettingsInput {
   if (Object.keys(input).some((key) => !fields.has(key))) {
     throw new Error('Unknown enterprise gateway setting.')
   }
-  if (
-    !(
-      'url' in input &&
-      'model' in input &&
-      'models' in input &&
-      'claudeUrl' in input &&
-      'claudeModel' in input &&
-      'claudeModels' in input
-    )
-  ) {
+  if (!(
+    'url' in input &&
+    'model' in input &&
+    'models' in input &&
+    'claudeUrl' in input &&
+    'claudeModel' in input &&
+    'claudeModels' in input
+  )) {
     throw new Error('Missing enterprise gateway setting.')
   }
   return {

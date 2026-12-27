@@ -25,6 +25,7 @@ export function installEnterpriseSessionRequestGuard(session: Session): void {
 }
 
 export function installEnterpriseElectronEgress(): void {
+  process.env.ORCA_DISABLE_BUN_AOT_RUNTIME = '1'
   app.commandLine.appendSwitch('disable-background-networking')
   app.commandLine.appendSwitch('disable-quic')
   app.commandLine.appendSwitch('no-proxy-server')

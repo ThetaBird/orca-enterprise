@@ -1,13 +1,14 @@
+import { isEnterpriseProviderApproved } from '../../../../../shared/enterprise/enterprise-allowlist'
 import React, { useCallback } from 'react'
 import { BarChart3 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { EyeOffDismissButton } from '@/components/dismiss/EyeOffDismissButton'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
-import { isEnterpriseProviderApproved } from '../../../../../shared/enterprise/enterprise-allowlist'
-import { useAppStore } from '../../../store/index'
+import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { ClaudeIcon, OpenAIIcon, OpenCodeGoIcon } from '../accounts/provider-icons'
 import { useTranslate } from '@/i18n/use-translate'
 import { getUsageOwnerHostScope, type RemoteUsageOwner } from './use-owner-usage-rate-limits'
+import { appStoreActions } from '@/store/actions'
 
 // Name the empty usage surface and route setup to its owning host; client-local setup cannot fill a remote bar.
 export function StatusBarUsageEmptyCta({
@@ -16,10 +17,10 @@ export function StatusBarUsageEmptyCta({
   remoteOwner: RemoteUsageOwner | null
 }): React.JSX.Element {
   const t = useTranslate()
-  const openSettingsPage = useAppStore((s) => s.openSettingsPage)
-  const openSettingsTarget = useAppStore((s) => s.openSettingsTarget)
-  const recordFeatureInteraction = useAppStore((s) => s.recordFeatureInteraction)
-  const dismissUsageEmptyState = useAppStore((s) => s.dismissUsageEmptyState)
+  const openSettingsPage = appStoreActions.openSettingsPage
+  const openSettingsTarget = appStoreActions.openSettingsTarget
+  const recordFeatureInteraction = appStoreActions.recordFeatureInteraction
+  const dismissUsageEmptyState = appStoreActions.dismissUsageEmptyState
 
   // Open all providers because a new user has no provider selection yet.
   const handleOpenSettings = useCallback(() => {
@@ -121,18 +122,17 @@ export function StatusBarUsageEmptyCta({
                 'Connect your AI provider accounts to see their usage in real time and easily switch between accounts.'
               )}
             </p>
-            {(isEnterpriseProviderApproved('claude') ||
-              isEnterpriseProviderApproved('codex') ||
-              isEnterpriseProviderApproved('opencode')) && (
-              <div className="flex items-center gap-1.5 text-muted-foreground">
-                <span>
-                  {t('auto.components.status.bar.StatusBarUsageEmptyCta.caa0f39811', 'Supports:')}
-                </span>
-                {isEnterpriseProviderApproved('claude') && <ClaudeIcon size={13} />}
-                {isEnterpriseProviderApproved('codex') && <OpenAIIcon size={13} />}
-                {isEnterpriseProviderApproved('opencode') && <OpenCodeGoIcon size={13} />}
-              </div>
-            )}
+            {/* Name the provider set so setup does not imply support for only one agent. */}
+            <div className="flex items-center gap-1.5 text-muted-foreground">
+              <span>
+                {t('auto.components.status.bar.StatusBarUsageEmptyCta.caa0f39811', 'Supports:')}
+              </span>
+              {isEnterpriseProviderApproved('claude') && <ClaudeIcon size={13} />}
+              {isEnterpriseProviderApproved('codex') && <OpenAIIcon size={13} />}
+              {isEnterpriseProviderApproved('gemini') && <AgentIcon agent="gemini" size={13} />}
+              {isEnterpriseProviderApproved('opencode') && <OpenCodeGoIcon size={13} />}
+              {isEnterpriseProviderApproved('kimi') && <AgentIcon agent="kimi" size={13} />}
+            </div>
             <Button
               type="button"
               variant="default"
