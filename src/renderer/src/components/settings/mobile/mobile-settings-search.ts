@@ -1,5 +1,4 @@
 import type { SettingsSearchEntry } from '../search/settings-search'
-import { getMobilePaneSearchEntries } from './mobile-pane-search'
 import { translate } from '@/i18n/i18n'
 import { searchKeywords } from '../search/settings-search-keywords'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
@@ -46,12 +45,4 @@ export const getMobileSidebarShortcutSearchEntry = createLocalizedCatalog(
       ['auto.components.settings.mobile.settings.search.ac79fe4a04', 'show']
     ])
   })
-)
-
-export const getMobileSettingsPaneSearchEntries = createLocalizedCatalog(
-  (): SettingsSearchEntry[] => [
-    getMobileOverviewSearchEntry(),
-    getMobileSidebarShortcutSearchEntry(),
-    ...getMobilePaneSearchEntries()
-  ]
 )

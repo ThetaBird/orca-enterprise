@@ -1,4 +1,4 @@
-import { isEnterpriseFrameworkApproved } from '../../../../../shared/enterprise/enterprise-allowlist'
+import { isEnterpriseFrameworkApproved } from '#shared/enterprise/enterprise-allowlist'
 import { getAgentSettingsRowId } from './agent-settings-navigation'
 import {
   getClaudeSubagentNavigationTitle,

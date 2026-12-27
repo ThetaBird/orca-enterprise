@@ -1,4 +1,4 @@
-import { isEnterpriseProviderApproved } from '../../../../shared/enterprise/enterprise-allowlist'
+import { isEnterpriseProviderApproved } from '#shared/enterprise/enterprise-allowlist'
 import { prefixRpcMethodGroup as group, type LazyRpcMethodGroup } from '../lazy-rpc-method-group'
 import { loadOrchestrationDbClass } from '../../orchestration/db/orchestration-db-class'
 import { ACCOUNT_STREAMING_METHOD_NAMES } from './accounts/account-streaming-method-names'

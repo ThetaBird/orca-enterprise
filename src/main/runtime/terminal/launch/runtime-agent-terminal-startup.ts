@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import type { RuntimeAccountController } from '../../agent-session/environment/runtime-account-controller'
 import { applyRemoteViewerLaunchEnv } from './remote-viewer-launch-env'
 import type { SessionOptionValue } from '../../../../shared/native-chat/input/native-chat-session-options'

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import * as edition from '../../shared/enterprise/enterprise-edition'
+import * as edition from '#shared/enterprise/enterprise-edition'
 import { runGenerationRequest } from './agent-generation-request'
 import type { CommitMessageGenerationTarget } from './source-control-text-generation-types'
 

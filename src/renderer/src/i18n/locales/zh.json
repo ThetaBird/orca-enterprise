@@ -716,16 +716,6 @@
       "defaultSurfaceServerDescription": "{{host}} 启动的智能体使用此默认值，包括 CLI 和编排工作者。从此电脑打开的智能体使用此电脑的设置。",
       "hideAgentDetails": "隐藏 {{agent}} 详情",
       "showAgentDetails": "显示 {{agent}} 详情",
-      "cliUpdateCheck": {
-        "title": "智能体 CLI 更新",
-        "description": "在会话间隙更新受支持的本地 CLI",
-        "keywordCli": "cli",
-        "keywordUpdate": "更新",
-        "keywordUpdates": "更新",
-        "keywordCheck": "检查",
-        "keywordVersion": "版本",
-        "keywordCheckForUpdates": "检查智能体 CLI 更新"
-      },
       "defaultAgentTitle": "默认智能体",
       "defaultAgentAuto": "自动",
       "reasoningEffort": "推理强度",
@@ -3835,7 +3825,6 @@
         "3618579df6": "隐私与遥测",
         "65ec7d1968": "终端启动的开发者工具所需的 macOS 隐私权限",
         "d91ae31fbd": "macOS 权限",
-        "95a1886d94": "用手机控制终端和智能体",
         "31e57d1c70": "通过 SSH 在已有机器上处理文件、终端、Git 和工作区",
         "94a5afe910": "SSH 主机",
         "40d80bad8a": "测试版",
@@ -8314,7 +8303,6 @@
         "SidebarNav": {
           "80611a8b10": "搜索",
           "0c3395fd32": "搜索工作树和浏览器标签页",
-          "1b5c41caee": "Orca Mobile",
           "f323383e9a": "自动化",
           "e7ad3c540d": "打开 Jira 任务",
           "c39ab10000": "打开 Linear 任务",
@@ -9728,7 +9716,6 @@
         },
         "AppearancePane": {
           "0cd9b8228f": "显示在程序坞和窗口切换器中。",
-          "61d842eca0": "从侧边栏隐藏后，Orca Mobile 仍保留在工具箱中。",
           "dc29f3cc0d": "侧边栏",
           "ef89200c1f": "当不在终端窗格中时",
           "fd89b5487c": "浅色",
@@ -9764,7 +9751,6 @@
           "3a5d06686d": "状态栏",
           "7be0027489": "显示自动化按钮",
           "8063dd3b6b": "在标题栏显示应用名称",
-          "d2b4ddbea0": "显示 Orca Mobile 按钮",
           "657a7230a2": "界面字体",
           "95a5581f66": "关闭时最小化到托盘",
           "e90c5d745a": "窗口和侧边栏"
@@ -10915,7 +10901,6 @@
           "c1b43dc4e2": "匿名使用数据与遥测控制",
           "9b83cc62c2": "终端启动的开发者工具所需的 macOS 隐私权限",
           "65660d4548": "macOS 权限",
-          "c6c01ac209": "用手机控制终端和智能体",
           "c2ee313198": "通过 SSH 在已有机器上处理文件、终端、Git 和工作区",
           "7686cb5c36": "将此浏览器连接到已保存的 Orca 服务器",
           "8acf3f22e0": "Orca 统计，以及 Claude、Codex、OpenCode、Muse Token 分析和 Grok 订阅使用量",
@@ -11738,7 +11723,6 @@
             "648eeada79": "隐藏",
             "6cf5f54ce1": "按钮",
             "5bff6a2ef0": "侧边栏",
-            "682293cadf": "在左侧边栏顶部显示 Orca Mobile 按钮",
             "4c920ab2d1": "日程",
             "58f4e22fa2": "自动化",
             "b186f3cefb": "自动化",
@@ -11876,7 +11860,6 @@
             "matchTerminal": "匹配终端",
             "37e6b58b0e": "用户界面缩放",
             "931c53cd16": "Claude 使用情况",
-            "1b404ee6ad": "显示 Orca Mobile 按钮",
             "183e6b8ef9": "ZCode 用量",
             "d408ece868": "关闭时最小化到托盘",
             "585be839e9": "Gemini 使用情况",
@@ -12571,8 +12554,6 @@
         "machine": {
           "name": {
             "search": {
-              "title": "机器名称",
-              "description": "选择其他设备和主机用来显示这台电脑的名称",
               "machineName": "机器名称",
               "machine": "机器",
               "hostname": "主机名",
@@ -12625,19 +12606,6 @@
           },
           "pane": {
             "search": {
-              "dbccde3a60": "关闭",
-              "9e16be01d6": "背景",
-              "3a5e31e84b": "离开",
-              "8015fd9523": "保持",
-              "aa3f736042": "调整大小",
-              "356c31d6dc": "宽度",
-              "fadcbfdd99": "合身",
-              "ad08035c5f": "手机",
-              "6cd2bfdb0e": "恢复",
-              "b34ad5b3a7": "终端",
-              "6db86f445f": "移动端",
-              "707fc78052": "离开应用时保持手机尺寸或恢复桌面尺寸。",
-              "1e711aca11": "离开移动端后的终端尺寸",
               "126afc5dbd": "远程",
               "70f505f3c3": "局域网",
               "1802188b5d": "无线上网",
@@ -12650,18 +12618,7 @@
               "a023683767": "界面",
               "7b37c2e557": "网络",
               "3190ef67a4": "选择用于手机配对的网络地址",
-              "7d01f93ec0": "已连接",
               "5e8fda4d7f": "已配对",
-              "905c65a308": "撤销",
-              "82783d9b71": "设备",
-              "13419718b3": "管理配对的手机设备",
-              "2128a21096": "扫描",
-              "e518cbd61c": "一对",
-              "4a0c826f3d": "代码",
-              "3c1807a81a": "qr",
-              "7fb728fb2b": "通过扫描二维码来配对手机设备",
-              "cb018bcc07": "连接设备",
-              "1dcb1d1a11": "手机配对",
               "a068d70f7b": "网络接口"
             }
           },
@@ -14588,7 +14545,6 @@
           "benefitsTitle": "账户已包含",
           "artifactsTitle": "产物分享",
           "artifactsDescription": "将 HTML 和 Markdown 文件发布为任何人都能打开的链接",
-          "relayDescription": "通过任意网络，用手机连接到此桌面",
           "skillsTitle": "技能分享",
           "skillsDescription": "通过链接发送技能，并在其他设备上安装。",
           "keywordAccount": "账户",
@@ -17878,60 +17834,7 @@
       },
       "mobile": {
         "MobileHero": {
-          "a8fb43cf1c": "继续",
-          "3f90dbd274": "完成",
-          "b622eba64d": "返回",
-          "65b3f2e8bc": "生成…",
-          "27735e5f4e": "配对二维码",
-          "010dddcf27": "复制配对码",
-          "4c1df4eba7": "无法扫描？",
-          "85067b9e06": "刷新网络接口",
-          "dfd2aa9d5d": "网络",
-          "3960f5c339": "第 2 步(共 2 步)",
-          "3241f3c26a": "安装二维码",
-          "aa97420ba4": "复制安装链接",
-          "ac1eb64952": "Android",
-          "711e6f4b47": "iOS",
-          "e75647ace0": "用手机相机扫描此下载二维码。已经安装 Orca Mobile？继续到第 2 步查看配对二维码",
-          "0d9b33299e": "下载应用",
-          "92ddfdfa1f": "第 1 步(共 2 步)",
-          "ff48d9d520": "与另一台设备配对",
-          "f9cbf4bb53": "移除手机",
-          "34f878d04f": "移除 {{value0}}",
-          "94829abdb1": "配对",
-          "266c18c105": "打开 Orca Mobile，从上次中断的地方继续，或配对其他设备",
-          "5410d55d79": "Orca Mobile",
-          "10d27b4cba": "开始使用",
-          "da1d5e5ed0": "可用于",
-          "ec0607bf66": "支持的手机平台",
-          "b4ccce5cb7": "从你的手机控制 Orca，在你离开办公桌时，可以检查智能体、查看更改并启动任务",
-          "cd4e5e816f": "工作区就在你的口袋里",
-          "a6cffbbb0b": "生成代码",
-          "e59a252eca": "重新生成代码",
-          "d0b52871ce": "你的手机已配对",
-          "051978a785": "你的手机已配对",
-          "pairingQrError": "无法将此配对码呈现为二维码，请改为将其复制到 Orca Mobile",
-          "directAddressDisclosure": "本地连接",
-          "directAddressHint": "选择更快的附近 Wi-Fi 或 Tailscale 连接。外出时仍可使用 Relay。",
-          "noRelayCode": "没有可用的配对码",
-          "noPairingCode": "没有可用的配对码",
-          "qrSignInRequired": "登录以创建 Relay 配对码",
-          "qrRenderFailed": "无法渲染二维码 — 请复制下方代码",
-          "qrGeneratePrompt": "生成配对码以继续",
-          "pairingCodeReady": "配对码已就绪",
-          "pairThisMac": "配对此 Mac",
-          "pairThisPc": "配对此 PC",
-          "pairThisComputer": "配对此电脑",
-          "androidHelp": {
-            "guide": "安装指南"
-          },
-          "openAppAndScan": "打开 Orca Mobile，点按 <strong>配对桌面</strong>，然后扫描二维码"
-        },
-        "MobilePage": {
-          "e17393c6a3": "手机预览",
-          "baea63c445": "复制链接失败",
-          "fad833de8d": "安装链接已复制",
-          "4c8bd11c1a": "生成配对码失败"
+          "34f878d04f": "移除 {{value0}}"
         },
         "MobilePageToolbar": {
           "ad2284a9e2": "关闭 · Esc",
@@ -17945,14 +17848,6 @@
           "96d651cb87": "终端会话",
           "93217b41c1": "工作树列表",
           "89c7713645": "Orca Mobile 主屏幕"
-        },
-        "mobile": {
-          "platform": {
-            "copy": {
-              "downloadApk": "下载 APK",
-              "openAppStore": "打开 App Store"
-            }
-          }
         },
         "slides": {
           "HomeSlide": {
@@ -25688,8 +25583,7 @@
           "title": "将手机配对到 {{host}}",
           "updateRequired": "请先更新 {{host}} 上的 Orca，再从此处配对手机。",
           "useRelay": "使用 Relay"
-        },
-        "remoteHostDescription": "通过手机控制 {{host}} 上的终端和智能体。"
+        }
       },
       "wslHosts": {
         "account": {
@@ -35946,27 +35840,9 @@
     "pluginsDisabledCount_one": "{{count}} 个社区翻译需要启用插件。"
   },
   "agentCliUpdate": {
-    "managedStatus": "受管理",
-    "outdated": "版本过旧",
-    "allMachines": "所有已连接的计算机",
-    "mixed": "混合",
-    "none": "没有可编辑的计算机",
-    "older": "请更新服务器以更改设置",
-    "offline": "离线",
-    "unconfirmed": "未确认",
-    "loading": "加载中…",
-    "choose": "选择…",
-    "automaticHelp": "在会话之间更新支持的 CLI",
     "automaticOnceChosen": "在设置中重新选择“{{mode}}”即可自动更新：{{clis}}",
-    "veto": "{{host}} 无法使用自动更新",
     "saved": "已保存",
-    "unchanged": "未更改",
-    "saving": "正在保存 {{done}} / {{total}}…",
-    "offHelp": "Orca 将不再检查 CLI 更新",
-    "remind": "更新提醒",
-    "remindHelp": "显示更新提醒",
     "auto": "自动更新",
-    "policy": "更新由团队管理",
     "defaultOn": "更快用上最新模型",
     "defaultOnBody": "Orca 会在可行时安装智能体更新，否则会提醒你。",
     "gotIt": "知道了",
@@ -36039,8 +35915,6 @@
     "openInstructions": "打开更新说明",
     "open": "打开",
     "updateInstructions": "更新说明：",
-    "waiting": "正在等待团队策略",
-    "managed": "由团队管理",
     "modelSectionRequires": "需要 {{product}} {{version}}+",
     "modelSectionSwitchTarget": "切换到 {{target}}",
     "modelSectionChannelLag": "需要 {{product}} {{version}}+（通道 v{{latest}}）",

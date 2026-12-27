@@ -1,4 +1,4 @@
-import { isEnterpriseProviderApproved } from '../../../../../shared/enterprise/enterprise-allowlist'
+import { isEnterpriseProviderApproved } from '#shared/enterprise/enterprise-allowlist'
 import { useEffect, useState } from 'react'
 import type { CodexConfigSyncStatus } from '../../../../../shared/agent-accounts/codex/codex-config-sync-types'
 import type { CodexRateLimitAccountsState } from '../../../../../shared/agent-accounts/managed-account-types'

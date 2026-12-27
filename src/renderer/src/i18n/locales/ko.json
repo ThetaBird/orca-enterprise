@@ -694,16 +694,6 @@
       "hideAgentDetails": "{{agent}} 세부 정보 숨기기",
       "newAgentsTitle": "새 에이전트",
       "defaultSurfaceServerDescription": "{{host}}이(가) 시작한 에이전트는 CLI 및 오케스트레이션 워커를 포함해 이 기본값을 사용합니다. 이 컴퓨터에서 여는 에이전트는 이 컴퓨터의 설정을 사용합니다.",
-      "cliUpdateCheck": {
-        "title": "에이전트 CLI 업데이트",
-        "description": "세션 사이에 지원되는 로컬 CLI 업데이트",
-        "keywordCli": "cli",
-        "keywordUpdate": "업데이트",
-        "keywordUpdates": "업데이트",
-        "keywordCheck": "확인",
-        "keywordVersion": "버전",
-        "keywordCheckForUpdates": "에이전트 CLI 업데이트 확인"
-      },
       "defaultAgentTitle": "기본 에이전트",
       "defaultAgentAuto": "자동",
       "reasoningEffort": "추론 수준",
@@ -9711,7 +9701,6 @@
         "AppearancePane": {
           "b707773a0d": "창을 닫아도 Orca는 트레이에서 계속 실행됩니다. Linux에서 트레이가 감지되지 않으면 최소화됩니다.",
           "0cd9b8228f": "Dock 및 창 전환기에 표시됩니다.",
-          "61d842eca0": "사이드바에서 숨겨도 Orca Mobile은 도구 상자에 유지됩니다.",
           "dc29f3cc0d": "사이드바",
           "ef89200c1f": "터미널 창에 없을 때.",
           "fd89b5487c": "라이트",
@@ -12549,8 +12538,6 @@
         "machine": {
           "name": {
             "search": {
-              "title": "머신 이름",
-              "description": "다른 기기와 호스트에서 이 컴퓨터를 표시할 이름을 선택합니다.",
               "machineName": "머신 이름",
               "machine": "머신",
               "hostname": "호스트 이름",
@@ -12603,19 +12590,6 @@
           },
           "pane": {
             "search": {
-              "dbccde3a60": "닫기",
-              "9e16be01d6": "배경",
-              "3a5e31e84b": "나가기",
-              "8015fd9523": "유지",
-              "aa3f736042": "크기 조정",
-              "356c31d6dc": "너비",
-              "fadcbfdd99": "맞춤",
-              "ad08035c5f": "핸드폰",
-              "6cd2bfdb0e": "복원",
-              "b34ad5b3a7": "터미널",
-              "6db86f445f": "모바일",
-              "707fc78052": "앱을 나갈 때 휴대폰 크기를 유지하거나 데스크톱 크기로 복원합니다.",
-              "1e711aca11": "모바일 종료 후 터미널 크기",
               "126afc5dbd": "원격",
               "70f505f3c3": "LAN",
               "1802188b5d": "와이파이",
@@ -12628,18 +12602,7 @@
               "a023683767": "인터페이스",
               "7b37c2e557": "네트워크",
               "3190ef67a4": "모바일 페어링에 사용할 네트워크 주소를 선택하세요.",
-              "7d01f93ec0": "연결됨",
               "5e8fda4d7f": "페어링됨",
-              "905c65a308": "해제",
-              "82783d9b71": "기기",
-              "13419718b3": "페어링된 모바일 기기를 관리합니다.",
-              "2128a21096": "스캔",
-              "e518cbd61c": "페어링",
-              "4a0c826f3d": "코드",
-              "3c1807a81a": "qr",
-              "7fb728fb2b": "QR 코드를 스캔하여 모바일 기기를 페어링하세요.",
-              "cb018bcc07": "연결된 기기",
-              "1dcb1d1a11": "모바일 페어링",
               "a068d70f7b": "네트워크 인터페이스"
             }
           },
@@ -14472,7 +14435,6 @@
           "benefitsTitle": "계정에 포함된 기능",
           "artifactsTitle": "아티팩트 공유",
           "artifactsDescription": "HTML 및 Markdown 파일을 누구나 열 수 있는 링크로 게시합니다.",
-          "relayDescription": "어떤 네트워크에서든 휴대폰으로 이 데스크톱에 연결합니다.",
           "skillsTitle": "스킬 공유",
           "skillsDescription": "스킬을 링크로 보내고 다른 기기에 설치합니다.",
           "keywordAccount": "계정",
@@ -17851,60 +17813,7 @@
       },
       "mobile": {
         "MobileHero": {
-          "a8fb43cf1c": "계속",
-          "3f90dbd274": "완료",
-          "b622eba64d": "뒤로",
-          "65b3f2e8bc": "생성 중…",
-          "27735e5f4e": "페어링 QR",
-          "010dddcf27": "페어링 코드 복사",
-          "4c1df4eba7": "스캔할 수 없나요?",
-          "85067b9e06": "네트워크 인터페이스 새로고침",
-          "dfd2aa9d5d": "네트워크",
-          "3960f5c339": "2/2단계",
-          "3241f3c26a": "설치용 QR",
-          "aa97420ba4": "설치 링크 복사",
-          "ac1eb64952": "Android",
-          "711e6f4b47": "iOS",
-          "e75647ace0": "휴대폰 카메라로 이 다운로드용 QR 코드를 스캔하세요. 이미 Orca Mobile이 있나요? 페어링 QR 코드를 보려면 2단계로 이동하세요.",
-          "0d9b33299e": "앱을 다운로드하세요.",
-          "92ddfdfa1f": "1/2단계",
-          "ff48d9d520": "다른 기기와 페어링",
-          "f9cbf4bb53": "휴대폰 제거",
-          "34f878d04f": "{{value0}} 제거",
-          "94829abdb1": "페어링됨",
-          "266c18c105": "Orca Mobile을 열어 중단한 부분부터 다시 시작하거나 다른 기기를 페어링하세요.",
-          "5410d55d79": "Orca 모바일",
-          "10d27b4cba": "시작하기",
-          "da1d5e5ed0": "지원 플랫폼",
-          "ec0607bf66": "지원되는 모바일 플랫폼",
-          "b4ccce5cb7": "휴대폰에서 Orca를 제어하세요. 자리를 비운 동안 에이전트를 확인하고, 변경 사항을 리뷰하고, 작업을 시작하세요.",
-          "cd4e5e816f": "주머니 속의 워크스페이스.",
-          "a6cffbbb0b": "코드 생성",
-          "e59a252eca": "코드 재생성",
-          "d0b52871ce": "휴대폰이 페어링되었습니다.",
-          "051978a785": "휴대폰이 페어링되었습니다.",
-          "pairingQrError": "이 페어링 코드를 QR 코드로 표시할 수 없습니다. 대신 코드를 복사해 Orca Mobile에 붙여넣으세요.",
-          "directAddressDisclosure": "로컬 연결",
-          "directAddressHint": "Wi-Fi 또는 Tailscale을 통해 더 빠른 근거리 연결을 선택하세요. 멀리 있을 때도 Relay를 사용할 수 있습니다.",
-          "noRelayCode": "사용 가능한 페어링 코드가 없습니다.",
-          "noPairingCode": "사용 가능한 페어링 코드가 없습니다.",
-          "qrSignInRequired": "Relay 페어링 코드를 생성하려면 로그인하세요.",
-          "qrRenderFailed": "QR 코드를 표시할 수 없습니다. 아래 코드를 복사하세요.",
-          "qrGeneratePrompt": "계속하려면 페어링 코드를 생성하세요.",
-          "pairingCodeReady": "페어링 코드 준비됨",
-          "pairThisMac": "이 Mac을 페어링하세요.",
-          "pairThisPc": "이 PC를 페어링하세요.",
-          "pairThisComputer": "이 컴퓨터를 페어링하세요.",
-          "androidHelp": {
-            "guide": "설치 가이드"
-          },
-          "openAppAndScan": "Orca Mobile을 열고 <strong>데스크톱 페어링</strong>을 탭한 다음 코드를 스캔하세요."
-        },
-        "MobilePage": {
-          "e17393c6a3": "휴대폰 미리보기",
-          "baea63c445": "링크를 복사하지 못했습니다.",
-          "fad833de8d": "설치 링크 복사됨",
-          "4c8bd11c1a": "페어링 코드를 생성하지 못했습니다."
+          "34f878d04f": "{{value0}} 제거"
         },
         "MobilePageToolbar": {
           "ad2284a9e2": "닫기 · Esc",
@@ -17918,14 +17827,6 @@
           "96d651cb87": "터미널 세션",
           "93217b41c1": "워크트리 목록",
           "89c7713645": "Orca 모바일 홈 화면"
-        },
-        "mobile": {
-          "platform": {
-            "copy": {
-              "downloadApk": "APK 다운로드",
-              "openAppStore": "App Store 열기"
-            }
-          }
         },
         "slides": {
           "HomeSlide": {
@@ -25634,8 +25535,7 @@
           "title": "{{host}}에 휴대폰 페어링",
           "updateRequired": "여기에서 휴대폰을 페어링하려면 {{host}}의 Orca를 업데이트하세요.",
           "useRelay": "Relay 사용"
-        },
-        "remoteHostDescription": "휴대폰에서 {{host}}의 터미널과 에이전트를 제어하세요."
+        }
       },
       "wslHosts": {
         "account": {
@@ -35882,27 +35782,9 @@
     "browseOnlineLabel": "orca.dev에서 커뮤니티 번역 둘러보기 (브라우저에서 열림)"
   },
   "agentCliUpdate": {
-    "managedStatus": "관리됨",
-    "outdated": "이전 버전",
-    "allMachines": "연결된 모든 컴퓨터",
-    "mixed": "혼합",
-    "none": "수정 가능한 컴퓨터 없음",
-    "older": "변경하려면 서버를 업데이트하세요",
-    "offline": "오프라인",
-    "unconfirmed": "미확인",
-    "loading": "불러오는 중…",
-    "choose": "선택…",
-    "automaticHelp": "세션 사이에 지원되는 CLI 업데이트",
     "automaticOnceChosen": "자동으로 업데이트하려면 설정에서 ‘{{mode}}’를 다시 선택하세요: {{clis}}",
-    "veto": "{{host}}에서 자동 업데이트를 사용할 수 없습니다",
     "saved": "저장됨",
-    "unchanged": "변경 없음",
-    "saving": "저장 중 ({{done}}/{{total}})…",
-    "offHelp": "Orca가 CLI 업데이트를 확인하지 않습니다",
-    "remind": "업데이트 알림",
-    "remindHelp": "업데이트 알림 표시",
     "auto": "자동 업데이트",
-    "policy": "팀에서 업데이트를 관리합니다",
     "defaultOn": "최신 모델을 더 빨리 만나보세요",
     "defaultOnBody": "Orca가 가능한 경우 에이전트 업데이트를 설치하고, 그렇지 않으면 알려 드립니다.",
     "gotIt": "확인",
@@ -35975,8 +35857,6 @@
     "openInstructions": "업데이트 안내 열기",
     "open": "열기",
     "updateInstructions": "업데이트 안내:",
-    "waiting": "팀 정책을 기다리는 중",
-    "managed": "팀에서 관리함",
     "modelSectionRequires": "{{product}} {{version}}+ 필요",
     "modelSectionSwitchTarget": "{{target}}(으)로 전환",
     "modelSectionChannelLag": "{{product}} {{version}}+ 필요 (채널 v{{latest}})",

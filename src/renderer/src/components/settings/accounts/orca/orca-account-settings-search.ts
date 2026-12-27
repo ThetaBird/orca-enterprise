@@ -6,8 +6,8 @@ export const getOrcaAccountSettingsSearchEntries = createLocalizedCatalog(() => 
   {
     title: translate('auto.components.settings.orcaAccount.account', 'Orca account'),
     description: translate(
-      'auto.components.settings.orcaAccount.searchDescription',
-      'Sign in or out of the account used by Artifacts and Orca Relay.'
+      'auto.components.settings.orcaAccount.artifactsDescription',
+      'Publish HTML and Markdown files as links anyone can open.'
     ),
     keywords: searchKeywords([
       ['auto.components.settings.orcaAccount.keywordAccount', 'account'],
@@ -15,7 +15,6 @@ export const getOrcaAccountSettingsSearchEntries = createLocalizedCatalog(() => 
       ['auto.components.settings.orcaAccount.keywordLogout', 'logout'],
       ['auto.components.settings.orcaAccount.keywordSignIn', 'sign in'],
       ['auto.components.settings.orcaAccount.keywordSignOut', 'sign out'],
-      ['auto.components.settings.orcaAccount.keywordRelay', 'relay'],
       ['auto.components.settings.orcaAccount.keywordCloud', 'cloud']
     ])
   }

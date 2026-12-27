@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { join } from 'node:path'
 import { buildWindowsHostInteractiveLoginSpawn } from '../../providers/shell-launch/windows/windows-interactive-login-spawn'
 import { withCliRuntimeOnPath } from '../../../shared/shell/command-resolution/node-cli-command-resolution'

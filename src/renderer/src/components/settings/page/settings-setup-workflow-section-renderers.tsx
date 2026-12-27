@@ -29,6 +29,9 @@ export function renderOrcaAccountSettingsSection(
   t: Translate = translate
 ): React.JSX.Element | null {
   const { model, navigation, view } = context
+  if (!navigation.navSections.some((section) => section.id === 'orca-account')) {
+    return null
+  }
   const serverName = getSettingsHostServerName(model, t)
   return model.showDesktopOnlySettings ? (
     <SettingsSection
@@ -39,7 +42,7 @@ export function renderOrcaAccountSettingsSection(
         serverName === null
           ? t(
               'auto.components.settings.orcaAccount.artifactsDescription',
-              'Publish HTML and Markdown files, then manage every shared link from Orca.'
+              'Publish HTML and Markdown files as links anyone can open.'
             )
           : t(
               'components.settings.orcaAccount.server.sectionDescription',

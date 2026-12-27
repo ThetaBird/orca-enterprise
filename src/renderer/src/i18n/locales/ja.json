@@ -715,16 +715,6 @@
       "showAgentDetails": "{{agent}} の詳細を表示",
       "hideAgentDetails": "{{agent}} の詳細を非表示",
       "defaultSurfaceServerDescription": "{{host}} が起動する Agent は、CLI やオーケストレーションワーカーを含め、この既定値を使います。このコンピュータから開く Agent には、このコンピュータの設定を使います。",
-      "cliUpdateCheck": {
-        "title": "Agent CLI の更新",
-        "description": "セッションの合間に、対応するローカル CLI を更新",
-        "keywordCli": "CLI",
-        "keywordUpdate": "更新",
-        "keywordUpdates": "アップデート",
-        "keywordCheck": "確認",
-        "keywordVersion": "バージョン",
-        "keywordCheckForUpdates": "Agent CLI の更新を確認"
-      },
       "defaultAgentTitle": "デフォルトの Agent",
       "defaultAgentAuto": "自動",
       "reasoningEffort": "推論レベル",
@@ -8300,7 +8290,6 @@
         "SidebarNav": {
           "80611a8b10": "検索",
           "0c3395fd32": "ワークツリーとブラウザタブを検索する",
-          "1b5c41caee": "Orca Mobile",
           "f323383e9a": "自動化",
           "e7ad3c540d": "Jira タスクを開く",
           "c39ab10000": "Linear タスクを開く",
@@ -9707,7 +9696,6 @@
         },
         "AppearancePane": {
           "0cd9b8228f": "Dock とウィンドウ切り替えに表示されます。",
-          "61d842eca0": "サイドバーで非表示にしても、Orca Mobile はツールボックスから使えます。",
           "dc29f3cc0d": "サイドバー",
           "ef89200c1f": "ターミナルペインにないとき。",
           "fd89b5487c": "ライト",
@@ -12583,8 +12571,6 @@
         "machine": {
           "name": {
             "search": {
-              "title": "マシン名",
-              "description": "他のデバイスやホストでこのコンピューターを表示する名前を選びます。",
               "machineName": "マシン名",
               "machine": "マシン",
               "hostname": "ホスト名",
@@ -12637,19 +12623,6 @@
           },
           "pane": {
             "search": {
-              "dbccde3a60": "閉じる",
-              "9e16be01d6": "背景",
-              "3a5e31e84b": "離れる",
-              "8015fd9523": "所有",
-              "aa3f736042": "サイズ変更",
-              "356c31d6dc": "幅",
-              "fadcbfdd99": "フィット",
-              "ad08035c5f": "スマートフォン",
-              "6cd2bfdb0e": "復元",
-              "b34ad5b3a7": "ターミナル",
-              "6db86f445f": "モバイル",
-              "707fc78052": "アプリを離れるときに、スマートフォンのサイズを維持するかデスクトップのサイズに戻します。",
-              "1e711aca11": "モバイルでターミナル画面を離れた後のサイズ",
               "126afc5dbd": "リモート",
               "70f505f3c3": "LAN",
               "1802188b5d": "Wi-Fi",
@@ -12662,18 +12635,7 @@
               "a023683767": "インターフェース",
               "7b37c2e557": "ネットワーク",
               "3190ef67a4": "モバイルペアリングに使用するネットワークアドレスを選択します。",
-              "7d01f93ec0": "接続されています",
               "5e8fda4d7f": "ペアになった",
-              "905c65a308": "取り消す",
-              "82783d9b71": "デバイス",
-              "13419718b3": "ペアリングされたモバイルデバイスを管理します。",
-              "2128a21096": "スキャン",
-              "e518cbd61c": "ペア",
-              "4a0c826f3d": "コード",
-              "3c1807a81a": "qr",
-              "7fb728fb2b": "QR コードをスキャンしてモバイルデバイスをペアリングします。",
-              "cb018bcc07": "接続されたデバイス",
-              "1dcb1d1a11": "モバイルペアリング",
               "a068d70f7b": "ネットワークインターフェース"
             }
           },
@@ -14561,8 +14523,6 @@
           "benefitsTitle": "アカウントに含まれています",
           "artifactsTitle": "アーティファクトの共有",
           "artifactsDescription": "HTML ファイルと Markdown ファイルを、誰でも開けるリンクとして公開します。",
-          "relayTitle": "Orca Relay",
-          "relayDescription": "どのネットワークからでも、スマートフォンでこのデスクトップに接続できます。",
           "skillsTitle": "スキルの共有",
           "skillsDescription": "スキルをリンクで送り、他のデバイスにインストールします。",
           "keywordAccount": "アカウント",
@@ -17847,60 +17807,7 @@
       },
       "mobile": {
         "MobileHero": {
-          "a8fb43cf1c": "続行",
-          "3f90dbd274": "完了",
-          "b622eba64d": "戻る",
-          "65b3f2e8bc": "生成中…",
-          "27735e5f4e": "ペアリングQR",
-          "010dddcf27": "ペアリングコードをコピー",
-          "4c1df4eba7": "スキャンできない場合:",
-          "85067b9e06": "ネットワークインターフェースを更新",
-          "dfd2aa9d5d": "ネットワーク",
-          "3960f5c339": "ステップ 2/2",
-          "3241f3c26a": "インストール用 QR",
-          "aa97420ba4": "インストールリンクをコピー",
-          "ac1eb64952": "Android",
-          "711e6f4b47": "iOS",
-          "e75647ace0": "スマートフォンのカメラでこのダウンロード用QRコードをスキャンしてください。すでにOrca Mobileをお持ちですか？ステップ2に進むとペアリング用QRコードが表示されます。",
-          "0d9b33299e": "アプリをダウンロード。",
-          "92ddfdfa1f": "ステップ 1/2",
-          "ff48d9d520": "別のデバイスをペアリングする",
-          "f9cbf4bb53": "スマートフォンを削除",
-          "34f878d04f": "{{value0}}を削除",
-          "94829abdb1": "ペアリング済み",
-          "266c18c105": "Orca Mobile を開いて中断したところから再開するか、別のデバイスをペアリングします。",
-          "5410d55d79": "Orca Mobile",
-          "10d27b4cba": "始めましょう",
-          "da1d5e5ed0": "で利用可能",
-          "ec0607bf66": "サポートされているモバイルプラットフォーム",
-          "b4ccce5cb7": "スマートフォンから Orca をコントロールします。デスクから離れていても、Agent の状況を確認し、変更を確認し、タスクを開始できます。",
-          "cd4e5e816f": "ワークスペースをポケットに。",
-          "a6cffbbb0b": "コードを生成",
-          "e59a252eca": "コードを再生成",
-          "d0b52871ce": "スマートフォンはペアリングされています。",
-          "051978a785": "スマートフォンはペアリングされています。",
-          "pairingQrError": "このペアリングコードを QR コードとして表示できませんでした。代わりに Orca Mobile にコピーしてください。",
-          "directAddressDisclosure": "ローカル接続",
-          "directAddressHint": "Wi-Fi や Tailscale 経由の高速なローカル接続を選択できます。外出先でも Relay を引き続き使えます。",
-          "noRelayCode": "利用可能なペアリングコードがありません",
-          "noPairingCode": "利用可能なペアリングコードがありません",
-          "qrSignInRequired": "サインインして Relay ペアリングコードを作成する",
-          "qrRenderFailed": "QR コードを表示できませんでした — 以下のコードをコピーしてください",
-          "qrGeneratePrompt": "続行するにはペアリングコードを生成してください",
-          "pairingCodeReady": "ペアリングコードの準備完了",
-          "pairThisMac": "この Mac をペアリングします。",
-          "pairThisPc": "この PC をペアリングします。",
-          "pairThisComputer": "このコンピュータをペアリングします。",
-          "androidHelp": {
-            "guide": "インストールガイド"
-          },
-          "openAppAndScan": "Orca Mobile を開き、<strong>デスクトップのペアリング</strong>をタップしてコードをスキャンしてください。"
-        },
-        "MobilePage": {
-          "e17393c6a3": "スマートフォンプレビュー",
-          "baea63c445": "リンクのコピーに失敗しました",
-          "fad833de8d": "インストールリンクをコピーしました",
-          "4c8bd11c1a": "ペアリングコードの生成に失敗しました"
+          "34f878d04f": "{{value0}}を削除"
         },
         "MobilePageToolbar": {
           "ad2284a9e2": "閉じる・Esc",
@@ -17914,14 +17821,6 @@
           "96d651cb87": "ターミナルセッション",
           "93217b41c1": "ワークツリーリスト",
           "89c7713645": "Orca モバイルのホーム画面"
-        },
-        "mobile": {
-          "platform": {
-            "copy": {
-              "downloadApk": "APK をダウンロード",
-              "openAppStore": "App Store を開く"
-            }
-          }
         },
         "slides": {
           "HomeSlide": {
@@ -21491,8 +21390,6 @@
         "1f6b2c9d4e": "何が戻ってくるか",
         "8d2e4f7a1b": "アーティファクトの共有",
         "2c9a5b6e8d": "HTML ファイルと Markdown ファイルを公開し、すべての共有リンクを Orca から管理します。",
-        "6e3f1a9c5b": "Orca Relay",
-        "4b7d2e8f1a": "モバイル回線または任意の Wi-Fi 経由で Orca Mobile をこのデスクトップに接続します。",
         "9a4c6b2d7e": "スキルの共有",
         "3d8e5f1b9c": "非公開リンクでスキルを共有し、使用するマシンにインストールします。",
         "c5b3e8a17d": "Orca にサインイン"
@@ -25629,8 +25526,7 @@
           "title": "スマートフォンを {{host}} にペアリング",
           "updateRequired": "ここからスマートフォンをペアリングするには、{{host}} の Orca を更新してください。",
           "useRelay": "Relay を使用"
-        },
-        "remoteHostDescription": "スマートフォンから {{host}} のターミナルと Agent を操作します。"
+        }
       },
       "wslHosts": {
         "account": {
@@ -35850,27 +35746,9 @@
     "pluginsDisabledCount_one": "{{count}} 件のコミュニティ翻訳にはプラグインの有効化が必要です。"
   },
   "agentCliUpdate": {
-    "managedStatus": "管理対象",
-    "outdated": "旧バージョン",
-    "allMachines": "接続中のすべてのマシン",
-    "mixed": "混在",
-    "none": "変更可能なマシンなし",
-    "older": "変更するにはサーバーを更新してください",
-    "offline": "オフライン",
-    "unconfirmed": "未確認",
-    "loading": "読み込み中…",
-    "choose": "選択…",
-    "automaticHelp": "セッションの合間に対応する CLI を更新",
     "automaticOnceChosen": "自動的に更新するには、設定で「{{mode}}」をもう一度選択してください: {{clis}}",
-    "veto": "{{host}} では自動更新を利用できません",
     "saved": "保存済み",
-    "unchanged": "変更なし",
-    "saving": "保存中（{{done}} / {{total}}）…",
-    "offHelp": "Orca は CLI の更新を確認しません",
-    "remind": "更新通知",
-    "remindHelp": "更新のリマインダーを表示",
     "auto": "自動更新",
-    "policy": "更新はチームが管理しています",
     "defaultOn": "最新モデルをいち早く利用",
     "defaultOnBody": "Orca が可能な場合は Agent の更新をインストールし、それ以外は通知します。",
     "gotIt": "了解",
@@ -35943,8 +35821,6 @@
     "openInstructions": "更新手順を開く",
     "open": "開く",
     "updateInstructions": "更新手順：",
-    "waiting": "チームポリシーを待機中",
-    "managed": "チームが管理しています",
     "modelSectionRequires": "{{product}} {{version}}+ が必要",
     "modelSectionSwitchTarget": "{{target}} に切り替え",
     "modelSectionChannelLag": "{{product}} {{version}}+ が必要（チャンネル v{{latest}}）",

@@ -1,4 +1,4 @@
-import * as edition from '../../../shared/enterprise/enterprise-edition'
+import * as edition from '#shared/enterprise/enterprise-edition'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { installFakeAppEnvironment } from '../../../../config/scripts/test-runtime/environment/vitest-host-ports-setup'
 import {

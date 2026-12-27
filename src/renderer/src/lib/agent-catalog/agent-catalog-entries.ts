@@ -1,4 +1,4 @@
-import { isEnterpriseFrameworkApproved } from '../../../../shared/enterprise/enterprise-allowlist'
+import { isEnterpriseFrameworkApproved } from '#shared/enterprise/enterprise-allowlist'
 import { TUI_AGENT_FAVICON_DOMAINS } from '../../../../shared/agent-launch/catalog/tui-agent-favicon-domains'
 import { TUI_AGENT_AUTO_PICK_ORDER } from '../../../../shared/agent-launch/catalog/tui-agent-selection'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'

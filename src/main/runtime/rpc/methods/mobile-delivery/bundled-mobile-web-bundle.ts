@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { reportAgentShareFailure } from '../../../../telemetry/agent-share-failure'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'

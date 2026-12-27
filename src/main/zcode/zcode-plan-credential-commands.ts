@@ -1,4 +1,4 @@
-import { assertEnterpriseProviderApproved } from '../../shared/enterprise/enterprise-allowlist'
+import { assertEnterpriseProviderApproved } from '#shared/enterprise/enterprise-allowlist'
 /** Share host-local key ownership across IPC/RPC so paired clients save where usage polling runs; remain Electron-free. */
 import {
   clearZcodePlanApiKey,

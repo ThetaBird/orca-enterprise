@@ -1,6 +1,6 @@
 import type { ClaudeAccountSwitchRunningSessions } from '../../../../shared/agent-accounts/claude/claude-account-switch-settings'
 import { hasAppEnvironment } from '../../../../shared/app-lifecycle/app-environment'
-import { assertEnterpriseProviderApproved } from '../../../../shared/enterprise/enterprise-allowlist'
+import { assertEnterpriseProviderApproved } from '#shared/enterprise/enterprise-allowlist'
 import { getManagedDataAccountService } from '../../../managed-data-accounts/service'
 import type {
   ClaudeAccountSelectedHandler,

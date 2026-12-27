@@ -1,5 +1,5 @@
-import { assertEnterpriseProviderApproved } from '../../shared/enterprise/enterprise-allowlist'
-import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
+import { assertEnterpriseProviderApproved } from '#shared/enterprise/enterprise-allowlist'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { prefetchDefaultLogin, type ListingRouter } from './selection/claude-listing-logins'
 import type {
   ClaudeAccountSignIn,

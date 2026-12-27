@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { enterpriseClaudeEnvironment } from '../structured/launch/enterprise-claude-provider'
 import { withOrcaClaudeChatEntrypoint } from '../../../shared/agent-launch/startup/claude-chat-entrypoint'
 import { awaitProviderChildSpawn, type ProviderChild } from '../../provider-process/provider-child'

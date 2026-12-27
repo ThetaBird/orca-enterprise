@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 // Cheap install facts only: nothing here may import the archive, staging or updater graph.
 import { access, constants, mkdir, readFile, realpath, rm, stat } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'

@@ -1,4 +1,4 @@
-import { isEnterpriseProviderApproved } from '../../../../../shared/enterprise/enterprise-allowlist'
+import { isEnterpriseProviderApproved } from '#shared/enterprise/enterprise-allowlist'
 import React, { useCallback } from 'react'
 import { BarChart3 } from 'lucide-react'
 import { Button } from '@/components/ui/button'

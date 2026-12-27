@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { unregisterAgentCliConsent } from '../host-runtime-capabilities'
 import type { createAgentCliAutoUpdate } from '../../agent-cli-update/agent-cli-auto-update'
 import type { OrcaRuntimeService } from '../orca-runtime'

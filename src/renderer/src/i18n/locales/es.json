@@ -723,16 +723,6 @@
       "showAgentDetails": "Mostrar detalles de {{agent}}",
       "hideAgentDetails": "Ocultar detalles de {{agent}}",
       "defaultSurfaceServerDescription": "Los agentes iniciados por {{host}} usan este valor predeterminado, incluidos la CLI y los trabajadores de orquestación. Los agentes que abres desde este equipo usan la configuración de este equipo.",
-      "cliUpdateCheck": {
-        "title": "Actualizaciones de CLI de agentes",
-        "description": "Actualizar las CLI locales compatibles entre sesiones",
-        "keywordCli": "cli",
-        "keywordUpdate": "actualizar",
-        "keywordUpdates": "actualizaciones",
-        "keywordCheck": "comprobar",
-        "keywordVersion": "versión",
-        "keywordCheckForUpdates": "Buscar actualizaciones de CLI de agentes"
-      },
       "defaultAgentTitle": "Agente predeterminado",
       "defaultAgentAuto": "Automático",
       "reasoningEffort": "Esfuerzo de razonamiento",
@@ -9942,7 +9932,6 @@
         },
         "AppearancePane": {
           "0cd9b8228f": "Aparece en el Dock y en el selector de ventanas.",
-          "61d842eca0": "Orca Mobile sigue en Toolbox al ocultarlo de la barra lateral.",
           "dc29f3cc0d": "Barra lateral",
           "ef89200c1f": "cuando no está en un panel de terminal.",
           "fd89b5487c": "Luz",
@@ -12781,8 +12770,6 @@
         "machine": {
           "name": {
             "search": {
-              "title": "Nombre del equipo",
-              "description": "Elige el nombre con el que otros dispositivos y hosts muestran este equipo.",
               "machineName": "nombre del equipo",
               "machine": "máquina",
               "hostname": "hostname",
@@ -12835,19 +12822,6 @@
           },
           "pane": {
             "search": {
-              "dbccde3a60": "cerrar",
-              "9e16be01d6": "segundo plano",
-              "3a5e31e84b": "salir",
-              "8015fd9523": "mantener",
-              "aa3f736042": "redimensionar",
-              "356c31d6dc": "ancho",
-              "fadcbfdd99": "adaptar",
-              "ad08035c5f": "teléfono",
-              "6cd2bfdb0e": "restaurar",
-              "b34ad5b3a7": "terminal",
-              "6db86f445f": "móvil",
-              "707fc78052": "Mantén las dimensiones del teléfono o restaura el tamaño de escritorio al salir de la app.",
-              "1e711aca11": "Tamaño del terminal al salir del móvil",
               "126afc5dbd": "remoto",
               "70f505f3c3": "LAN",
               "1802188b5d": "wifi",
@@ -12860,18 +12834,7 @@
               "a023683767": "interfaz",
               "7b37c2e557": "red",
               "3190ef67a4": "Elija qué dirección de red usar para el emparejamiento móvil.",
-              "7d01f93ec0": "conectado",
               "5e8fda4d7f": "emparejado",
-              "905c65a308": "revocar",
-              "82783d9b71": "dispositivos",
-              "13419718b3": "Administrar dispositivos móviles emparejados.",
-              "2128a21096": "escanear",
-              "e518cbd61c": "emparejar",
-              "4a0c826f3d": "código",
-              "3c1807a81a": "QR",
-              "7fb728fb2b": "Empareje un dispositivo móvil escaneando un código QR.",
-              "cb018bcc07": "Dispositivos conectados",
-              "1dcb1d1a11": "Emparejamiento móvil",
               "a068d70f7b": "Interfaz de red"
             }
           },
@@ -14805,7 +14768,6 @@
           "benefitsTitle": "Incluido con tu cuenta",
           "artifactsTitle": "Compartir artefactos",
           "artifactsDescription": "Publica archivos HTML y Markdown como enlaces que cualquiera puede abrir.",
-          "relayDescription": "Accede a este equipo desde tu teléfono en cualquier red.",
           "skillsTitle": "Compartir habilidades",
           "skillsDescription": "Envía habilidades por enlace e instálalas en otros dispositivos.",
           "keywordAccount": "cuenta",
@@ -18138,60 +18100,7 @@
       },
       "mobile": {
         "MobileHero": {
-          "a8fb43cf1c": "Continuar",
-          "3f90dbd274": "Hecho",
-          "b622eba64d": "Atrás",
-          "65b3f2e8bc": "Generando…",
-          "27735e5f4e": "QR de emparejamiento",
-          "010dddcf27": "Copiar código de emparejamiento",
-          "4c1df4eba7": "¿No puedes escanear?",
-          "85067b9e06": "Actualizar interfaces de red",
-          "dfd2aa9d5d": "Red",
-          "3960f5c339": "Paso 2 de 2",
-          "3241f3c26a": "QR de instalación",
-          "aa97420ba4": "Copiar enlace de instalación",
-          "ac1eb64952": "Android",
-          "711e6f4b47": "iOS",
-          "e75647ace0": "Escanea este QR de descarga con la cámara de tu teléfono. ¿Ya tienes Orca Mobile? Continúa al paso 2 para ver el QR de emparejamiento.",
-          "0d9b33299e": "Descarga la app.",
-          "92ddfdfa1f": "Paso 1 de 2",
-          "ff48d9d520": "Emparejar otro dispositivo",
-          "f9cbf4bb53": "Quitar teléfono",
-          "34f878d04f": "Quitar {{value0}}",
-          "94829abdb1": "Emparejado",
-          "266c18c105": "Abre Orca Mobile para continuar donde lo dejaste o emparejar otro dispositivo.",
-          "5410d55d79": "Orca Mobile",
-          "10d27b4cba": "Empezar",
-          "da1d5e5ed0": "Disponible en",
-          "ec0607bf66": "Plataformas móviles compatibles",
-          "b4ccce5cb7": "Controla Orca desde tu teléfono. Consulta el estado de los agentes, revisa los cambios e inicia tareas cuando estés lejos de tu escritorio.",
-          "cd4e5e816f": "Tus espacios de trabajo, en tu bolsillo.",
-          "a6cffbbb0b": "Generar código",
-          "e59a252eca": "Regenerar código",
-          "d0b52871ce": "Tus teléfonos están emparejados.",
-          "051978a785": "Tu teléfono está emparejado.",
-          "pairingQrError": "Este código de emparejamiento no se pudo representar como código QR. Cópialo en Orca Mobile.",
-          "directAddressDisclosure": "Conexión local",
-          "directAddressHint": "Elige una conexión cercana más rápida por Wi-Fi o Tailscale. Relay sigue funcionando cuando estás fuera.",
-          "pairingCodeReady": "Código de emparejamiento listo",
-          "noRelayCode": "No hay código de emparejamiento disponible",
-          "noPairingCode": "No hay código de emparejamiento disponible",
-          "qrSignInRequired": "Inicia sesión para crear un código de emparejamiento de Relay",
-          "qrRenderFailed": "No se pudo generar el código QR; copia el código de abajo",
-          "qrGeneratePrompt": "Genera un código de emparejamiento para continuar",
-          "pairThisMac": "Empareja este Mac.",
-          "pairThisPc": "Empareja este PC.",
-          "pairThisComputer": "Empareja este equipo.",
-          "androidHelp": {
-            "guide": "Guía de instalación"
-          },
-          "openAppAndScan": "Abre Orca Mobile, toca <strong>Emparejar escritorio</strong> y escanea el código."
-        },
-        "MobilePage": {
-          "e17393c6a3": "Vista previa del teléfono",
-          "baea63c445": "No se pudo copiar el enlace",
-          "fad833de8d": "Enlace de instalación copiado",
-          "4c8bd11c1a": "No se pudo generar el código de emparejamiento"
+          "34f878d04f": "Quitar {{value0}}"
         },
         "MobilePageToolbar": {
           "ad2284a9e2": "Cerrar · Esc",
@@ -18205,14 +18114,6 @@
           "96d651cb87": "Sesión terminal",
           "93217b41c1": "Lista de worktrees",
           "89c7713645": "Pantalla de inicio de Orca Móvil"
-        },
-        "mobile": {
-          "platform": {
-            "copy": {
-              "downloadApk": "Descargar APK",
-              "openAppStore": "Abrir App Store"
-            }
-          }
         },
         "slides": {
           "HomeSlide": {
@@ -25936,8 +25837,7 @@
           "title": "Vincular un teléfono a {{host}}",
           "updateRequired": "Actualiza Orca en {{host}} para vincular un teléfono desde aquí.",
           "useRelay": "Usar Relay"
-        },
-        "remoteHostDescription": "Controla terminales y agentes en {{host}} desde tu teléfono."
+        }
       },
       "wslHosts": {
         "account": {
@@ -36500,27 +36400,9 @@
     "browseOnlineLabel": "Explorar traducciones de la comunidad en orca.dev (se abre en tu navegador)"
   },
   "agentCliUpdate": {
-    "managedStatus": "Administrado",
-    "outdated": "Desactualizado",
-    "allMachines": "Todos los equipos conectados",
-    "mixed": "Mixto",
-    "none": "Ningún equipo editable",
-    "older": "Actualiza el servidor para cambiarlo",
-    "offline": "Sin conexión",
-    "unconfirmed": "Sin confirmar",
-    "loading": "Cargando…",
-    "choose": "Elegir…",
-    "automaticHelp": "Actualizar las CLI compatibles entre sesiones",
     "automaticOnceChosen": "Vuelve a seleccionar «{{mode}}» en Ajustes para actualizar automáticamente: {{clis}}",
-    "veto": "Actualización automática no disponible en {{host}}",
     "saved": "Guardado",
-    "unchanged": "Sin cambios",
-    "saving": "Guardando {{done}} de {{total}}…",
-    "offHelp": "Orca no buscará actualizaciones de CLI",
-    "remind": "Recordatorio",
-    "remindHelp": "Mostrar recordatorios de actualización",
     "auto": "Actualización automática",
-    "policy": "Tu equipo gestiona las actualizaciones",
     "defaultOn": "Consigue antes los modelos más recientes",
     "defaultOnBody": "Orca instala las actualizaciones de los agentes cuando puede o te las recuerda.",
     "gotIt": "Entendido",
@@ -36597,8 +36479,6 @@
     "openInstructions": "Abrir instrucciones de actualización",
     "open": "Abrir",
     "updateInstructions": "Instrucciones de actualización:",
-    "waiting": "Esperando la política del equipo",
-    "managed": "Gestionado por tu equipo",
     "modelSectionRequires": "Requiere {{product}} {{version}}+",
     "modelSectionSwitchTarget": "Cambiar a {{target}}",
     "modelSectionChannelLag": "Requiere {{product}} {{version}}+ (canal v{{latest}})",

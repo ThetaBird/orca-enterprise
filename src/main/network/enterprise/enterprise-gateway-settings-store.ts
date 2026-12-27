@@ -4,8 +4,8 @@ import type {
   EnterpriseGatewaySettings,
   EnterpriseGatewaySettingsInput,
   EnterpriseGatewaySettingsStatus
-} from '../../../shared/enterprise/enterprise-gateway-settings'
-import { getSecretStore } from '../../../shared/secure-storage/secret-store'
+} from '#shared/enterprise/enterprise-gateway-settings'
+import { getSecretStore } from '#shared/secure-storage/secret-store'
 import { inCredentialFileOrder, stageCredentialFile } from '../../credentials/credential-file-io'
 import {
   enterpriseGatewayManagedByEnvironment,

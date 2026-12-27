@@ -1,4 +1,4 @@
-import { isEnterpriseFrameworkApproved } from '../../../../../shared/enterprise/enterprise-allowlist'
+import { isEnterpriseFrameworkApproved } from '#shared/enterprise/enterprise-allowlist'
 import { EnterpriseGatewaySettingsGroup } from './EnterpriseGatewaySettingsGroup'
 import { CircleHelp, Info } from 'lucide-react'
 import { useEffect, useState } from 'react'

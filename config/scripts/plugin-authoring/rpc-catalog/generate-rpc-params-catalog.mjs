@@ -116,7 +116,21 @@ async function loadRegistryAndSchemas(modules) {
       packages: 'external',
       // Why: the catalog types every method a build can register, every dark switch's included.
       define: { ORCA_SIDEBAR_INPUTS: '"main"' },
-      plugins: [EMPTY_CALLERS_OUTPUT]
+      plugins: [
+        EMPTY_CALLERS_OUTPUT,
+        {
+          name: 'all-enterprise-rpc-contracts',
+          setup(build) {
+            // Generate the full wire contract even when this build registers fewer providers.
+            build.onResolve({ filter: /\/enterprise-build-approvals$/ }, () => ({
+              path: path.join(
+                REPO_ROOT,
+                'config/scripts/test-runtime/environment/enterprise-test-approvals.ts'
+              )
+            }))
+          }
+        }
+      ]
     })
     const loaded = createRequire(import.meta.url)(outfile)
     return {

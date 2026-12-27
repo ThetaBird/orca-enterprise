@@ -1,4 +1,4 @@
-import { isEnterpriseProviderApproved } from '../../../../../shared/enterprise/enterprise-allowlist'
+import { isEnterpriseProviderApproved } from '#shared/enterprise/enterprise-allowlist'
 import { useEffect, useRef, useState } from 'react'
 import type { JSX, ReactNode } from 'react'
 import { Loader2, Plus } from 'lucide-react'

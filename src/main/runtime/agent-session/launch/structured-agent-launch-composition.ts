@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 // Compose shared admission, cwd, environment, visuals and child sealing; agent parts add only agent-specific inputs and never set cwd/sealed env.
 
 import type { StructuredLaunchRequest } from './structured-agent-account-route'

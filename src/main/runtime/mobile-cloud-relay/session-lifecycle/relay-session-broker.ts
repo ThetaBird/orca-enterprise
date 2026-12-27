@@ -1,4 +1,4 @@
-import { assertEnterpriseRelayAllowed } from '../../../../shared/enterprise/enterprise-local-host'
+import { assertEnterpriseRelayAllowed } from '#shared/enterprise/enterprise-local-host'
 import { StaleRelayBrokerError } from './relay-session-broker-contract'
 import type { RelaySessionBrokerOptions } from './relay-session-broker-contract'
 import {

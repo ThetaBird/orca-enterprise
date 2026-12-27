@@ -1,4 +1,4 @@
-import { isEnterpriseProviderApproved } from '../../../../../shared/enterprise/enterprise-allowlist'
+import { isEnterpriseProviderApproved } from '#shared/enterprise/enterprise-allowlist'
 import {
   useCallback,
   useLayoutEffect,

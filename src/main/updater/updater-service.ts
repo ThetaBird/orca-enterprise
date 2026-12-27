@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import type { BrowserWindow } from 'electron'
 import type {
   InstallReadiness,

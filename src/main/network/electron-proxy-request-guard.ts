@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { allowsEnterpriseBrowserRequest } from './enterprise/enterprise-electron-egress'
 import type { Session } from 'electron'
 import { getProxySessionApplicationReadiness } from './proxy-settings'

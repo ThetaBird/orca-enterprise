@@ -1,6 +1,6 @@
 import { spawnProcess } from '@orca/process-host'
-import { assertEnterpriseProviderApproved } from '../../shared/enterprise/enterprise-allowlist'
-import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
+import { assertEnterpriseProviderApproved } from '#shared/enterprise/enterprise-allowlist'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { windowsSystem32Binary } from '@orca/process-host/windows-system-binary'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'

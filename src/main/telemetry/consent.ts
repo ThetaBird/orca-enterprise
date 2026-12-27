@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 // Centralize runtime consent precedence. Environment/CI overrides never mutate persisted preference, so removing them restores user intent.
 
 import type { GlobalSettings } from '../../shared/settings/global-settings-types'

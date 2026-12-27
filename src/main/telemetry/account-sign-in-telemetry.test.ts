@@ -401,6 +401,8 @@ describe('account_sign_in_result telemetry', () => {
   it('drives CodexAccountService copy-link OAuth denial as refused', async () => {
     const store = makeStore(true)
     appRoot.dir = makeRoot()
+    vi.stubEnv('HOME', appRoot.dir)
+    vi.stubEnv('USERPROFILE', appRoot.dir)
     copyCompletion.success = false
     copyCompletion.error = 'OAuth callback returned access_denied'
     const rateLimits = { refreshForCodexAccountChange: async () => {} }

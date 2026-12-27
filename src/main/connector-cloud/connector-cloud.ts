@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 // This host's link to the Orca Cloud connector, as whichever Orca account it is signed in to.
 import { connectorOutboundBody } from './connector-item-links'
 import { previewTriggerOmissions } from './connector-trigger-preview'

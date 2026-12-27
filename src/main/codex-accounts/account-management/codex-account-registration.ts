@@ -1,4 +1,4 @@
-import { assertEnterpriseProviderApproved } from '../../../shared/enterprise/enterprise-allowlist'
+import { assertEnterpriseProviderApproved } from '#shared/enterprise/enterprise-allowlist'
 import { codexLoginFields } from '../credentials/saved-codex-user'
 import { replaceCodexAuth } from '../../codex/structured/launch/codex-auth-epoch'
 import { randomUUID } from 'node:crypto'

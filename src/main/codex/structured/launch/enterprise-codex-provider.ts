@@ -1,4 +1,4 @@
-import { assertEnterpriseFrameworkApproved } from '../../../../shared/enterprise/enterprise-allowlist'
+import { assertEnterpriseFrameworkApproved } from '#shared/enterprise/enterprise-allowlist'
 import type { ProviderProcessLaunch } from '../../../provider-process/provider-process-launch'
 import {
   configuredEnterpriseLlm,

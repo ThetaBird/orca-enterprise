@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { providerRelayRunGate } from '../../provider-relay/provider-relay-run-liveness'
 import { finished } from 'node:stream/promises'
 import type { StructuredAgentSessionEventSink } from '../../native-chat/agent-session-wire/journal-ingress/structured-agent-session-event-sink'

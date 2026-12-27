@@ -1,4 +1,4 @@
-import '../../shared/enterprise/enterprise-tcp-startup'
+import '#shared/enterprise/enterprise-tcp-startup'
 import { bootstrapHostProcess } from '../pty/host-env/host-process-bootstrap'
 import { readFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'

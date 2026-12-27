@@ -1,7 +1,7 @@
 import {
   assertEnterpriseFrameworkApproved,
   isEnterpriseFrameworkApproved
-} from '../../../../../shared/enterprise/enterprise-allowlist'
+} from '#shared/enterprise/enterprise-allowlist'
 // Install on the agent's chat host without a workspace; negotiate install.v1/remove.v1 and stream a snapshot followed by state revisions.
 
 import type { OrcaRuntimeService } from '../../../orca-runtime'

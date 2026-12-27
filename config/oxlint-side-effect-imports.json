@@ -33,6 +33,7 @@
               "**/react-devtools-commit-hook-shim",
               "**/workspace-emoji-shortcode-dataset-eager",
               "**/packaged-cli-interpreter",
+              "#shared/enterprise/enterprise-tcp-startup",
               "**/mcp-host-list-epoch-sync",
               "**/orchestration-db",
               "**/github/api/rate-limit"

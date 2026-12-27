@@ -1836,16 +1836,6 @@
       "hideAgentDetails": "隱藏 {{agent}} 詳細資訊",
       "newAgentsTitle": "新代理程式",
       "defaultSurfaceServerDescription": "由 {{host}} 啟動的代理程式使用此預設值，包括 CLI 與編排工作者。你從這台電腦開啟的代理程式則使用這台電腦的設定。",
-      "cliUpdateCheck": {
-        "title": "代理程式 CLI 更新",
-        "description": "在工作階段之間更新支援的本機 CLI",
-        "keywordCli": "cli",
-        "keywordUpdate": "更新",
-        "keywordUpdates": "更新",
-        "keywordCheck": "檢查",
-        "keywordVersion": "版本",
-        "keywordCheckForUpdates": "檢查代理程式 CLI 更新"
-      },
       "defaultAgentTitle": "預設代理程式",
       "defaultAgentAuto": "自動",
       "reasoningEffort": "推理強度",
@@ -10876,7 +10866,6 @@
         "AppearancePane": {
           "b707773a0d": "關閉視窗後，Orca 會繼續在系統匣中執行。Linux 若未偵測到系統匣，則會將 Orca 最小化。",
           "0cd9b8228f": "顯示於 Dock 與視窗切換器。",
-          "61d842eca0": "從側邊欄隱藏後，Orca Mobile 仍會保留在工具箱中。",
           "dc29f3cc0d": "側邊欄",
           "ef89200c1f": "當不在終端機窗格中時。",
           "fd89b5487c": "淺色",
@@ -13763,8 +13752,6 @@
         "machine": {
           "name": {
             "search": {
-              "title": "機器名稱",
-              "description": "選擇其他裝置和主機用來顯示這臺電腦的名稱。",
               "machineName": "機器名稱",
               "machine": "機器",
               "hostname": "主機名稱",
@@ -13817,19 +13804,6 @@
           },
           "pane": {
             "search": {
-              "dbccde3a60": "關閉",
-              "9e16be01d6": "背景",
-              "3a5e31e84b": "離開",
-              "8015fd9523": "按住",
-              "aa3f736042": "調整大小",
-              "356c31d6dc": "寬度",
-              "fadcbfdd99": "符合大小",
-              "ad08035c5f": "手機",
-              "6cd2bfdb0e": "恢復",
-              "b34ad5b3a7": "終端機",
-              "6db86f445f": "行動版",
-              "707fc78052": "離開應用程式時，保留手機尺寸或還原桌面大小。",
-              "1e711aca11": "離開行動裝置後的終端機大小",
               "126afc5dbd": "遠端",
               "70f505f3c3": "區域網路",
               "1802188b5d": "Wi-Fi",
@@ -13842,18 +13816,7 @@
               "a023683767": "介面",
               "7b37c2e557": "網路",
               "3190ef67a4": "選擇用於手機配對的網路位址。",
-              "7d01f93ec0": "已連線",
               "5e8fda4d7f": "配對的",
-              "905c65a308": "撤銷",
-              "82783d9b71": "裝置",
-              "13419718b3": "管理配對的手機裝置。",
-              "2128a21096": "掃描",
-              "e518cbd61c": "配對",
-              "4a0c826f3d": "配對碼",
-              "3c1807a81a": "qr",
-              "7fb728fb2b": "透過掃描 QR Code 來配對手機裝置。",
-              "cb018bcc07": "連線裝置",
-              "1dcb1d1a11": "手機配對",
               "a068d70f7b": "網路介面"
             }
           },
@@ -15631,7 +15594,6 @@
           "benefitsTitle": "包含在你的帳戶中",
           "artifactsTitle": "成品分享",
           "artifactsDescription": "將 HTML 和 Markdown 檔案發布為任何人都能開啟的連結。",
-          "relayDescription": "透過任何網路，用手機連線到此桌面。",
           "skillsTitle": "技能分享",
           "skillsDescription": "透過連結傳送技能，並安裝到其他裝置。",
           "keywordAccount": "帳戶",
@@ -19006,60 +18968,7 @@
       },
       "mobile": {
         "MobileHero": {
-          "a8fb43cf1c": "繼續",
-          "3f90dbd274": "完成",
-          "b622eba64d": "返回",
-          "65b3f2e8bc": "產生…",
-          "27735e5f4e": "配對 QR Code",
-          "010dddcf27": "複製配對碼",
-          "4c1df4eba7": "無法掃描？",
-          "85067b9e06": "重新整理網路介面",
-          "dfd2aa9d5d": "網路",
-          "3960f5c339": "第 2 步（共 2 步）",
-          "3241f3c26a": "安裝 QR Code",
-          "aa97420ba4": "複製安裝連結",
-          "ac1eb64952": "Android",
-          "711e6f4b47": "iOS",
-          "e75647ace0": "用手機相機掃描此下載 QR 碼。已經安裝 Orca Mobile？繼續到第 2 步查看配對 QR 碼。",
-          "0d9b33299e": "下載 App。",
-          "92ddfdfa1f": "第 1 步（共 2 步）",
-          "ff48d9d520": "與另一台裝置配對",
-          "f9cbf4bb53": "移除手機",
-          "34f878d04f": "移除 {{value0}}",
-          "94829abdb1": "已配對",
-          "266c18c105": "開啟 Orca Mobile 從上次中斷的地方繼續，或配對其他裝置。",
-          "5410d55d79": "Orca Mobile",
-          "10d27b4cba": "開始使用",
-          "da1d5e5ed0": "可用於",
-          "ec0607bf66": "支援的手機平台",
-          "b4ccce5cb7": "透過手機控制 Orca。離開辦公桌時，也能查看代理程式狀態、審查變更並啟動任務。",
-          "cd4e5e816f": "你的工作區就在你的口袋裡。",
-          "a6cffbbb0b": "產生配對碼",
-          "e59a252eca": "重新產生配對碼",
-          "d0b52871ce": "你的手機已配對。",
-          "051978a785": "你的手機已配對。",
-          "pairingQrError": "無法將此配對碼呈現為 QR Code。請改為將其複製到 Orca Mobile。",
-          "noRelayCode": "沒有可用的配對碼",
-          "noPairingCode": "沒有可用的配對碼",
-          "qrSignInRequired": "登入以建立 Relay 配對碼",
-          "qrRenderFailed": "無法呈現 QR Code — 複製下面的配對碼",
-          "qrGeneratePrompt": "產生配對碼以繼續",
-          "pairingCodeReady": "配對碼已準備就緒",
-          "pairThisMac": "將此 Mac 配對。",
-          "pairThisPc": "與這台電腦配對。",
-          "pairThisComputer": "配對這台電腦。",
-          "directAddressDisclosure": "本機連線",
-          "directAddressHint": "透過 Wi-Fi 或 Tailscale 選擇更快的近距離連線。外出時仍可使用 Relay。",
-          "androidHelp": {
-            "guide": "安裝指南"
-          },
-          "openAppAndScan": "開啟 Orca Mobile，點選 <strong>配對電腦</strong>，然後掃描 QR 碼。"
-        },
-        "MobilePage": {
-          "e17393c6a3": "手機預覽",
-          "baea63c445": "複製連結失敗",
-          "fad833de8d": "安裝連結已複製",
-          "4c8bd11c1a": "產生配對碼失敗"
+          "34f878d04f": "移除 {{value0}}"
         },
         "MobilePageToolbar": {
           "ad2284a9e2": "關閉 · Esc",
@@ -19073,14 +18982,6 @@
           "96d651cb87": "終端機工作階段",
           "93217b41c1": "工作樹清單",
           "89c7713645": "Orca Mobile 主螢幕"
-        },
-        "mobile": {
-          "platform": {
-            "copy": {
-              "downloadApk": "下載 APK",
-              "openAppStore": "開啟 App Store"
-            }
-          }
         },
         "slides": {
           "HomeSlide": {
@@ -26807,8 +26708,7 @@
           "title": "將手機配對至 {{host}}",
           "updateRequired": "請先更新 {{host}} 上的 Orca，再從這裡配對手機。",
           "useRelay": "使用 Relay"
-        },
-        "remoteHostDescription": "從手機控制 {{host}} 上的終端機與代理程式。"
+        }
       },
       "wslHosts": {
         "account": {
@@ -35956,27 +35856,9 @@
     "pluginsDisabledCount_one": "{{count}} 個社群翻譯需要開啟外掛。"
   },
   "agentCliUpdate": {
-    "managedStatus": "受管理",
-    "outdated": "版本過舊",
-    "allMachines": "所有已連線的電腦",
-    "mixed": "混合",
-    "none": "沒有可編輯的電腦",
-    "older": "請更新伺服器以變更設定",
-    "offline": "離線",
-    "unconfirmed": "未確認",
-    "loading": "載入中…",
-    "choose": "選擇…",
-    "automaticHelp": "在工作階段之間更新支援的 CLI",
     "automaticOnceChosen": "在設定中重新選擇「{{mode}}」即可自動更新：{{clis}}",
-    "veto": "{{host}} 無法使用自動更新",
     "saved": "已儲存",
-    "unchanged": "未變更",
-    "saving": "正在儲存 {{done}} / {{total}}…",
-    "offHelp": "Orca 將不再檢查 CLI 更新",
-    "remind": "更新提醒",
-    "remindHelp": "顯示更新提醒",
     "auto": "自動更新",
-    "policy": "更新由團隊管理",
     "defaultOn": "更快用上最新模型",
     "defaultOnBody": "Orca 會在可行時安裝代理程式更新，否則會提醒你。",
     "gotIt": "知道了",
@@ -36049,8 +35931,6 @@
     "openInstructions": "開啟更新說明",
     "open": "開啟",
     "updateInstructions": "更新說明：",
-    "waiting": "正在等待團隊政策",
-    "managed": "由團隊管理",
     "modelSectionRequires": "需要 {{product}} {{version}}+",
     "modelSectionSwitchTarget": "切換到 {{target}}",
     "modelSectionChannelLag": "需要 {{product}} {{version}}+（通道 v{{latest}}）",

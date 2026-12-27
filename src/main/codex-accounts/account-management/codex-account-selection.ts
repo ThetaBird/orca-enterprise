@@ -1,4 +1,4 @@
-import { assertEnterpriseProviderApproved } from '../../../shared/enterprise/enterprise-allowlist'
+import { assertEnterpriseProviderApproved } from '#shared/enterprise/enterprise-allowlist'
 import { bindCodexUser, codexLoginFields, savedCodexUser } from '../credentials/saved-codex-user'
 import { isDeepStrictEqual } from 'node:util'
 import type {

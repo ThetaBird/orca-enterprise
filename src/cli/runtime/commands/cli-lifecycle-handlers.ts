@@ -1,6 +1,6 @@
 import { reenterPackagedElectron } from '../app-launch/packaged-cli-interpreter'
-import { assertEnterpriseFrameworkApproved } from '../../../shared/enterprise/enterprise-allowlist'
-import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
+import { assertEnterpriseFrameworkApproved } from '#shared/enterprise/enterprise-allowlist'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { spawn } from 'node:child_process'
 import { resolve } from 'node:path'
 import type { CommandHandler } from '../../dispatch/dispatch'

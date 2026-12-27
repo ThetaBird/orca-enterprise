@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 // Serialize release changes per runtime; rename commits installation, so later cancellation cannot undo it.
 // Removal runs only inside the host ownership fence, never beside installation.
 

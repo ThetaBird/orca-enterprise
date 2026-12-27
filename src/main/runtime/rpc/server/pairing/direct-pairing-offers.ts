@@ -1,5 +1,5 @@
-import { isEnterpriseEdition } from '../../../../../shared/enterprise/enterprise-edition'
-import { isEnterpriseLoopbackHost } from '../../../../../shared/enterprise/enterprise-local-host'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
+import { isEnterpriseLoopbackHost } from '#shared/enterprise/enterprise-local-host'
 import { encodePairingOffer } from '../../../../../shared/remote-runtime/pairing/pairing'
 import { PAIRING_OFFER_VERSION } from '../../../../../shared/remote-runtime/pairing/mobile-relay-pairing-offer'
 import type { RuntimePairingReach } from '../../../../../shared/remote-runtime/pairing/runtime-pairing-reach'

@@ -1,4 +1,4 @@
-import { isEnterpriseProviderApproved } from '../../../../../shared/enterprise/enterprise-allowlist'
+import { isEnterpriseProviderApproved } from '#shared/enterprise/enterprise-allowlist'
 import { useRef, useState, type ReactNode } from 'react'
 import { ChevronDown, RefreshCw, Search, X } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'

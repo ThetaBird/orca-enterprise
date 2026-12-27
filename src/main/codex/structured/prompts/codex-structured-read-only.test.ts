@@ -1,4 +1,4 @@
-import * as edition from '../../../../shared/enterprise/enterprise-edition'
+import * as edition from '#shared/enterprise/enterprise-edition'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { disposeCodexServerRequest } from './codex-server-request-disposition'
 import {

@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import * as edition from '../../../shared/enterprise/enterprise-edition'
+import * as edition from '#shared/enterprise/enterprise-edition'
 import { installProviderRelayRunGate } from '../../provider-relay/provider-relay-run-liveness'
 import { openKeptClaudeAgentConnection } from './claude-kept-agent-connection'
 

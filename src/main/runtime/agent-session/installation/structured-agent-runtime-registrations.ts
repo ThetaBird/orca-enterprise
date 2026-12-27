@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { registerAcpRelayAgent } from '../../../acp/process/acp-relay-work-markers'
 import { freshCatalogListsModel } from '../model-catalog/fresh-model-listing'
 import { withSupportedCodexCli } from '../../../codex/structured/launch/codex-cli-installation-error'

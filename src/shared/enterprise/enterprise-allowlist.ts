@@ -1,4 +1,4 @@
-import { enterpriseBuildApprovals } from './enterprise-build-approvals'
+import { enterpriseBuildApprovals } from '../enterprise-build-approvals'
 
 const providers = new Set<string>(enterpriseBuildApprovals.providers)
 const frameworks = new Set<string>(enterpriseBuildApprovals.frameworks)

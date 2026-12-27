@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { openEnterpriseExternalUrl } from '../../../network/enterprise/enterprise-electron-egress'
 import { app, BrowserWindow, dialog, webContents } from 'electron'
 import { writeFile } from 'node:fs/promises'

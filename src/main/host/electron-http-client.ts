@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { allowsEnterpriseBrowserRequest } from '../network/enterprise/enterprise-electron-egress'
 import { createHash } from 'node:crypto'
 import { session, type Session } from 'electron'

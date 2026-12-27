@@ -1,4 +1,4 @@
-import { hasEnterpriseProviderApprovals } from '../../../../../shared/enterprise/enterprise-allowlist'
+import { hasEnterpriseProviderApprovals } from '#shared/enterprise/enterprise-allowlist'
 import { LinearIcon } from '@/components/icons/LinearIcon'
 import { getAccountsPaneSearchEntries } from '@/components/settings/accounts/accounts-search'
 import { getAgentsPaneSearchEntries } from '@/components/settings/agents/agents-search'
@@ -172,7 +172,7 @@ export function buildSetupSettingsSections(
             title: t('auto.components.settings.orcaAccount.title', 'Orca Account'),
             description: t(
               'auto.components.settings.orcaAccount.artifactsDescription',
-              'Publish HTML and Markdown files, then manage every shared link from Orca.'
+              'Publish HTML and Markdown files as links anyone can open.'
             ),
             icon: CircleUserRound,
             searchEntries: getOrcaAccountSettingsSearchEntries(),

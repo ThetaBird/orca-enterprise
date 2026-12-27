@@ -1,7 +1,7 @@
 import {
   assertEnterpriseProviderApproved,
   isEnterpriseProviderApproved
-} from '../../shared/enterprise/enterprise-allowlist'
+} from '#shared/enterprise/enterprise-allowlist'
 import { randomUUID } from 'node:crypto'
 import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, rmSync } from 'node:fs'
 import { join, resolve, sep } from 'node:path'

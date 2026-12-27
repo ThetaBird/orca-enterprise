@@ -2828,16 +2828,6 @@
       "showAgentDetails": "Mostrar detalhes de {{agent}}",
       "hideAgentDetails": "Ocultar detalhes de {{agent}}",
       "defaultSurfaceServerDescription": "Agentes iniciados por {{host}} usam este padrão, incluindo CLI e workers de orquestração. Agentes que você abre neste computador usam a configuração deste computador.",
-      "cliUpdateCheck": {
-        "title": "Atualizações das CLIs dos agentes",
-        "description": "Atualizar CLIs locais compatíveis entre sessões",
-        "keywordCli": "cli",
-        "keywordUpdate": "atualizar",
-        "keywordUpdates": "atualizações",
-        "keywordCheck": "verificar",
-        "keywordVersion": "versão",
-        "keywordCheckForUpdates": "Verificar atualizações das CLIs dos agentes"
-      },
       "defaultAgentTitle": "Agente padrão",
       "defaultAgentAuto": "Automático",
       "reasoningEffort": "Esforço de raciocínio",
@@ -8166,19 +8156,6 @@
           },
           "pane": {
             "search": {
-              "dbccde3a60": "fechar",
-              "9e16be01d6": "segundo plano",
-              "3a5e31e84b": "saída",
-              "8015fd9523": "manter",
-              "aa3f736042": "redimensionar",
-              "356c31d6dc": "largura",
-              "fadcbfdd99": "ajustar",
-              "ad08035c5f": "celular",
-              "6cd2bfdb0e": "restaurar",
-              "b34ad5b3a7": "terminal",
-              "6db86f445f": "mobile",
-              "707fc78052": "Mantenha as dimensões do celular ou restaure o tamanho do desktop ao sair do app.",
-              "1e711aca11": "Tamanho do terminal após sair do celular",
               "126afc5dbd": "remoto",
               "70f505f3c3": "lan",
               "1802188b5d": "wifi",
@@ -8191,18 +8168,7 @@
               "a023683767": "interface",
               "7b37c2e557": "rede",
               "3190ef67a4": "Escolha qual endereço de rede usar para o pareamento mobile.",
-              "7d01f93ec0": "conectado",
               "5e8fda4d7f": "pareado",
-              "905c65a308": "revogar",
-              "82783d9b71": "dispositivos",
-              "13419718b3": "Gerencie dispositivos mobile pareados.",
-              "2128a21096": "escanear",
-              "e518cbd61c": "parear",
-              "4a0c826f3d": "código",
-              "3c1807a81a": "qr",
-              "7fb728fb2b": "Pareie um dispositivo mobile escaneando um código QR.",
-              "cb018bcc07": "Dispositivos Conectados",
-              "1dcb1d1a11": "Pareamento Mobile",
               "a068d70f7b": "Interface de Rede"
             }
           },
@@ -8919,7 +8885,6 @@
         "AppearancePane": {
           "b707773a0d": "Feche a janela para manter o Orca na bandeja. No Linux sem bandeja detectada, o Orca minimiza.",
           "0cd9b8228f": "Aparece no Dock e no alternador de janelas.",
-          "61d842eca0": "O Orca Mobile fica na Caixa de Ferramentas quando oculto na barra lateral.",
           "dc29f3cc0d": "Barra Lateral",
           "ef89200c1f": "quando não estiver em um painel de terminal.",
           "fd89b5487c": "Claro",
@@ -10440,7 +10405,6 @@
           "benefitsTitle": "Incluído na sua conta",
           "artifactsTitle": "Compartilhamento de Artefatos",
           "artifactsDescription": "Publique arquivos HTML e Markdown como links que qualquer pessoa pode abrir.",
-          "relayDescription": "Acesse este desktop pelo celular em qualquer rede.",
           "skillsTitle": "Compartilhamento de Skills",
           "skillsDescription": "Envie skills por link e instale-as em outros dispositivos.",
           "keywordAccount": "conta",
@@ -12127,8 +12091,6 @@
         "machine": {
           "name": {
             "search": {
-              "title": "Nome da máquina",
-              "description": "Escolha o nome pelo qual outros dispositivos e hosts identificam este computador.",
               "machineName": "nome da máquina",
               "machine": "máquina",
               "hostname": "nome do host",
@@ -20804,54 +20766,7 @@
           }
         },
         "MobileHero": {
-          "a8fb43cf1c": "Continuar",
-          "3f90dbd274": "Concluído",
-          "b622eba64d": "Voltar",
-          "65b3f2e8bc": "Gerando…",
-          "27735e5f4e": "QR de Pareamento",
-          "010dddcf27": "Copiar código de pareamento",
-          "4c1df4eba7": "Não consegue escanear?",
-          "85067b9e06": "Atualizar interfaces de rede",
-          "dfd2aa9d5d": "Rede",
-          "3960f5c339": "Etapa 2 de 2",
-          "3241f3c26a": "QR de Instalação",
-          "aa97420ba4": "Copiar link de instalação",
-          "ac1eb64952": "Android",
-          "711e6f4b47": "iOS",
-          "e75647ace0": "Leia este QR de download com a câmera do celular. Já tem o Orca Mobile? Continue para a etapa 2 para ver o QR de pareamento.",
-          "0d9b33299e": "Baixe o app.",
-          "92ddfdfa1f": "Etapa 1 de 2",
-          "ff48d9d520": "Parear outro dispositivo",
-          "f9cbf4bb53": "Remover celular",
-          "34f878d04f": "Remover {{value0}}",
-          "94829abdb1": "Pareado",
-          "266c18c105": "Abra o Orca Mobile para continuar de onde você parou, ou pareie outro dispositivo.",
-          "5410d55d79": "Orca Mobile",
-          "10d27b4cba": "Começar",
-          "da1d5e5ed0": "Disponível em",
-          "ec0607bf66": "Plataformas móveis suportadas",
-          "b4ccce5cb7": "Controle o Orca a partir do seu celular. Verifique os agentes, revise alterações e inicie tarefas enquanto estiver fora da sua mesa.",
-          "cd4e5e816f": "Seus espaços de trabalho, no seu bolso.",
-          "a6cffbbb0b": "Gerar código",
-          "e59a252eca": "Gerar novo código",
-          "d0b52871ce": "Seus celulares estão pareados.",
-          "051978a785": "Seu celular está pareado.",
-          "pairingQrError": "Este código de pareamento não pôde ser renderizado como um código QR. Copie-o no Orca Mobile em vez disso.",
-          "noRelayCode": "Nenhum código de pareamento disponível",
-          "noPairingCode": "Nenhum código de pareamento disponível",
-          "qrSignInRequired": "Entre para criar um código de pareamento do Relay",
-          "qrRenderFailed": "O QR não pôde ser renderizado — copie o código abaixo",
-          "qrGeneratePrompt": "Gere um código de pareamento para continuar",
-          "pairingCodeReady": "Código de pareamento pronto",
-          "pairThisMac": "Pareie este Mac.",
-          "pairThisPc": "Pareie este PC.",
-          "pairThisComputer": "Pareie este computador.",
-          "directAddressDisclosure": "Conexão local",
-          "directAddressHint": "Escolha uma conexão próxima mais rápida por Wi-Fi ou Tailscale. O Relay ainda funciona quando você está longe.",
-          "androidHelp": {
-            "guide": "Guia de instalação"
-          },
-          "openAppAndScan": "Abra o Orca Mobile, toque em <strong>Parear Desktop</strong> e escaneie o código."
+          "34f878d04f": "Remover {{value0}}"
         },
         "WindowsFirewallNotice": {
           "repair-success": "O Firewall do Windows agora permite o Orca Mobile em redes privadas",
@@ -20868,12 +20783,6 @@
           "blocked-description": "Uma regra de Bloqueio de entrada existente pode sobrescrever a exceção de pareamento. O reparo remove regras TCP conflitantes para este app Orca e depois permite a porta {{port}} em redes Privadas.",
           "repair": "Reparar acesso ao firewall",
           "relay-note": "O pareamento ainda funciona pelo Orca Relay — permitir isto apenas adiciona a conexão local mais rápida."
-        },
-        "MobilePage": {
-          "e17393c6a3": "Pré-visualização do celular",
-          "baea63c445": "Falha ao copiar o link",
-          "fad833de8d": "Link de instalação copiado",
-          "4c8bd11c1a": "Falha ao gerar o código de pareamento"
         },
         "MobileRelayMintFailureNotice": {
           "retryingTitle": "Tentando o Orca Relay novamente…",
@@ -20919,14 +20828,6 @@
           "add-custom": "Adicionar endereço personalizado…",
           "custom-section": "Personalizado",
           "remove-custom": "Remover {{address}}"
-        },
-        "mobile": {
-          "platform": {
-            "copy": {
-              "downloadApk": "Baixar APK",
-              "openAppStore": "Abrir App Store"
-            }
-          }
         },
         "PhoneCarousel": {
           "96d651cb87": "Sessão de terminal",
@@ -27948,8 +27849,7 @@
           "title": "Parear um celular com {{host}}",
           "updateRequired": "Atualize o Orca em {{host}} para parear um celular por aqui.",
           "useRelay": "Usar Relay"
-        },
-        "remoteHostDescription": "Controle terminais e agentes em {{host}} pelo celular."
+        }
       },
       "wslHosts": {
         "account": {
@@ -36321,27 +36221,9 @@
     "browseOnlineLabel": "Explorar traduções da comunidade em orca.dev (abre no navegador)"
   },
   "agentCliUpdate": {
-    "managedStatus": "Gerenciado",
-    "outdated": "Desatualizado",
-    "allMachines": "Todas as máquinas conectadas",
-    "mixed": "Misto",
-    "none": "Nenhuma máquina editável",
-    "older": "Atualize o servidor para alterar",
-    "offline": "Offline",
-    "unconfirmed": "Não confirmado",
-    "loading": "Carregando…",
-    "choose": "Escolher…",
-    "automaticHelp": "Atualizar CLIs compatíveis entre sessões",
     "automaticOnceChosen": "Selecione “{{mode}}” novamente em Configurações para atualizar automaticamente: {{clis}}",
-    "veto": "Atualização automática indisponível em {{host}}",
     "saved": "Salvo",
-    "unchanged": "Sem alterações",
-    "saving": "Salvando {{done}} de {{total}}…",
-    "offHelp": "O Orca não buscará atualizações das CLIs",
-    "remind": "Lembrete de atualização",
-    "remindHelp": "Mostrar lembretes de atualização",
     "auto": "Atualização automática",
-    "policy": "Sua equipe gerencia as atualizações",
     "defaultOn": "Receba antes os modelos mais recentes",
     "defaultOnBody": "O Orca instala as atualizações dos agentes quando possível ou lembra você.",
     "gotIt": "Entendi",
@@ -36418,8 +36300,6 @@
     "openInstructions": "Abrir instruções de atualização",
     "open": "Abrir",
     "updateInstructions": "Instruções de atualização:",
-    "waiting": "Aguardando a política da equipe",
-    "managed": "Gerenciado pela sua equipe",
     "modelSectionRequires": "Requer {{product}} {{version}}+",
     "modelSectionSwitchTarget": "Alternar para {{target}}",
     "modelSectionChannelLag": "Requer {{product}} {{version}}+ (canal v{{latest}})",

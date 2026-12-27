@@ -1,7 +1,7 @@
 import {
   isEnterpriseProviderApproved,
   hasEnterpriseProviderApprovals
-} from '../../../../../shared/enterprise/enterprise-allowlist'
+} from '#shared/enterprise/enterprise-allowlist'
 import { useLayoutEffect, useMemo, useRef, useState, type SetStateAction } from 'react'
 import { withManagedAccountDisplayNames } from '../../../../../shared/agent-accounts/managed-account-display-names'
 import { useObservedAccountUsage } from './use-observed-account-usage'

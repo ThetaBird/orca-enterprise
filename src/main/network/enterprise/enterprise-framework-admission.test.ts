@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest'
-import { isTuiAgentEnabled } from '../../../shared/agent-launch/catalog/tui-agent-selection'
+import { isTuiAgentEnabled } from '#shared/agent-launch/catalog/tui-agent-selection'
 import {
   agentLaunchSettingsMutationUpdates,
   projectAgentLaunchSettings
-} from '../../../shared/agent-launch/choices/agent-launch-settings'
-import { normalizeNativeChatProviderChoices } from '../../../shared/native-chat/settings/native-chat-providers'
+} from '#shared/agent-launch/choices/agent-launch-settings'
+import { normalizeNativeChatProviderChoices } from '#shared/native-chat/settings/native-chat-providers'
 import {
   enterpriseAgentAvailable,
   enterpriseModelsForAgent,
@@ -12,7 +12,7 @@ import {
   requireEnterpriseAgent
 } from './enterprise-llm-configuration'
 
-vi.mock('./enterprise-build-approvals', () => ({
+vi.mock('../enterprise-build-approvals', () => ({
   enterpriseBuildApprovals: { providers: ['claude'], frameworks: ['codex'] }
 }))
 

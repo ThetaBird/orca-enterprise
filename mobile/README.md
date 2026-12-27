@@ -184,48 +184,9 @@ Run `pnpm sync:mobile-localization` from the repo root to add new keys to `src/i
 other catalogs may lag and fall back to English. `pnpm verify:mobile-localization` and
 `pnpm verify:mobile-localization-coverage` run in CI. iOS permission prompts live in `locales/<lang>.json`.
 
-## Android Release Signing
-
-`plugins/android-release-signing.js` adds a `release` signing config to the generated
-`android/app/build.gradle`. It reads `ORCA_ANDROID_KEYSTORE_PATH`, `ORCA_ANDROID_KEYSTORE_PASSWORD`,
-`ORCA_ANDROID_KEY_ALIAS` and `ORCA_ANDROID_KEY_PASSWORD` at build time; nothing is written into the
-project. Without them, local release builds keep Expo's debug key.
-
-The keystore in these secrets is the Play **upload key**. Google re-signs every upload with its own
-Play app signing key (SHA-256 `A0:A6:67:69:…:DA:07`), which no one outside Google holds. The
-workflow fails before building if any of these is missing:
-
-| Name                             | Kind   | Value                                                   |
-| -------------------------------- | ------ | ------------------------------------------------------- |
-| `ORCA_ANDROID_KEYSTORE_BASE64`   | secret | the upload keystore, base64-encoded                     |
-| `ORCA_ANDROID_KEYSTORE_PASSWORD` | secret | keystore password                                       |
-| `ORCA_ANDROID_KEY_ALIAS`         | secret | key alias                                               |
-| `ORCA_ANDROID_KEY_PASSWORD`      | secret | key password (same as the keystore password for PKCS12) |
-| `ORCA_PLAY_SERVICE_ACCOUNT_JSON` | secret | JSON key of a service account with release access       |
-
 ## Android Release
 
-Android ships as `dev.orca.app` (iOS keeps `com.stably.orca.mobile`). Pushing an `android-v<version>`
-tag, or running `.github/workflows/mobile-android-release.yml` by hand, does this:
-
-- builds the AAB with the upload key and uploads it to Play's internal testing track
-- downloads Google's signed universal APK for that versionCode (`fastlane android download_signed_apk`)
-  and fails unless its `V3.0 Signer` is Google's app signing key. It also fails if the APK carries
-  Play's automatic-protection code (any `com.pairip` class, such as its license check): that check closes the app
-  wherever Google Play is disabled or unreachable, such as mainland China. Keep **automatic
-  protection off** in Play Console (Test and release > App integrity).
-- publishes that APK and its `.sha256` as the `android-v<version>` GitHub pre-release
-
-Play and GitHub installs are the same signed app, so either can update the other. Promotion to
-production is manual in Play Console. A manual run with `publish_github_release` off only builds the
-AAB and validates it with Play (`validate_only`); nothing is released.
-
-Play rejects a versionCode it has seen, so bump `expo.android.versionCode` for every release. The
-upload fails before anything is published when the bump is missing.
-
-The app checks who installed it at runtime (`modules/orca-play-store-presence`). Installed by the
-Play Store, it shows no GitHub update card and no "Check for updates" row. Otherwise it checks
-GitHub for `android-v` releases. The retired `com.stably.orca.mobile` app checks `mobile-android-v`.
+Orca Enterprise does not build or distribute Orca Mobile.
 
 ## Crash Reports
 

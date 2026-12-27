@@ -1738,16 +1738,6 @@
         "title": "Warn about shared Codex servers",
         "description": "Manually started Codex sessions may show the wrong status on a shared server."
       },
-      "cliUpdateCheck": {
-        "title": "Agent CLI updates",
-        "description": "Update supported local CLIs between sessions",
-        "keywordCli": "cli",
-        "keywordUpdate": "update",
-        "keywordUpdates": "updates",
-        "keywordCheck": "check",
-        "keywordVersion": "version",
-        "keywordCheckForUpdates": "Check for agent CLI updates"
-      },
       "environmentName": "Environment variable name",
       "environmentValue": "Value for {{name}}",
       "savedEnvironment": "Saved value · enter to replace",
@@ -10926,7 +10916,6 @@
         "AppearancePane": {
           "b707773a0d": "Close the window to keep Orca running in the tray. On Linux without a detected tray, Orca minimizes.",
           "0cd9b8228f": "Appears in the Dock and window switcher.",
-          "61d842eca0": "Orca Mobile stays in Toolbox when hidden from the sidebar.",
           "dc29f3cc0d": "Sidebar",
           "ef89200c1f": "when not in a terminal pane.",
           "fd89b5487c": "Light",
@@ -13813,8 +13802,6 @@
         "machine": {
           "name": {
             "search": {
-              "title": "Machine name",
-              "description": "Choose the name other devices and hosts list this computer under.",
               "machineName": "machine name",
               "machine": "machine",
               "hostname": "hostname",
@@ -13867,19 +13854,6 @@
           },
           "pane": {
             "search": {
-              "dbccde3a60": "close",
-              "9e16be01d6": "background",
-              "3a5e31e84b": "leave",
-              "8015fd9523": "hold",
-              "aa3f736042": "resize",
-              "356c31d6dc": "width",
-              "fadcbfdd99": "fit",
-              "ad08035c5f": "phone",
-              "6cd2bfdb0e": "restore",
-              "b34ad5b3a7": "terminal",
-              "6db86f445f": "mobile",
-              "707fc78052": "Keep phone dimensions or restore desktop size when you leave the app.",
-              "1e711aca11": "Terminal size after leaving mobile",
               "126afc5dbd": "remote",
               "70f505f3c3": "lan",
               "1802188b5d": "wifi",
@@ -13892,18 +13866,7 @@
               "a023683767": "interface",
               "7b37c2e557": "network",
               "3190ef67a4": "Choose which network address to use for mobile pairing.",
-              "7d01f93ec0": "connected",
               "5e8fda4d7f": "paired",
-              "905c65a308": "revoke",
-              "82783d9b71": "devices",
-              "13419718b3": "Manage paired mobile devices.",
-              "2128a21096": "scan",
-              "e518cbd61c": "pair",
-              "4a0c826f3d": "code",
-              "3c1807a81a": "qr",
-              "7fb728fb2b": "Pair a mobile device by scanning a QR code.",
-              "cb018bcc07": "Connected devices",
-              "1dcb1d1a11": "Mobile pairing",
               "a068d70f7b": "Network interface"
             }
           },
@@ -15681,7 +15644,6 @@
           "benefitsTitle": "Included with your account",
           "artifactsTitle": "Artifact sharing",
           "artifactsDescription": "Publish HTML and Markdown files as links anyone can open.",
-          "relayDescription": "Reach this desktop from your phone on any network.",
           "skillsTitle": "Skill sharing",
           "skillsDescription": "Send skills by link and install them on other devices.",
           "keywordAccount": "account",
@@ -19056,60 +19018,7 @@
       },
       "mobile": {
         "MobileHero": {
-          "a8fb43cf1c": "Continue",
-          "3f90dbd274": "Done",
-          "b622eba64d": "Back",
-          "65b3f2e8bc": "Generating…",
-          "27735e5f4e": "Pairing QR",
-          "010dddcf27": "Copy pairing code",
-          "4c1df4eba7": "Can't scan?",
-          "85067b9e06": "Refresh network interfaces",
-          "dfd2aa9d5d": "Network",
-          "3960f5c339": "Step 2 of 2",
-          "3241f3c26a": "Install QR",
-          "aa97420ba4": "Copy install link",
-          "ac1eb64952": "Android",
-          "711e6f4b47": "iOS",
-          "e75647ace0": "Scan this download QR with your phone's camera. Already have Orca Mobile? Continue to step 2 for the pairing QR.",
-          "0d9b33299e": "Download the app.",
-          "92ddfdfa1f": "Step 1 of 2",
-          "ff48d9d520": "Pair another device",
-          "f9cbf4bb53": "Remove phone",
-          "34f878d04f": "Remove {{value0}}",
-          "94829abdb1": "Paired",
-          "266c18c105": "Open Orca Mobile to pick up where you left off, or pair another device.",
-          "5410d55d79": "Orca Mobile",
-          "10d27b4cba": "Get started",
-          "da1d5e5ed0": "Available on",
-          "ec0607bf66": "Supported mobile platforms",
-          "b4ccce5cb7": "Control Orca from your phone. Check on agents, review changes, and kick off tasks while you're away from your desk.",
-          "cd4e5e816f": "Your workspaces, in your pocket.",
-          "a6cffbbb0b": "Generate code",
-          "e59a252eca": "Regenerate code",
-          "d0b52871ce": "Your phones are paired.",
-          "051978a785": "Your phone is paired.",
-          "pairingQrError": "This pairing code couldn’t be rendered as a QR code. Copy it into Orca Mobile instead.",
-          "noRelayCode": "No pairing code available",
-          "noPairingCode": "No pairing code available",
-          "qrSignInRequired": "Sign in to create a Relay pairing code",
-          "qrRenderFailed": "QR couldn’t be rendered — copy the code below",
-          "qrGeneratePrompt": "Generate a pairing code to continue",
-          "pairingCodeReady": "Pairing code ready",
-          "pairThisMac": "Pair this Mac.",
-          "pairThisPc": "Pair this PC.",
-          "pairThisComputer": "Pair this computer.",
-          "directAddressDisclosure": "Local connection",
-          "directAddressHint": "Choose a faster nearby connection over Wi-Fi or Tailscale. Relay still works when you’re away.",
-          "androidHelp": {
-            "guide": "Install guide"
-          },
-          "openAppAndScan": "Open Orca Mobile, tap <strong>Pair Desktop</strong>, and scan the code."
-        },
-        "MobilePage": {
-          "e17393c6a3": "Phone preview",
-          "baea63c445": "Failed to copy link",
-          "fad833de8d": "Install link copied",
-          "4c8bd11c1a": "Failed to generate pairing code"
+          "34f878d04f": "Remove {{value0}}"
         },
         "MobilePageToolbar": {
           "ad2284a9e2": "Close · Esc",
@@ -19123,14 +19032,6 @@
           "96d651cb87": "Terminal session",
           "93217b41c1": "Worktree list",
           "89c7713645": "Orca Mobile home screen"
-        },
-        "mobile": {
-          "platform": {
-            "copy": {
-              "downloadApk": "Download APK",
-              "openAppStore": "Open App Store"
-            }
-          }
         },
         "slides": {
           "HomeSlide": {
@@ -26475,7 +26376,6 @@
         "localOnlyNotice": "Compatibility settings apply to this computer only. {{host}} keeps its own settings."
       },
       "mobile": {
-        "remoteHostDescription": "Control terminals and agents on {{host}} from your phone.",
         "remote": {
           "title": "Pair a phone to {{host}}",
           "overview": "Your phone connects directly to {{host}}.",
@@ -36041,27 +35941,9 @@
     "browseOnlineLabel": "Browse community translations on orca.dev (opens in your browser)"
   },
   "agentCliUpdate": {
-    "managedStatus": "Managed",
-    "outdated": "Outdated",
-    "allMachines": "All connected machines",
-    "mixed": "Mixed",
-    "none": "No editable machines",
-    "older": "Update server to change",
-    "offline": "Offline",
-    "unconfirmed": "Unconfirmed",
-    "loading": "Loading…",
-    "choose": "Choose…",
-    "automaticHelp": "Update supported CLIs between sessions",
     "automaticOnceChosen": "Select {{mode}} again in Settings to update automatically: {{clis}}",
-    "veto": "Auto-update unavailable on {{host}}",
     "saved": "Saved",
-    "unchanged": "Unchanged",
-    "saving": "Saving {{done}} of {{total}}…",
-    "offHelp": "Orca won’t check for CLI updates",
-    "remind": "Update reminder",
-    "remindHelp": "Show update reminders",
     "auto": "Auto-update",
-    "policy": "Your team manages updates",
     "defaultOn": "Get the latest models sooner",
     "defaultOnBody": "Orca installs agent updates where it can, or reminds you.",
     "gotIt": "Got it",
@@ -36138,8 +36020,6 @@
     "modelSectionSwitchTarget": "Switch to {{target}}",
     "modelSectionChannelLag": "Requires {{product}} {{version}}+ (channel v{{latest}})",
     "retry": "Retry",
-    "waiting": "Waiting for team policy",
-    "managed": "Managed by your team",
     "allUpToDate": "All CLIs up to date",
     "dismiss": "Dismiss",
     "dismissShortcut": "Dismiss (Esc)",

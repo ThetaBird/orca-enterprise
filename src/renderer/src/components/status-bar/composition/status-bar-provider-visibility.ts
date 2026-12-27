@@ -10,7 +10,7 @@ import { hasUsageData } from '../../../../../shared/agent-usage/display/usage-pr
 import {
   isEnterpriseFrameworkApproved,
   isEnterpriseProviderApproved
-} from '../../../../../shared/enterprise/enterprise-allowlist'
+} from '#shared/enterprise/enterprise-allowlist'
 
 export type UsageProviderSettings = Pick<
   GlobalSettings,

@@ -10,7 +10,7 @@ integrations and downloads that use Orca's network clients fail under the same p
 
 ## Approve providers and frameworks before building
 
-Edit [enterprise-build-approvals.ts](../src/shared/enterprise/enterprise-build-approvals.ts)
+Edit [enterprise-build-approvals.ts](../src/shared/enterprise-build-approvals.ts)
 in the source checkout before building Orca. By default, `providers` is empty
 and `frameworks` contains `codex`, `claude` and `pi` (Pi Coding Agent).
 Approving a framework and approving its provider account are independent.

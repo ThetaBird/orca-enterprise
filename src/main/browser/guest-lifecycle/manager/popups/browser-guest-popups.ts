@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { normalizeExternalBrowserUrl } from '../../../../../shared/browser/navigation/browser-url'
 import {
   trackBrowserGuestInputGesture,

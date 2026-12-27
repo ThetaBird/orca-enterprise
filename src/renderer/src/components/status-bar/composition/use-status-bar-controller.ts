@@ -1,4 +1,4 @@
-import { hasEnterpriseProviderApprovals } from '../../../../../shared/enterprise/enterprise-allowlist'
+import { hasEnterpriseProviderApprovals } from '#shared/enterprise/enterprise-allowlist'
 import { runWithFinally } from '@/lib/run-with-finally'
 import { useEffect, useRef, useState } from 'react'
 import { useFloatingWorkspaceShortcutLabel } from '@/lib/keyboard/with-shortcut-hint'

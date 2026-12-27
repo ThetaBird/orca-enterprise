@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 /**
  * Every local Git call follows its project's runtime, not only the callers that remember to pass
  * it: a `C:\` project whose runtime is WSL runs WSL Git unless it chose Git for Windows. Mixing the

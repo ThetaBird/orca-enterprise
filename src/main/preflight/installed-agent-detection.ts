@@ -1,4 +1,4 @@
-import { isEnterpriseFrameworkApproved } from '../../shared/enterprise/enterprise-allowlist'
+import { isEnterpriseFrameworkApproved } from '#shared/enterprise/enterprise-allowlist'
 // orca skills loads detection outside Electron; exclude integration-client dependencies.
 import { homedir } from 'node:os'
 import path from 'node:path'

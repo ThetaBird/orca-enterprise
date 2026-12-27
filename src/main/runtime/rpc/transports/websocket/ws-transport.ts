@@ -1,5 +1,5 @@
-import { isEnterpriseEdition } from '../../../../../shared/enterprise/enterprise-edition'
-import { isEnterpriseLoopbackHost } from '../../../../../shared/enterprise/enterprise-local-host'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
+import { isEnterpriseLoopbackHost } from '#shared/enterprise/enterprise-local-host'
 // WebSocket transport letting mobile clients reach the Orca runtime over LAN (ws://); auth is per-device tokens, and E2EE runs above this layer.
 import { createServer as createHttpServer, type Server as HttpServer } from 'node:http'
 import type { Socket } from 'node:net'

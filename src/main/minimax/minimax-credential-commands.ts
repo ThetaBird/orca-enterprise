@@ -1,4 +1,4 @@
-import { assertEnterpriseProviderApproved } from '../../shared/enterprise/enterprise-allowlist'
+import { assertEnterpriseProviderApproved } from '#shared/enterprise/enterprise-allowlist'
 // Share host-local credential commands across IPC/RPC so paired saves reach the usage poller.
 import {
   clearMiniMaxSessionCookie,

@@ -1,4 +1,4 @@
-import { hasEnterpriseProviderApprovals } from '../../../../../shared/enterprise/enterprise-allowlist'
+import { hasEnterpriseProviderApprovals } from '#shared/enterprise/enterprise-allowlist'
 import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client-target'
 import { AccountsPane } from '../accounts/AccountsPane'
 import { getProviderAccountsOwnerKey } from '@/runtime/provider-accounts/observations/runtime-provider-accounts-client'

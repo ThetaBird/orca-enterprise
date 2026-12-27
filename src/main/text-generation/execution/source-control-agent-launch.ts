@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { isAbsolute } from 'node:path'
 import { errnoCodeOrUnknown } from '#shared/errors/errno-code'
 import { wslDistroForCommand } from '../../../shared/file-access/wsl-paths'

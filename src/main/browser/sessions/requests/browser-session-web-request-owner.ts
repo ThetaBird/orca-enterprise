@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { installEnterpriseSessionRequestGuard } from '../../../network/enterprise/enterprise-electron-egress'
 import type { Session } from 'electron'
 

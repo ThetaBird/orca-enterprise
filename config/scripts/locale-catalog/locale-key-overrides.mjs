@@ -313,11 +313,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '当前工作区的订阅用量。',
     ja: 'アクティブなワークスペースのサブスクリプション使用量。'
   },
-  'auto.components.mobile.MobileHero.cd4e5e816f': {
-    ko: '주머니 속의 워크스페이스.',
-    zh: '你的工作区就在你的口袋里',
-    ja: 'ワークスペースをポケットに。'
-  },
   'auto.components.GitHubItemDialog.dbe5e2448e': {
     ko: 'PR이 병합되었습니다',
     zh: '拉取请求已合并',
@@ -460,11 +455,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ko: '이슈 보기',
     zh: '查看议题',
     ja: 'イシューを表示'
-  },
-  'auto.components.mobile.MobilePage.e17393c6a3': {
-    ko: '전화 미리보기',
-    zh: '手机预览',
-    ja: 'スマートフォンプレビュー'
   },
   'auto.components.editor.EditorContent.e4b074749d': {
     ko: '머리말',

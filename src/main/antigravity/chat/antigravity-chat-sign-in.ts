@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 // Signs agy itself in from Orca: `agy login --no-browser` (`agy acp --login` on an agy without it)
 // on this host prints Google's link, which only the starting client sees, and reads back the code
 // that client pastes; both speak that one-line protocol. One flow per host. Its login is agy's own

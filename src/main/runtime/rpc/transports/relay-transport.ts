@@ -1,4 +1,4 @@
-import { assertEnterpriseRuntimeUrl } from '../../../../shared/enterprise/enterprise-local-host'
+import { assertEnterpriseRuntimeUrl } from '#shared/enterprise/enterprise-local-host'
 import type { Agent } from 'node:http'
 import { Agent as HttpsAgent } from 'node:https'
 import type WebSocket from 'ws'

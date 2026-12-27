@@ -1,6 +1,6 @@
-import { assertEnterpriseFrameworkApproved } from '../../../../shared/enterprise/enterprise-allowlist'
+import { assertEnterpriseFrameworkApproved } from '#shared/enterprise/enterprise-allowlist'
 import type { Options } from '@anthropic-ai/claude-agent-sdk'
-import { isEnterpriseEdition } from '../../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import {
   readEnterpriseLlmConfiguration,
   selectEnterpriseModel

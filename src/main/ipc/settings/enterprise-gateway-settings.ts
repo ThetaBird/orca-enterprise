@@ -1,5 +1,5 @@
 import { ipcMain, type IpcMainInvokeEvent } from 'electron'
-import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { createEnterpriseGatewaySettingsStore } from '../../network/enterprise/enterprise-gateway-settings-store'
 import { isFullTrustUIRendererMainFrame } from '../ui'
 

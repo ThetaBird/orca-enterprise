@@ -123,7 +123,7 @@ export function buildSettingsNavigationMetadata(
 
   return [
     ...buildCapabilitySettingsSections(options, t),
-    ...buildSetupSettingsSections(options, t),
+    ...buildSetupSettingsSections(options, t).filter((section) => section.id !== 'orca-account'),
     ...buildBotsPageSettingsSections(options),
     ...buildWorkflowSettingsSections(options, terminalPaneSearchEntries, t),
     ...buildInterfaceSettingsSections(options, t),

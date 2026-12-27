@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 // The only way Orca's sign-in code reaches an authorization server. Metadata names the endpoints the
 // code, verifier and refresh token are posted to, so every hop is checked here, not just the first.
 import { isIP } from 'node:net'

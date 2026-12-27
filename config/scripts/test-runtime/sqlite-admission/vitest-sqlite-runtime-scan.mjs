@@ -42,6 +42,7 @@ export const SQLITE_MODULES = [
   'src/main/ai-vault-search/storage/session-search-schema',
   'src/main/ai-vault-search/storage/session-search-store',
   'src/main/persistence/profile-state/profile-state-sqlite-authority',
+  'src/main/orcad/profile-state/orcad-profile-state-startup',
   'src/main/native-chat/agent-session-journal/database/journal-host-database',
   'src/main/runtime/orchestration/db',
   'src/main/runtime/orchestration/db/orchestration-db',

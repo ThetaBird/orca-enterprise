@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 // COMPAT(desktop-core-owner): internal startup switch; delete with the main-owned path at flip.
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'

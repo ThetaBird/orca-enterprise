@@ -1,8 +1,9 @@
 import { useEffect, useId, useState } from 'react'
+import { errorMessage } from '#shared/errors/error-message'
 import type {
   EnterpriseGatewaySettings,
   EnterpriseGatewaySettingsStatus
-} from '../../../../../shared/enterprise/enterprise-gateway-settings'
+} from '#shared/enterprise/enterprise-gateway-settings'
 import { useTranslate } from '@/i18n/use-translate'
 import { runWithFinally } from '@/lib/run-with-finally'
 import { Button } from '@/components/ui/button'
@@ -44,7 +45,7 @@ export function EnterpriseGatewaySettingsGroup(): React.JSX.Element {
       },
       (reason: unknown) => {
         if (active) {
-          setError(reason instanceof Error ? reason.message : String(reason))
+          setError(errorMessage(reason))
         }
       }
     )
@@ -81,7 +82,7 @@ export function EnterpriseGatewaySettingsGroup(): React.JSX.Element {
           setApiKey('')
           setSaved(true)
         } catch (reason) {
-          setError(reason instanceof Error ? reason.message : String(reason))
+          setError(errorMessage(reason))
         }
       },
       () => setSaving(false)

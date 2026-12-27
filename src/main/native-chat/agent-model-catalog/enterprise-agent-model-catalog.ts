@@ -1,4 +1,4 @@
-import type { AgentSessionModelCatalogResult } from '../../../shared/agent-session/agent-session-wire'
+import type { AgentSessionModelCatalogResult } from '#shared/agent-session/agent-session-wire'
 import {
   configuredEnterpriseLlm,
   enterpriseModelsForAgent

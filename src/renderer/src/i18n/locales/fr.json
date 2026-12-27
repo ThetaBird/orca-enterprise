@@ -1380,16 +1380,6 @@
       "hideAgentDetails": "Masquer les détails de {{agent}}",
       "newAgentsTitle": "Nouveaux agents",
       "defaultSurfaceServerDescription": "Les agents démarrés par {{host}} utilisent ce réglage par défaut, y compris via la CLI et les workers d’orchestration. Les agents ouverts depuis cet ordinateur suivent le réglage de cet ordinateur.",
-      "cliUpdateCheck": {
-        "title": "Mises à jour des CLI des agents",
-        "description": "Mettre à jour les CLI locales compatibles entre les sessions",
-        "keywordCli": "cli",
-        "keywordUpdate": "mise à jour",
-        "keywordUpdates": "mises à jour",
-        "keywordCheck": "vérifier",
-        "keywordVersion": "version",
-        "keywordCheckForUpdates": "Rechercher des mises à jour des CLI des agents"
-      },
       "defaultAgentTitle": "Agent par défaut",
       "defaultAgentAuto": "Automatique",
       "reasoningEffort": "Effort de raisonnement",
@@ -10600,7 +10590,6 @@
         "AppearancePane": {
           "b707773a0d": "Fermez la fenêtre pour laisser Orca tourner dans la zone de notification. Sous Linux, sans zone de notification détectée, Orca se réduit.",
           "0cd9b8228f": "Apparaît dans le Dock et le sélecteur de fenêtres.",
-          "61d842eca0": "Orca Mobile reste dans Toolbox lorsqu’il est masqué dans la barre latérale.",
           "dc29f3cc0d": "Barre latérale",
           "ef89200c1f": "en dehors d'un panneau de terminal.",
           "fd89b5487c": "Clair",
@@ -13486,8 +13475,6 @@
         "machine": {
           "name": {
             "search": {
-              "title": "Nom de la machine",
-              "description": "Choisissez le nom sous lequel les autres appareils et hôtes affichent cet ordinateur.",
               "machineName": "nom de la machine",
               "machine": "machine",
               "hostname": "hostname",
@@ -13540,19 +13527,6 @@
           },
           "pane": {
             "search": {
-              "dbccde3a60": "clôturer",
-              "9e16be01d6": "arrière-plan",
-              "3a5e31e84b": "laisser",
-              "8015fd9523": "conserver",
-              "aa3f736042": "redimensionner",
-              "356c31d6dc": "largeur",
-              "fadcbfdd99": "ajuster",
-              "ad08035c5f": "téléphone",
-              "6cd2bfdb0e": "restaurer",
-              "b34ad5b3a7": "terminal",
-              "6db86f445f": "mobile",
-              "707fc78052": "Gardez les dimensions du téléphone ou restaurez la taille du bureau lorsque vous quittez l’application.",
-              "1e711aca11": "Taille du terminal après utilisation sur mobile",
               "126afc5dbd": "distant",
               "70f505f3c3": "lan",
               "1802188b5d": "Wi-Fi",
@@ -13565,18 +13539,7 @@
               "a023683767": "interface",
               "7b37c2e557": "réseau",
               "3190ef67a4": "Choisissez l'adresse réseau à utiliser pour l'appairage mobile.",
-              "7d01f93ec0": "connecté",
               "5e8fda4d7f": "appairé",
-              "905c65a308": "révoquer",
-              "82783d9b71": "appareils",
-              "13419718b3": "Gérez les appareils mobiles appairés.",
-              "2128a21096": "scanner",
-              "e518cbd61c": "appairer",
-              "4a0c826f3d": "code",
-              "3c1807a81a": "QR",
-              "7fb728fb2b": "Appairez un appareil mobile en scannant un code QR.",
-              "cb018bcc07": "Appareils connectés",
-              "1dcb1d1a11": "Appairage mobile",
               "a068d70f7b": "Interface réseau"
             }
           },
@@ -15408,7 +15371,6 @@
           "benefitsTitle": "Inclus avec votre compte",
           "artifactsTitle": "Partage d'artifacts",
           "artifactsDescription": "Publiez des fichiers HTML et Markdown sous forme de liens que tout le monde peut ouvrir.",
-          "relayDescription": "Accédez à ce poste depuis votre téléphone, sur n’importe quel réseau.",
           "skillsTitle": "Partage de skills",
           "skillsDescription": "Envoyez des skills par lien et installez-les sur d’autres appareils.",
           "keywordAccount": "compte",
@@ -18795,60 +18757,7 @@
       },
       "mobile": {
         "MobileHero": {
-          "a8fb43cf1c": "Continuer",
-          "3f90dbd274": "Terminé",
-          "b622eba64d": "Retour",
-          "65b3f2e8bc": "Génération…",
-          "27735e5f4e": "QR d'appairage",
-          "010dddcf27": "Copier le code d'appairage",
-          "4c1df4eba7": "Impossible de scanner ?",
-          "85067b9e06": "Actualiser les interfaces réseau",
-          "dfd2aa9d5d": "Réseau",
-          "3960f5c339": "Étape 2 sur 2",
-          "3241f3c26a": "QR d'installation",
-          "aa97420ba4": "Copier le lien d'installation",
-          "ac1eb64952": "Android",
-          "711e6f4b47": "iOS",
-          "e75647ace0": "Scannez ce QR de téléchargement avec l’appareil photo de votre téléphone. Vous avez déjà Orca Mobile ? Passez à l’étape 2 pour le QR d’association.",
-          "0d9b33299e": "Téléchargez l’app.",
-          "92ddfdfa1f": "Étape 1 sur 2",
-          "ff48d9d520": "Appairer un autre appareil",
-          "f9cbf4bb53": "Retirer le téléphone",
-          "34f878d04f": "Retirer {{value0}}",
-          "94829abdb1": "Appairé",
-          "266c18c105": "Ouvrez Orca Mobile pour reprendre là où vous en étiez, ou appairez un autre appareil.",
-          "5410d55d79": "Orca Mobile",
-          "10d27b4cba": "Commencer",
-          "da1d5e5ed0": "Disponible sur",
-          "ec0607bf66": "Plateformes mobiles prises en charge",
-          "b4ccce5cb7": "Pilotez Orca depuis votre téléphone. Suivez les agents, examinez les changements et lancez des tâches même loin de votre bureau.",
-          "cd4e5e816f": "Vos espaces de travail, dans votre poche.",
-          "a6cffbbb0b": "Générer le code",
-          "e59a252eca": "Régénérer le code",
-          "d0b52871ce": "Vos téléphones sont appairés.",
-          "051978a785": "Votre téléphone est appairé.",
-          "pairingQrError": "Ce code d'appairage n'a pas pu être rendu sous forme de QR code. Copiez-le plutôt dans Orca Mobile.",
-          "noRelayCode": "Aucun code d'appairage disponible",
-          "noPairingCode": "Aucun code d'appairage disponible",
-          "qrSignInRequired": "Connectez-vous pour créer un code d'appairage Relay",
-          "qrRenderFailed": "Impossible d'afficher le code QR — copiez le code ci-dessous",
-          "qrGeneratePrompt": "Générez un code d'appairage pour continuer",
-          "pairingCodeReady": "Code d'appairage prêt",
-          "pairThisMac": "Appairez ce Mac.",
-          "pairThisPc": "Appairez ce PC.",
-          "pairThisComputer": "Appairez cet ordinateur.",
-          "directAddressDisclosure": "Connexion locale",
-          "directAddressHint": "Choisissez une connexion de proximité plus rapide via Wi-Fi ou Tailscale. Relay fonctionne toujours quand vous êtes loin.",
-          "androidHelp": {
-            "guide": "Guide d'installation"
-          },
-          "openAppAndScan": "Ouvrez Orca Mobile, appuyez sur <strong>Appairer l'ordinateur</strong> et scannez le code."
-        },
-        "MobilePage": {
-          "e17393c6a3": "Aperçu du téléphone",
-          "baea63c445": "Échec de la copie du lien",
-          "fad833de8d": "Lien d'installation copié",
-          "4c8bd11c1a": "Échec de la génération du code d'appairage"
+          "34f878d04f": "Retirer {{value0}}"
         },
         "MobilePageToolbar": {
           "ad2284a9e2": "Fermer · Esc",
@@ -18862,14 +18771,6 @@
           "96d651cb87": "Session de terminal",
           "93217b41c1": "Liste des worktrees",
           "89c7713645": "Écran d'accueil d'Orca Mobile"
-        },
-        "mobile": {
-          "platform": {
-            "copy": {
-              "downloadApk": "Télécharger l'APK",
-              "openAppStore": "Ouvrir l'App Store"
-            }
-          }
         },
         "slides": {
           "HomeSlide": {
@@ -22496,7 +22397,6 @@
         "1f6b2c9d4e": "Ce que tu récupères",
         "8d2e4f7a1b": "Partage d'artefacts",
         "2c9a5b6e8d": "Publiez des fichiers HTML et Markdown et gérez chaque lien partagé depuis Orca.",
-        "6e3f1a9c5b": "Orca Relay",
         "9a4c6b2d7e": "Partage de compétences",
         "3d8e5f1b9c": "Partagez vos compétences derrière un lien non répertorié et installez-les sur n'importe quelle machine que vous utilisez.",
         "c5b3e8a17d": "Connectez-vous à Orca"
@@ -26728,8 +26628,7 @@
           "title": "Associer un téléphone à {{host}}",
           "updateRequired": "Mettez à jour Orca sur {{host}} pour associer un téléphone depuis ici.",
           "useRelay": "Utiliser Relay"
-        },
-        "remoteHostDescription": "Contrôlez les terminaux et les agents sur {{host}} depuis votre téléphone."
+        }
       },
       "wslHosts": {
         "account": {
@@ -36501,27 +36400,9 @@
     "browseOnlineLabel": "Parcourir les traductions de la communauté sur orca.dev (s'ouvre dans votre navigateur)"
   },
   "agentCliUpdate": {
-    "managedStatus": "Géré",
-    "outdated": "Obsolète",
-    "allMachines": "Toutes les machines connectées",
-    "mixed": "Mixte",
-    "none": "Aucune machine modifiable",
-    "older": "Mettre à jour le serveur pour modifier",
-    "offline": "Hors ligne",
-    "unconfirmed": "Non confirmé",
-    "loading": "Chargement…",
-    "choose": "Choisir…",
-    "automaticHelp": "Mettre à jour les CLI compatibles entre les sessions",
     "automaticOnceChosen": "Sélectionnez à nouveau « {{mode}} » dans les paramètres pour mettre à jour automatiquement : {{clis}}",
-    "veto": "Mise à jour automatique indisponible sur {{host}}",
     "saved": "Enregistré",
-    "unchanged": "Inchangé",
-    "saving": "Enregistrement de {{done}} sur {{total}}…",
-    "offHelp": "Orca ne recherchera pas de mises à jour des CLI",
-    "remind": "Rappel de mise à jour",
-    "remindHelp": "Afficher les rappels de mise à jour",
     "auto": "Mise à jour auto",
-    "policy": "Votre équipe gère les mises à jour",
     "defaultOn": "Profitez plus tôt des derniers modèles",
     "defaultOnBody": "Orca installe les mises à jour des agents quand c’est possible, ou vous les rappelle.",
     "gotIt": "Compris",
@@ -36598,8 +36479,6 @@
     "openInstructions": "Ouvrir les instructions de mise à jour",
     "open": "Ouvrir",
     "updateInstructions": "Instructions de mise à jour :",
-    "waiting": "En attente de la politique de l’équipe",
-    "managed": "Géré par votre équipe",
     "modelSectionRequires": "Nécessite {{product}} {{version}}+",
     "modelSectionSwitchTarget": "Passer à {{target}}",
     "modelSectionChannelLag": "Nécessite {{product}} {{version}}+ (canal v{{latest}})",

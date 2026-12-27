@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import '../shared/enterprise/enterprise-tcp-startup'
+import '#shared/enterprise/enterprise-tcp-startup'
 import './runtime/app-launch/packaged-cli-interpreter'
 
 // The SSH bridge runs here, but ORCA_CLI_CWD carries the remote caller's directory.

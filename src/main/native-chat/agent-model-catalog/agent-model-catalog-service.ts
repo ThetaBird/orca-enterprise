@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { createEnterpriseModelCatalog } from './enterprise-agent-model-catalog'
 import { onAgentsRefreshedOnHost } from '../../preflight/agents-refreshed-on-host'
 import { onManagedRuntimeReleasesChanged } from '../../node-runtime/managed-runtime-installation'

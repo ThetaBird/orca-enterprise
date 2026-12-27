@@ -1,4 +1,4 @@
-import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { randomUUID } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { access, chmod, copyFile, mkdir, readFile, rm, utimes, writeFile } from 'node:fs/promises'

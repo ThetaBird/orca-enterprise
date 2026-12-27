@@ -30,6 +30,8 @@ const NODE_RUNTIME_INCLUDE = [
   'src/main/managed-server/install/orcad-local-host-transport.test.ts',
   'src/main/managed-server/install/orcad-local-install.test.ts',
   'src/cli/**/*.test.ts',
+  // Imports the CLI entry point, which installs the Node socket policy.
+  'tests/e2e/connectors/connector-act-post-card.unit.test.ts',
   'src/main/persistence/**/*.test.ts',
   'src/main/persistence*.test.ts',
   'src/main/sqlite/**/*.test.ts',

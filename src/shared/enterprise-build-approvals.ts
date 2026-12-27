@@ -1,4 +1,4 @@
-import type { TuiAgent } from '../agent-launch/catalog/tui-agent'
+import type { TuiAgent } from './agent-launch/catalog/tui-agent'
 
 type ProviderAccount =
   | 'antigravity'

@@ -1,5 +1,5 @@
 import { ipcMain } from 'electron'
-import { assertEnterpriseProviderApproved } from '../../shared/enterprise/enterprise-allowlist'
+import { assertEnterpriseProviderApproved } from '#shared/enterprise/enterprise-allowlist'
 import type { RateLimitService } from '../rate-limits/service/rate-limit-service'
 import type {
   HeldTargetUsageLogins,

@@ -1835,16 +1835,6 @@
       "showAgentDetails": "Details zu {{agent}} anzeigen",
       "hideAgentDetails": "Details zu {{agent}} ausblenden",
       "defaultSurfaceServerDescription": "Von {{host}} gestartete Agenten verwenden diesen Standard, einschließlich CLI und Orchestrierungs-Workern. Agenten, die du von diesem Computer aus öffnest, verwenden dessen Einstellung.",
-      "cliUpdateCheck": {
-        "title": "Agenten-CLI-Updates",
-        "description": "Unterstützte lokale CLIs zwischen Sitzungen aktualisieren",
-        "keywordCli": "CLI",
-        "keywordUpdate": "Update",
-        "keywordUpdates": "Updates",
-        "keywordCheck": "prüfen",
-        "keywordVersion": "Version",
-        "keywordCheckForUpdates": "Nach Agenten-CLI-Updates suchen"
-      },
       "defaultAgentTitle": "Standard-Agent",
       "defaultAgentAuto": "Automatisch",
       "reasoningEffort": "Denkaufwand",
@@ -10855,7 +10845,6 @@
         "AppearancePane": {
           "b707773a0d": "Beim Schließen des Fensters läuft Orca im Infobereich weiter. Unter Linux minimiert Orca sich, wenn kein Infobereich erkannt wird.",
           "0cd9b8228f": "Erscheint im Dock und im Fensterwechsler.",
-          "61d842eca0": "Orca Mobile bleibt im Werkzeugkasten verfügbar, wenn es in der Seitenleiste ausgeblendet ist.",
           "dc29f3cc0d": "Seitenleiste",
           "ef89200c1f": "außerhalb eines Terminal-Bereichs.",
           "fd89b5487c": "Hell",
@@ -13740,8 +13729,6 @@
         "machine": {
           "name": {
             "search": {
-              "title": "Rechnername",
-              "description": "Den Namen festlegen, unter dem andere Geräte und Hosts diesen Computer auflisten.",
               "machineName": "Computername",
               "machine": "Computer",
               "hostname": "Hostname",
@@ -13794,19 +13781,6 @@
           },
           "pane": {
             "search": {
-              "dbccde3a60": "Schließen",
-              "9e16be01d6": "Hintergrund",
-              "3a5e31e84b": "Verlassen",
-              "8015fd9523": "Beibehalten",
-              "aa3f736042": "Größe ändern",
-              "356c31d6dc": "Breite",
-              "fadcbfdd99": "Einpassen",
-              "ad08035c5f": "Telefon",
-              "6cd2bfdb0e": "Wiederherstellen",
-              "b34ad5b3a7": "Terminal",
-              "6db86f445f": "Mobil",
-              "707fc78052": "Smartphone-Abmessungen beim Verlassen der App beibehalten oder Desktop-Größe wiederherstellen.",
-              "1e711aca11": "Terminalgröße nach Verlassen der mobilen App",
               "126afc5dbd": "entfernt",
               "70f505f3c3": "LAN",
               "1802188b5d": "WLAN",
@@ -13819,18 +13793,7 @@
               "a023683767": "Schnittstelle",
               "7b37c2e557": "Netzwerk",
               "3190ef67a4": "Die Netzwerkadresse für die Kopplung mit Mobilgeräten auswählen.",
-              "7d01f93ec0": "Verbunden",
               "5e8fda4d7f": "Gekoppelt",
-              "905c65a308": "widerrufen",
-              "82783d9b71": "Geräte",
-              "13419718b3": "Gekoppelte Mobilgeräte verwalten.",
-              "2128a21096": "Scannen",
-              "e518cbd61c": "Koppeln",
-              "4a0c826f3d": "Code",
-              "3c1807a81a": "QR",
-              "7fb728fb2b": "Ein Mobilgerät durch Scannen eines QR-Codes koppeln.",
-              "cb018bcc07": "Verbundene Geräte",
-              "1dcb1d1a11": "Mobilgeräte koppeln",
               "a068d70f7b": "Netzwerkschnittstelle"
             }
           },
@@ -15608,7 +15571,6 @@
           "benefitsTitle": "Im Konto enthalten",
           "artifactsTitle": "Teilen von Artefakten",
           "artifactsDescription": "HTML- und Markdown-Dateien als Links veröffentlichen, die alle öffnen können.",
-          "relayDescription": "Diesen Desktop vom Smartphone aus über jedes Netzwerk erreichen.",
           "skillsTitle": "Teilen von Skills",
           "skillsDescription": "Skills per Link senden und auf anderen Geräten installieren.",
           "keywordAccount": "Konto",
@@ -18978,60 +18940,7 @@
       },
       "mobile": {
         "MobileHero": {
-          "a8fb43cf1c": "Fortfahren",
-          "3f90dbd274": "Abschließen",
-          "b622eba64d": "Zurück",
-          "65b3f2e8bc": "Wird generiert…",
-          "27735e5f4e": "QR-Code zum Koppeln",
-          "010dddcf27": "Kopplungscode kopieren",
-          "4c1df4eba7": "Scannen nicht möglich?",
-          "85067b9e06": "Netzwerkschnittstellen aktualisieren",
-          "dfd2aa9d5d": "Netzwerk",
-          "3960f5c339": "Schritt 2 von 2",
-          "3241f3c26a": "QR-Code zur Installation",
-          "aa97420ba4": "Installationslink kopieren",
-          "ac1eb64952": "Android",
-          "711e6f4b47": "iOS",
-          "e75647ace0": "Scanne diesen Download-QR-Code mit der Kamera deines Smartphones. Orca Mobile ist schon installiert? Weiter zu Schritt 2 für den Kopplungs-QR-Code.",
-          "0d9b33299e": "App herunterladen.",
-          "92ddfdfa1f": "Schritt 1 von 2",
-          "ff48d9d520": "Weiteres Gerät koppeln",
-          "f9cbf4bb53": "Smartphone entfernen",
-          "34f878d04f": "{{value0}} entfernen",
-          "94829abdb1": "Gekoppelt",
-          "266c18c105": "Orca Mobile öffnen, um die Arbeit fortzusetzen, oder ein weiteres Gerät koppeln.",
-          "5410d55d79": "Orca Mobile",
-          "10d27b4cba": "Loslegen",
-          "da1d5e5ed0": "Verfügbar für",
-          "ec0607bf66": "Unterstützte mobile Plattformen",
-          "b4ccce5cb7": "Orca vom Smartphone aus steuern. Agenten überprüfen, Änderungen prüfen und Aufgaben starten – auch unterwegs.",
-          "cd4e5e816f": "Alle Arbeitsbereiche in der Hosentasche.",
-          "a6cffbbb0b": "Code generieren",
-          "e59a252eca": "Code erneut generieren",
-          "d0b52871ce": "Die Smartphones sind gekoppelt.",
-          "051978a785": "Das Smartphone ist gekoppelt.",
-          "pairingQrError": "Dieser Kopplungscode konnte nicht als QR-Code dargestellt werden. Stattdessen in Orca Mobile kopieren.",
-          "noRelayCode": "Kein Kopplungscode verfügbar",
-          "noPairingCode": "Kein Kopplungscode verfügbar",
-          "qrSignInRequired": "Anmelden, um einen Relay-Kopplungscode zu erstellen",
-          "qrRenderFailed": "QR-Code konnte nicht dargestellt werden – den Code unten kopieren",
-          "qrGeneratePrompt": "Kopplungscode generieren, um fortzufahren",
-          "pairingCodeReady": "Kopplungscode bereit",
-          "pairThisMac": "Diesen Mac koppeln.",
-          "pairThisPc": "Diesen PC koppeln.",
-          "pairThisComputer": "Diesen Computer koppeln.",
-          "directAddressDisclosure": "Lokale Verbindung",
-          "directAddressHint": "Eine schnellere Verbindung in der Nähe über WLAN oder Tailscale wählen. Relay funktioniert weiterhin unterwegs.",
-          "androidHelp": {
-            "guide": "Installationsanleitung"
-          },
-          "openAppAndScan": "Orca Mobile öffnen, auf <strong>Computer koppeln</strong> tippen und den Code scannen."
-        },
-        "MobilePage": {
-          "e17393c6a3": "Smartphone-Vorschau",
-          "baea63c445": "Link konnte nicht kopiert werden",
-          "fad833de8d": "Installationslink kopiert",
-          "4c8bd11c1a": "Kopplungscode konnte nicht generiert werden"
+          "34f878d04f": "{{value0}} entfernen"
         },
         "MobilePageToolbar": {
           "ad2284a9e2": "Schließen · Esc",
@@ -19045,14 +18954,6 @@
           "96d651cb87": "Terminal-Sitzung",
           "93217b41c1": "Worktree-Liste",
           "89c7713645": "Orca-Mobile-Startbildschirm"
-        },
-        "mobile": {
-          "platform": {
-            "copy": {
-              "downloadApk": "APK herunterladen",
-              "openAppStore": "App Store öffnen"
-            }
-          }
         },
         "slides": {
           "HomeSlide": {
@@ -26752,8 +26653,7 @@
           "title": "Smartphone mit {{host}} koppeln",
           "updateRequired": "Orca auf {{host}} aktualisieren, um von hier aus ein Smartphone zu koppeln.",
           "useRelay": "Relay verwenden"
-        },
-        "remoteHostDescription": "Terminals und Agenten auf {{host}} vom Smartphone aus steuern."
+        }
       },
       "wslHosts": {
         "account": {
@@ -35865,27 +35765,9 @@
     "browseOnlineLabel": "Community-Übersetzungen auf orca.dev durchsuchen (öffnet sich im Browser)"
   },
   "agentCliUpdate": {
-    "managedStatus": "Verwaltet",
-    "outdated": "Veraltet",
-    "allMachines": "Alle verbundenen Rechner",
-    "mixed": "Gemischt",
-    "none": "Keine bearbeitbaren Rechner",
-    "older": "Zum Ändern Server aktualisieren",
-    "offline": "Offline",
-    "unconfirmed": "Unbestätigt",
-    "loading": "Wird geladen…",
-    "choose": "Auswählen…",
-    "automaticHelp": "Unterstützte CLIs zwischen Sitzungen aktualisieren",
     "automaticOnceChosen": "Wähle „{{mode}}“ in den Einstellungen erneut aus, um automatisch zu aktualisieren: {{clis}}",
-    "veto": "Automatische Updates auf {{host}} nicht verfügbar",
     "saved": "Gespeichert",
-    "unchanged": "Unverändert",
-    "saving": "Speichern: {{done}} von {{total}}…",
-    "offHelp": "Orca sucht nicht nach CLI-Updates",
-    "remind": "Update-Erinnerung",
-    "remindHelp": "Update-Erinnerungen anzeigen",
     "auto": "Auto-Update",
-    "policy": "Dein Team verwaltet Updates",
     "defaultOn": "Die neuesten Modelle früher erhalten",
     "defaultOnBody": "Orca installiert Agenten-Updates, wo es möglich ist, oder erinnert dich daran.",
     "gotIt": "Verstanden",
@@ -35958,8 +35840,6 @@
     "openInstructions": "Update-Anleitung öffnen",
     "open": "Öffnen",
     "updateInstructions": "Update-Anleitung:",
-    "waiting": "Warten auf Teamrichtlinie",
-    "managed": "Von deinem Team verwaltet",
     "modelSectionRequires": "Erfordert {{product}} {{version}}+",
     "modelSectionSwitchTarget": "Zu {{target}} wechseln",
     "modelSectionChannelLag": "Erfordert {{product}} {{version}}+ (Kanal v{{latest}})",

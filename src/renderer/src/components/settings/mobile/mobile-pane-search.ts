@@ -2,7 +2,6 @@ import { translate } from '@/i18n/i18n'
 import { searchKeywords } from '../search/settings-search-keywords'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 import { matchesSettingsSearch, normalizeSettingsSearchQuery } from '../search/settings-search'
-import { getMachineNameSearchEntries } from '../machine-identity/machine-name-search'
 
 export const MOBILE_SETTING_ANCHORS = {
   networkInterface: 'mobile-network-interface',
@@ -40,69 +39,3 @@ export function shouldOpenMobilePairingAddress(searchQuery: string): boolean {
     matchesSettingsSearch(searchQuery, getNetworkInterfaceSearchEntries())
   )
 }
-
-export const getMobilePaneSearchEntries = createLocalizedCatalog(() => [
-  {
-    targetSectionId: MOBILE_SETTING_ANCHORS.pairing,
-    title: translate('auto.components.settings.mobile.pane.search.1dcb1d1a11', 'Mobile pairing'),
-    description: translate(
-      'auto.components.settings.mobile.pane.search.7fb728fb2b',
-      'Pair a mobile device by scanning a QR code.'
-    ),
-    keywords: searchKeywords([
-      ['auto.components.settings.mobile.pane.search.6db86f445f', 'mobile'],
-      ['auto.components.settings.mobile.pane.search.3c1807a81a', 'qr'],
-      ['auto.components.settings.mobile.pane.search.4a0c826f3d', 'code'],
-      ['auto.components.settings.mobile.pane.search.e518cbd61c', 'pair'],
-      ['auto.components.settings.mobile.pane.search.ad08035c5f', 'phone'],
-      ['auto.components.settings.mobile.pane.search.2128a21096', 'scan']
-    ])
-  },
-  {
-    targetSectionId: MOBILE_SETTING_ANCHORS.devices,
-    title: translate('auto.components.settings.mobile.pane.search.cb018bcc07', 'Connected devices'),
-    description: translate(
-      'auto.components.settings.mobile.pane.search.13419718b3',
-      'Manage paired mobile devices.'
-    ),
-    keywords: searchKeywords([
-      ['auto.components.settings.mobile.pane.search.6db86f445f', 'mobile'],
-      ['auto.components.settings.mobile.pane.search.82783d9b71', 'devices'],
-      ['auto.components.settings.mobile.pane.search.905c65a308', 'revoke'],
-      ['auto.components.settings.mobile.pane.search.5e8fda4d7f', 'paired'],
-      ['auto.components.settings.mobile.pane.search.7d01f93ec0', 'connected']
-    ])
-  },
-  ...getNetworkInterfaceSearchEntries(),
-  {
-    title: translate(
-      'auto.components.settings.mobile.pane.search.1e711aca11',
-      'Terminal size after leaving mobile'
-    ),
-    description: translate(
-      'auto.components.settings.mobile.pane.search.707fc78052',
-      'Keep phone dimensions or restore desktop size when you leave the app.'
-    ),
-    keywords: searchKeywords([
-      ['auto.components.settings.mobile.pane.search.6db86f445f', 'mobile'],
-      ['auto.components.settings.mobile.pane.search.b34ad5b3a7', 'terminal'],
-      ['auto.components.settings.mobile.pane.search.6cd2bfdb0e', 'restore'],
-      ['auto.components.settings.mobile.pane.search.ad08035c5f', 'phone'],
-      ['auto.components.settings.mobile.pane.search.fadcbfdd99', 'fit'],
-      ['auto.components.settings.mobile.pane.search.356c31d6dc', 'width'],
-      ['auto.components.settings.mobile.pane.search.aa3f736042', 'resize'],
-      ['auto.components.settings.mobile.pane.search.8015fd9523', 'hold'],
-      ['auto.components.settings.mobile.pane.search.3a5e31e84b', 'leave'],
-      ['auto.components.settings.mobile.pane.search.9e16be01d6', 'background'],
-      ['auto.components.settings.mobile.pane.search.dbccde3a60', 'close']
-    ])
-  },
-  // Reuse machine-name entries across panes, adding only Mobile-specific search keywords.
-  ...getMachineNameSearchEntries().map((entry) => ({
-    ...entry,
-    keywords: searchKeywords([
-      ['auto.components.settings.mobile.pane.search.6db86f445f', 'mobile'],
-      ...(entry.keywords ?? [])
-    ])
-  }))
-])
