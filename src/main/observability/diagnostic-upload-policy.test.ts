@@ -1,4 +1,4 @@
-import * as edition from '../../shared/enterprise/enterprise-edition'
+import * as edition from '#shared/enterprise/enterprise-edition'
 import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { expect, it, vi } from 'vitest'

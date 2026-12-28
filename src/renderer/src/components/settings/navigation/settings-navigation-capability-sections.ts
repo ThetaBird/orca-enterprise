@@ -1,4 +1,4 @@
-import { hasEnterpriseProviderApprovals } from '../../../../../shared/enterprise/enterprise-allowlist'
+import { hasEnterpriseProviderApprovals } from '#shared/enterprise/enterprise-allowlist'
 import { LinearIcon } from '@/components/icons/LinearIcon'
 import { getAccountsPaneSearchEntries } from '@/components/settings/accounts/accounts-search'
 import { getAgentsPaneSearchEntries } from '@/components/settings/agents/agents-search'
@@ -8,6 +8,7 @@ import { getIntegrationsPaneSearchEntries } from '@/components/settings/integrat
 import { getLinearAgentSkillPaneSearchEntries } from '@/components/settings/skills/linear/linear-agent-skill-search'
 import { getMcpServersPaneSearchEntries } from '@/components/settings/mcp-servers/mcp-servers-search'
 import { getOrcaAccountSettingsSearchEntries } from '@/components/settings/accounts/orca/orca-account-settings-search'
+import { GeneralHomeIcon } from '@/components/settings/page/general-home-icon'
 import { OrcaLogoSettingsIcon } from '@/components/settings/page/orca-logo-settings-icon'
 import { getOrchestrationPaneSearchEntries } from '@/components/settings/orchestration/orchestration-search'
 import { getVoicePaneSearchEntries } from '@/components/settings/voice/voice-pane-search'
@@ -24,7 +25,6 @@ import {
   MousePointerClick,
   Network,
   Plug,
-  SlidersHorizontal,
   UserCog
 } from 'lucide-react'
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
@@ -34,7 +34,9 @@ export function buildCapabilitySettingsSections(
     isLocalWindowsHost,
     isWebClient,
     isLinearConnected,
-    mcpServersAvailable = false
+    mcpServersAvailable = false,
+    promptCacheTimerEnabled = false,
+    showZcodeCliSetup = !isWebClient
   }: SettingsNavigationBuildOptions,
   t: Translate = translate
 ): SettingsNavSection[] {
@@ -55,7 +57,8 @@ export function buildCapabilitySettingsSections(
         includeAgentRuntime: isLocalWindowsHost,
         includeAgentWorkspaceTrust: !isWebClient,
         includeDeleteAgentHistory: !isWebClient,
-        includeCodexTerminalServerIsolation: !isWebClient
+        includeCodexTerminalServerIsolation: !isWebClient,
+        includeAgentCacheTimerDuration: promptCacheTimerEnabled
       }),
       group: 'capabilities'
     },
@@ -81,12 +84,13 @@ export function buildCapabilitySettingsSections(
             title: t('auto.hooks.useSettingsNavigationMetadata.f70ac54d38', 'AI Provider Accounts'),
             description: t(
               'settings.navigation.accounts.description',
-              'Optional account switching and usage setup for Claude, Codex, Antigravity, OpenCode Go, MiniMax, and Grok.'
+              'Switch AI accounts and track provider usage.'
             ),
             icon: UserCog,
-            searchEntries: getAccountsPaneSearchEntries(),
-            group: 'capabilities' as const,
-            badge: t('auto.hooks.useSettingsNavigationMetadata.7c79d3b7bf', 'Optional')
+            searchEntries: getAccountsPaneSearchEntries({
+              includeZcodeCliSetup: showZcodeCliSetup
+            }),
+            group: 'capabilities'
           }
         ]
       : []),
@@ -149,7 +153,14 @@ export function buildCapabilitySettingsSections(
 }
 
 export function buildSetupSettingsSections(
-  { isLocalWindowsHost, isWebClient }: SettingsNavigationBuildOptions,
+  {
+    isLocalWindowsHost,
+    isWebClient,
+    defaultWorktreeHostAvailable = false,
+    showUpdateDelay = true,
+    showSettingsFile = false,
+    showRemoteServerUpdates = false
+  }: SettingsNavigationBuildOptions,
   t: Translate = translate
 ): SettingsNavSection[] {
   const showDesktopOnlySettings = !isWebClient
@@ -161,7 +172,7 @@ export function buildSetupSettingsSections(
             title: t('auto.components.settings.orcaAccount.title', 'Orca Account'),
             description: t(
               'auto.components.settings.orcaAccount.artifactsDescription',
-              'Publish HTML and Markdown files, then manage every shared link from Orca.'
+              'Publish HTML and Markdown files as links anyone can open.'
             ),
             icon: CircleUserRound,
             searchEntries: getOrcaAccountSettingsSearchEntries(),
@@ -200,9 +211,16 @@ export function buildSetupSettingsSections(
         'auto.hooks.useSettingsNavigationMetadata.2cd4ea75da',
         'Workspace defaults, app setup, and maintenance.'
       ),
-      icon: SlidersHorizontal,
-      searchEntries: getGeneralPaneSearchEntries({ includeProjectRuntime: isLocalWindowsHost }),
-      group: 'setup'
+      icon: GeneralHomeIcon,
+      searchEntries: getGeneralPaneSearchEntries({
+        includeProjectRuntime: isLocalWindowsHost,
+        includeDefaultWorktreeHost: defaultWorktreeHostAvailable,
+        includeAutomaticUpdates: showDesktopOnlySettings,
+        includeUpdateDelay: showUpdateDelay,
+        includeSettingsFile: showSettingsFile,
+        includeRemoteServerUpdates: showRemoteServerUpdates
+      }),
+      group: 'interface'
     },
     ...(showDesktopOnlySettings
       ? [
@@ -211,7 +229,7 @@ export function buildSetupSettingsSections(
             title: t('components.settings.workspaceCleanup.title', 'Workspace Cleanup'),
             description: t(
               'components.settings.workspaceCleanup.description',
-              "Remove workspaces you're done with. Before removing anything, Orca checks again for unsaved work."
+              'Orca rechecks for unsaved work before removing workspaces.'
             ),
             icon: BrushCleaning,
             searchEntries: getWorkspaceCleanupSettingsSearchEntries(),

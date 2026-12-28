@@ -1,9 +1,9 @@
 import {
   assertEnterpriseFrameworkApproved,
   isEnterpriseFrameworkApproved
-} from '../../../shared/enterprise/enterprise-allowlist'
-import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
-import { isEnterpriseLoopbackHost } from '../../../shared/enterprise/enterprise-local-host'
+} from '#shared/enterprise/enterprise-allowlist'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
+import { isEnterpriseLoopbackHost } from '#shared/enterprise/enterprise-local-host'
 
 const gatewayEnvironmentKeys = [
   'ORCA_ENTERPRISE_LLM_URL',

@@ -3,10 +3,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import {
-  setSecretStore,
-  _resetSecretStoreForTests
-} from '../../../shared/secure-storage/secret-store'
+import { setSecretStore, _resetSecretStoreForTests } from '#shared/secure-storage/secret-store'
 import { createEnterpriseGatewaySettingsStore } from './enterprise-gateway-settings-store'
 import {
   readEnterpriseLlmConfiguration,
@@ -124,7 +121,9 @@ describe('profile enterprise gateway persistence boundary', () => {
     await expect(store.save({ ...settings, apiKey: 'replacement' })).rejects.toThrow(
       'encryption is unavailable'
     )
-    expect(await readFile(join(directory, 'enterprise-gateway.enc'))).toEqual(before)
+    const after = await readFile(join(directory, 'enterprise-gateway.enc'))
+    expect(after.length).toBe(before.length)
+    expect(after.equals(before)).toBe(true)
   })
 
   it('starts without credentials on corrupted storage and permits explicit replacement', async () => {

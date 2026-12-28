@@ -1,10 +1,10 @@
 import { ipcMain, type IpcMainInvokeEvent } from 'electron'
-import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { createEnterpriseGatewaySettingsStore } from '../../network/enterprise/enterprise-gateway-settings-store'
-import { isTrustedUIRenderer } from '../ui'
+import { isFullTrustUIRendererMainFrame } from '../ui'
 
 function assertGatewaySettingsSender(event: IpcMainInvokeEvent): void {
-  if (event.senderFrame !== event.sender.mainFrame || !isTrustedUIRenderer(event.sender)) {
+  if (!isFullTrustUIRendererMainFrame(event)) {
     throw new Error('Enterprise gateway settings are available in the main Orca window.')
   }
 }

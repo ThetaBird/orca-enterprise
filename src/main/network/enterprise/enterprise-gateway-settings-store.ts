@@ -4,8 +4,8 @@ import type {
   EnterpriseGatewaySettings,
   EnterpriseGatewaySettingsInput,
   EnterpriseGatewaySettingsStatus
-} from '../../../shared/enterprise/enterprise-gateway-settings'
-import { getSecretStore } from '../../../shared/secure-storage/secret-store'
+} from '#shared/enterprise/enterprise-gateway-settings'
+import { getSecretStore } from '#shared/secure-storage/secret-store'
 import { inCredentialFileOrder, stageCredentialFile } from '../../credentials/credential-file-io'
 import {
   enterpriseGatewayManagedByEnvironment,
@@ -38,16 +38,14 @@ function parseInput(input: unknown): EnterpriseGatewaySettingsInput {
   if (Object.keys(input).some((key) => !fields.has(key))) {
     throw new Error('Unknown enterprise gateway setting.')
   }
-  if (
-    !(
-      'url' in input &&
-      'model' in input &&
-      'models' in input &&
-      'claudeUrl' in input &&
-      'claudeModel' in input &&
-      'claudeModels' in input
-    )
-  ) {
+  if (!(
+    'url' in input &&
+    'model' in input &&
+    'models' in input &&
+    'claudeUrl' in input &&
+    'claudeModel' in input &&
+    'claudeModels' in input
+  )) {
     throw new Error('Missing enterprise gateway setting.')
   }
   return {

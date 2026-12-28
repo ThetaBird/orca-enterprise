@@ -1,4 +1,4 @@
-import { assertEnterpriseProviderApproved } from '../../shared/enterprise/enterprise-allowlist'
+import { assertEnterpriseProviderApproved } from '#shared/enterprise/enterprise-allowlist'
 /** Share host-local key ownership across IPC/RPC so paired clients save where usage polling runs; remain Electron-free. */
 import {
   clearZcodePlanApiKey,
@@ -13,7 +13,7 @@ import {
   savedCredentialUnreadable
 } from '../credentials/saved-credential-readability'
 import { hasZcodeCliPlanCredentials } from '../rate-limits/providers/zcode/zcode-usage-credentials'
-import { refreshAfterCredentialChange } from '../ipc/accounts/credential-change-rate-limit-refresh'
+import { refreshAfterCredentialChange } from '../rate-limits/service/credential-change-rate-limit-refresh'
 import type { RateLimitService } from '../rate-limits/service/rate-limit-service'
 import type { ZcodePlanCredentialsStatus } from '../../shared/agent-accounts/usage-credentials/zcode-plan-sites'
 

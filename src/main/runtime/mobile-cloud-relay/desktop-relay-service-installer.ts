@@ -1,6 +1,7 @@
-import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import type { MobileRelayPairingProvider } from '../rpc/server/runtime-rpc-pairing-types'
 import type { DesktopRelayService } from './desktop-relay-service'
+import { errorMessage } from '../../../shared/errors/error-message'
 
 type RelayProviderHost = {
   setMobileRelayPairingProvider(provider: MobileRelayPairingProvider | null): void
@@ -55,6 +56,8 @@ export function createDesktopRelayServiceInstaller(
         return false
       }
       if (installed || suspended || options.isFenced()) {
+        // Construction already subscribed it to system wakes.
+        service.stop()
         return installed !== null
       }
       installed = service
@@ -63,10 +66,7 @@ export function createDesktopRelayServiceInstaller(
       service.start()
       return true
     } catch (error) {
-      console.warn(
-        '[relay] Desktop relay startup unavailable:',
-        error instanceof Error ? error.message : String(error)
-      )
+      console.warn('[relay] Desktop relay startup unavailable:', errorMessage(error))
       return false
     }
   }

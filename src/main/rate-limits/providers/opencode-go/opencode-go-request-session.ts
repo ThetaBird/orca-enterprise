@@ -8,6 +8,7 @@ import {
   normalizeProxyUrl,
   type NetworkProxySettings
 } from '../../../../shared/network/network-proxy'
+import { noProxyRulesForChromium } from '../../../../shared/network/proxy-bypass-rules'
 
 export const OPENCODE_BASE_URL = 'https://opencode.ai'
 
@@ -39,7 +40,7 @@ async function setOpenCodeSessionProxy(
 
 async function ensureEnvironmentProxyForOpenCodeSession(openCodeSession: Session): Promise<void> {
   const envProxy = getProxyUrlFromEnvironment(process.env)
-  const proxyBypassRules = getProxyBypassRulesFromEnvironment(process.env)
+  const proxyBypassRules = noProxyRulesForChromium(getProxyBypassRulesFromEnvironment(process.env))
   const envKey =
     envProxy.ok && envProxy.value ? `env\0${envProxy.value}\0${proxyBypassRules}` : null
   if (envKey && appliedProxyKeys.get(openCodeSession) === envKey) {

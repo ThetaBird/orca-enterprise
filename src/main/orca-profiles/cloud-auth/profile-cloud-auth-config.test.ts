@@ -1,7 +1,6 @@
-import * as edition from '../../../shared/enterprise/enterprise-edition'
+import * as edition from '#shared/enterprise/enterprise-edition'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { installFakeAppEnvironment } from '../../../../config/scripts/test-runtime/environment/vitest-host-ports-setup'
-import { hasAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 import {
   allowsPlaintextOrcaCloudSession,
   getOrcaCloudAuthConfig,
@@ -37,25 +36,26 @@ describe('Orca cloud auth config read from the installed app environment', () =>
     })
   })
 
-  it('allows the dev overrides in an unpackaged host', () => {
-    installFakeAppEnvironment({ isPackaged: () => false })
+  it('ignores ORCA_CLOUD_* env overrides in a packaged managed host', () => {
+    installFakeAppEnvironment({ isPackaged: () => true })
 
-    expect(isOrcaCloudDevAuthEnabled(DEV_OVERRIDES)).toBe(true)
-    expect(allowsPlaintextOrcaCloudSession(DEV_OVERRIDES)).toBe(true)
-    expect(getOrcaCloudAuthConfig(DEV_OVERRIDES)).toMatchObject({
+    expect(
+      getOrcaCloudAuthConfig(
+        {
+          ORCA_CLOUD_API_URL: 'https://spoofed.example.com',
+          ORCA_CLOUD_CLIENT_ID: 'spoofed-client'
+        },
+        true,
+        true
+      )
+    ).toMatchObject({
       configured: true,
-      config: { apiBaseUrl: 'http://127.0.0.1:8787', clientId: 'local-client' }
+      config: {
+        apiBaseUrl: 'https://login.onorca.dev',
+        authorizeEndpoint: 'https://login.onorca.dev/v1/desktop/auth/authorize',
+        clientId: 'orca-desktop'
+      }
     })
-    expect(getOrcaCloudAuthConfig({})).toMatchObject({ configured: false })
-  })
-
-  it('reads as unpackaged when no app environment is installed, as a bare Node import did', () => {
-    // Test setup installs a fake environment, and there is no uninstall API.
-    Reflect.deleteProperty(globalThis, Symbol.for('orca.host.appEnvironment'))
-    expect(hasAppEnvironment()).toBe(false)
-
-    expect(isOrcaCloudDevAuthEnabled(DEV_OVERRIDES)).toBe(true)
-    expect(getOrcaCloudAuthConfig({})).toMatchObject({ configured: false })
   })
 })
 

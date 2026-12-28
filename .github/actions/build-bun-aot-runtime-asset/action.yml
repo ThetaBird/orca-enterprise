@@ -1,0 +1,14 @@
+name: Build Bun AOT Desktop Runtime Asset
+description: Enterprise builds use the Node.js runtime.
+
+inputs:
+  out-dir:
+    description: Retained for callers of this optional asset step.
+    required: false
+    default: .build/bun-aot-runtime
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo 'Orca Enterprise uses Node.js for outbound network enforcement.'

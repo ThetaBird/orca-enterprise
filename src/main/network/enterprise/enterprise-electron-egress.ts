@@ -1,7 +1,7 @@
-import { isEnterpriseEdition } from '../../../shared/enterprise/enterprise-edition'
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { app, shell, type Session } from 'electron'
 import { requireEnterpriseDirectSession } from './enterprise-direct-session'
-import { isEnterpriseLoopbackHost } from '../../../shared/enterprise/enterprise-local-host'
+import { isEnterpriseLoopbackHost } from '#shared/enterprise/enterprise-local-host'
 
 export function allowsEnterpriseBrowserRequest(value: string): boolean {
   const url = URL.parse(value)
@@ -25,6 +25,7 @@ export function installEnterpriseSessionRequestGuard(session: Session): void {
 }
 
 export function installEnterpriseElectronEgress(): void {
+  process.env.ORCA_DISABLE_BUN_AOT_RUNTIME = '1'
   app.commandLine.appendSwitch('disable-background-networking')
   app.commandLine.appendSwitch('disable-quic')
   app.commandLine.appendSwitch('no-proxy-server')
