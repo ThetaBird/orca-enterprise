@@ -8,7 +8,6 @@ export const MAIN_WINDOW_APP_VIEWS = [
   'automations',
   'skills',
   'artifacts',
-  'mobile',
   'plugins',
   'activity',
   'app-update'
