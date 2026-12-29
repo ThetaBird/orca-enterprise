@@ -1,4 +1,3 @@
-import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { registerAcpRelayAgent } from '../../../acp/process/acp-relay-work-markers'
 import { freshCatalogListsModel } from '../model-catalog/fresh-model-listing'
 import { withSupportedCodexCli } from '../../../codex/structured/launch/codex-cli-installation-error'
@@ -147,17 +146,11 @@ function createClaudeAdapter(
   return createStructuredClaudeRuntimeAdapter({
     store,
     ...(deps.bindClaudeRateLimits ? { bindAccountRateLimits: deps.bindClaudeRateLimits } : {}),
-    ...(!isEnterpriseEdition()
-      ? {
-          namingInputs: claudeNamingInvocation(
-            structuredAgentLaunchSources(context),
-            () => deps.resolveLaunchArgs('claude'),
-            deps.resolveClaudeCommand
-          ),
-          atRestCommandProbe: createClaudeCommandCatalogProbe(claudeListingDeps(context)),
-          atRestDiscovery: claudeAtRestDiscovery(deps)
-        }
-      : {}),
+    namingInputs: claudeNamingInvocation(
+      structuredAgentLaunchSources(context),
+      () => deps.resolveLaunchArgs('claude'),
+      deps.resolveClaudeCommand
+    ),
     resolveWorkspacePath: deps.resolveWorkspacePath,
     ...(resolveAccountHome ? { resolveAccountHome: () => resolveAccountHome('claude') } : {}),
     resolveLaunch: composeStructuredLaunch(
@@ -185,6 +178,8 @@ function createClaudeAdapter(
     ...(deps.claudeCliFlags ? { claudeCliFlags: deps.claudeCliFlags } : {}),
     ...(overlay ? { resolveClaudeLaunchEnv: overlay } : {}),
     resolveClaudeInheritedEnv: context.environment.resolveBaseEnvironment,
+    atRestCommandProbe: createClaudeCommandCatalogProbe(claudeListingDeps(context)),
+    atRestDiscovery: claudeAtRestDiscovery(deps),
     onLifecycleEvent: context.deliverLifecycle,
     logger: deps.logger,
     onChildWorkEvidence: (...args) => host()?.publishChildWorkEvidence(...args),

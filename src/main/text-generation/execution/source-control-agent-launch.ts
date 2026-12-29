@@ -1,4 +1,3 @@
-import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { isAbsolute } from 'node:path'
 import { errnoCodeOrUnknown } from '#shared/errors/errno-code'
 import { wslDistroForCommand } from '../../../shared/file-access/wsl-paths'
@@ -108,9 +107,6 @@ export async function resolveSourceControlAgentProgram(
 }
 
 export const spawnSourceControlAgent: SpawnSourceControlAgent = (input) => {
-  if (isEnterpriseEdition()) {
-    throw new Error('Use enterprise chat for AI generation.')
-  }
   const wslDistro = input.preparation
     ? wslDistroForCommand(input.cwd, input.wslDistro)
     : input.wslDistro

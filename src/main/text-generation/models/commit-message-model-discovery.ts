@@ -1,3 +1,4 @@
+import { isEnterpriseFrameworkApproved } from '#shared/enterprise/enterprise-allowlist'
 import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { StringDecoder } from 'node:string_decoder'
 import { isMissingProviderExecutable } from '../../provider-process/provider-executable-missing'
@@ -65,8 +66,11 @@ function cliNotFoundError(spec: AgentModelProbeSpec): string {
 export async function discoverModelsLocal(
   input: DiscoverModelsLocalInput
 ): Promise<DiscoverCommitMessageModelsResult> {
-  if (isEnterpriseEdition()) {
-    return { success: false, error: 'Configure models in Enterprise LLM gateway settings.' }
+  if (isEnterpriseEdition() && !isEnterpriseFrameworkApproved(input.agentId)) {
+    return {
+      success: false,
+      error: 'This agent framework is not approved for this enterprise build.'
+    }
   }
   const spec = getAgentModelProbeSpec(input.agentId)
   if (!spec) {

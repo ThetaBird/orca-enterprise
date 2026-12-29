@@ -1,5 +1,4 @@
 import { isEnterpriseFrameworkApproved } from '#shared/enterprise/enterprise-allowlist'
-import { EnterpriseGatewaySettingsGroup } from './EnterpriseGatewaySettingsGroup'
 import { CircleHelp, Info } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -67,9 +66,6 @@ export function AgentsPane({
 }: AgentsPaneProps): React.JSX.Element {
   return (
     <div className="space-y-10">
-      {hostScope.target.kind === 'local' && !isPairedWebClientWindow() ? (
-        <EnterpriseGatewaySettingsGroup />
-      ) : null}
       <AgentLaunchSettingsSection
         settings={settings}
         updateSettings={updateSettings}

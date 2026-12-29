@@ -1,3 +1,4 @@
+import { isEnterpriseFrameworkApproved } from '#shared/enterprise/enterprise-allowlist'
 import { agentSessionRefusalError } from '../../../../shared/agent-session/failures/agent-session-wire-refusals'
 import type { StructuredAgentId } from '../../../../shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle'
 import { launchAccountFencedError } from '../../../native-chat/agent-session-wire/providers/structured-agent-session-adapter-errors'
@@ -196,7 +197,7 @@ async function resolveCodexAccountHomePath(
 }
 
 // One roster supplies both metadata readers and the host's synchronous adapter factories.
-export const STRUCTURED_AGENT_RUNTIME_CATALOG: readonly StructuredAgentRuntimeCatalogEntry[] = [
+const registrations: readonly StructuredAgentRuntimeCatalogEntry[] = [
   { kind: 'pi', metadata: PI_RPC_RUNTIME_METADATA },
   {
     kind: 'codex',
@@ -243,6 +244,10 @@ export const STRUCTURED_AGENT_RUNTIME_CATALOG: readonly StructuredAgentRuntimeCa
     spec
   }))
 ]
+
+export const STRUCTURED_AGENT_RUNTIME_CATALOG = registrations.filter(({ metadata }) =>
+  isEnterpriseFrameworkApproved(metadata.definition.agent)
+)
 
 export const STRUCTURED_AGENT_RUNTIME_METADATA: readonly StructuredAgentRuntimeMetadata[] =
   STRUCTURED_AGENT_RUNTIME_CATALOG.map(({ metadata }) => metadata)

@@ -48,7 +48,6 @@ export function buildPtyHostEnv(
   baseEnv: Record<string, string>,
   opts: BuildPtyHostEnvOptions & PtyHookSelection
 ): Record<string, string> {
-  delete baseEnv.ORCA_ENTERPRISE_LLM_API_KEY
   mergePersistedWindowsPath(baseEnv)
   Object.assign(baseEnv, buildLaunchProxyEnv(opts.networkProxySettings, opts.explicitEnv))
 

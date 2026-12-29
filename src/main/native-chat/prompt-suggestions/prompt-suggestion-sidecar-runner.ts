@@ -1,3 +1,4 @@
+import { isEnterpriseFrameworkApproved } from '#shared/enterprise/enterprise-allowlist'
 import { randomUUID } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import { waitForPromiseWithSignal } from '../../../shared/concurrency/abort-signal-reason'
@@ -163,6 +164,9 @@ async function runSingleCandidate(
   input: SidecarPromptSuggestionRunInput
 ): Promise<CandidateResult> {
   const { agentId } = candidate
+  if (!isEnterpriseFrameworkApproved(agentId)) {
+    return { kind: 'unavailable' }
+  }
   const isCancelled = (): boolean =>
     Boolean(input.signal?.aborted) || input.shouldExecute?.() === false
 

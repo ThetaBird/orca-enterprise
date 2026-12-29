@@ -1,4 +1,3 @@
-import { enterpriseClaudeModel } from './enterprise-claude-provider'
 import { decodeStructuredAgentSessionOptionValue } from '../../../../shared/agent-session/options/selection/structured-agent-session-option-codec'
 import type {
   ClaudeStructuredLaunch,
@@ -52,7 +51,7 @@ export function claudeStructuredSpawnOptions(input: {
   const options = new Map<string, string>()
   let sdkOptions: ClaudeStructuredSdkOptions = { ...input.launch.options }
   let fastModeAtStart = false
-  const model = enterpriseClaudeModel(saved.get('model'))
+  const model = saved.get('model')
   if (model !== undefined) {
     options.set('model', model)
     sdkOptions = { ...withoutConfiguredFlag(sdkOptions, 'model'), model }

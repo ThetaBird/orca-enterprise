@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 // One short, separate agent run that makes a single avatar image, outside the user's chats.
 import { mkdtemp, realpath, writeFile } from 'node:fs/promises'
 import { homedir, tmpdir } from 'node:os'
@@ -186,6 +187,9 @@ export async function runAvatarImageAgent(input: {
   env: NodeJS.ProcessEnv | undefined
   signal: AbortSignal
 }): Promise<AvatarRunOutcome> {
+  if (isEnterpriseEdition()) {
+    return { ok: false, error: 'failed' }
+  }
   const { agent, prompt, env, signal } = input
   if (signal.aborted) {
     return { ok: false, error: 'canceled' }

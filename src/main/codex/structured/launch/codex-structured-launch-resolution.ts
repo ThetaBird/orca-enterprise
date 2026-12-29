@@ -1,9 +1,3 @@
-import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
-import {
-  enterpriseCodexConfig,
-  configuredEnterpriseLlm,
-  selectEnterpriseModel
-} from './enterprise-codex-provider'
 import { allowedAgentPermission } from '../../../../shared/agent-launch/permissions/agent-full-access-policy'
 import { withoutBlockedFullAccessWords } from '../../../../shared/agent-launch/permissions/agent-full-access-args'
 import { checkNamedEnvironment } from '../../../codex-accounts/runtime-home/routing/named-codex-launch-home'
@@ -152,9 +146,6 @@ async function readCodexStructuredInvocation(
   const invocation = deps.resolveCommand
     ? await waitForPromiseWithSignal(Promise.resolve(deps.resolveCommand(options)), signal)
     : { command: await resolveCodexCommandAsync(options), prefixArgs: [] }
-  if (isEnterpriseEdition() && invocation.configuredProgram) {
-    throw new Error('Custom Codex commands are disabled for enterprise chats.')
-  }
   return { ...invocation, environment }
 }
 
@@ -174,7 +165,6 @@ export function codexStructuredLaunchPart(
   deps: CodexStructuredLaunchPartDeps
 ): StructuredAgentLaunchPartResolver<CodexStructuredLaunch> {
   return async (basis) => {
-    const enterprise = configuredEnterpriseLlm()
     const { record } = basis
     const recordHome = requireLegacyAgentSessionAccountHome(record.accountHome)
     const {
@@ -195,9 +185,7 @@ export function codexStructuredLaunchPart(
     const head = agentSessionProviderHandleChainHead(record.providerHandleChain)
     const resumeThreadId = head?.handle.nativeId ?? null
     // Match the first turn's model to avoid duplicate prompt injection on a model switch.
-    const model = enterprise
-      ? selectEnterpriseModel(record.options?.model, enterprise.models, enterprise.model)
-      : record.options?.model
+    const model = record.options?.model
     const visuals = await basis.visuals()
     const launchDirectory = await basis.launchDirectory()
     const selection = await deps.prepareLaunchAccountHome?.(
@@ -318,11 +306,7 @@ export function codexStructuredLaunchPart(
                 basis.linkedSkillsRefused(linkedSkillsSection(linkedSkills, linkedSkills.projects))
             }
           : {}),
-        ...(enterprise
-          ? { threadConfig: { ...threadConfig, ...enterpriseCodexConfig(enterprise, model) } }
-          : threadConfig
-            ? { threadConfig }
-            : {}),
+        ...(threadConfig ? { threadConfig } : {}),
         ...(basis.readOnly && threadConfig ? { readOnly: basis.readOnly } : {}),
         ...(basis.readOnly ? { ephemeral: true as const } : {}),
         ...(!basis.readOnly && deps.backgroundCompaction?.() === true

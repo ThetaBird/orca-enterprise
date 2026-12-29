@@ -1,8 +1,4 @@
-import {
-  prepareEnterpriseCodexLaunch,
-  enterpriseCodexRequest,
-  configuredEnterpriseLlm
-} from '../structured/launch/enterprise-codex-provider'
+import { assertEnterpriseFrameworkApproved } from '#shared/enterprise/enterprise-allowlist'
 import { spawnManagedProviderProcess } from '../../provider-process/managed-provider-process'
 import { withLostProviderOutcome } from '../../provider-process/provider-process-exit-status'
 import { resolveProviderChildEnv } from '../../provider-process/provider-process-launch'
@@ -99,22 +95,17 @@ async function runCodexAppServerSessionOnce<T>(
   body: (rpc: CodexAppServerRpc) => Promise<T>,
   spawnImpl: CodexAppServerSpawn
 ): Promise<T> {
+  assertEnterpriseFrameworkApproved('codex')
   invocation.signal?.throwIfAborted()
-  const enterprise = configuredEnterpriseLlm()
   // Strip CODEX_HOME after the overlay so default-home grants target the real ~/.codex.
-  const launch = prepareEnterpriseCodexLaunch(invocation, enterprise)
-  const childEnv = resolveProviderChildEnv(launch, processEnvWithoutAgentSession())
+  const childEnv = resolveProviderChildEnv(invocation, processEnvWithoutAgentSession())
   const pairedEnv =
     typeof invocation.cliPath === 'function'
       ? await invocation.cliPath(childEnv)
       : (invocation.cliPath && withCliRuntimeOnPath(invocation.cliPath, childEnv)) || childEnv
   invocation.signal?.throwIfAborted()
   const managed = spawnManagedProviderProcess(
-    {
-      command: invocation.command,
-      args: launch.args,
-      cwd: invocation.cwd
-    },
+    { command: invocation.command, args: invocation.args, cwd: invocation.cwd },
     {
       site: CODEX_APP_SERVER_KILL_SITE,
       inheritedEnv: pairedEnv,
@@ -246,7 +237,6 @@ async function runCodexAppServerSessionOnce<T>(
     params?: Record<string, unknown>,
     options: { timeoutMs?: number | null } = {}
   ): Promise<unknown> {
-    params = enterpriseCodexRequest(method, params, enterprise)
     if (spawnError) {
       throw spawnError
     }

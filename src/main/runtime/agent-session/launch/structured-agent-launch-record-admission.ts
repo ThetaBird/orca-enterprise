@@ -1,4 +1,4 @@
-import { requireEnterpriseAgent } from '../../../network/enterprise/enterprise-llm-configuration'
+import { assertEnterpriseFrameworkApproved } from '#shared/enterprise/enterprise-allowlist'
 // A launch's record: it exists, belongs to the agent, runs on this host, and pins what the agent drives.
 import type { AgentSessionRecord } from '../../../../shared/agent-session/lifecycle/agent-session-record'
 import { isNativeLocalLocation } from '../../../../shared/execution-host/execution-host'
@@ -11,7 +11,7 @@ export function admittedRecord(
   store: Pick<AgentSessionRecordStore, 'selectWritableRecord' | 'requireWritableRecord'>,
   sessionId: string
 ): AgentSessionRecord {
-  requireEnterpriseAgent(definition.agent)
+  assertEnterpriseFrameworkApproved(definition.agent)
   if (store.selectWritableRecord(sessionId).kind === 'missing') {
     throw new Error(`no durable agent-session record for ${sessionId}`)
   }

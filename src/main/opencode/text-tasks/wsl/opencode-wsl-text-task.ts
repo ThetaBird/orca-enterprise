@@ -1,3 +1,4 @@
+import { assertEnterpriseFrameworkApproved } from '#shared/enterprise/enterprise-allowlist'
 import { randomBytes } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
@@ -155,6 +156,7 @@ export async function runOpenCodeWslTextTask(
   input: OpenCodeWslTextTask,
   deps: OpenCodeWslTextTaskDeps = {}
 ): Promise<string> {
+  assertEnterpriseFrameworkApproved('opencode')
   const startedAt = Date.now()
   const { signal } = input
   const launch = await (deps.startTask ?? startTextTask)(input.distro)

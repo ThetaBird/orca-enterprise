@@ -14,9 +14,6 @@ Edit [enterprise-build-approvals.ts](../src/shared/enterprise-build-approvals.ts
 in the source checkout before building Orca. By default, `providers` is empty
 and `frameworks` contains `codex`, `claude` and `pi` (Pi Coding Agent).
 Approving a framework and approving its provider account are independent.
-Managed Codex and Claude Code chat uses the gateway credential below.
-Pi is visible in the approved catalog. Its managed launch requires an enterprise gateway
-integration, which is currently available for Codex and Claude Code.
 
 Distribute desktop and standalone Node.js runtime builds from the same allowlist.
 The desktop runs its core in Electron's main process. Enterprise disables the
@@ -26,37 +23,23 @@ Changes require rebuilding. Launch environment variables and saved preferences
 cannot grant approval. Existing enterprise restrictions still apply to approved
 entries, including the restrictions on public sign-in and downloads.
 
-## Configure enterprise chat
+## Configure agent commands
 
-Provision Codex and, if needed, Claude Code through your organization's software
-distribution. In the desktop app, open **Settings → Agents → Enterprise LLM
-gateway** to save the gateway base URL, access token, and model IDs for the
-current profile. For Claude Code, configure a Messages-compatible base URL on
-the same origin. Quit and reopen Orca to apply the settings. Orca requires OS
-credential protection to save the token.
+Install your organization's CLI or wrapper for each approved agent. In **Settings → Agents**,
+expand the agent and enter the executable in **Command**. For example, set Codex to
+`/opt/company/bin/codex` and Claude Code to `/opt/company/bin/claude`. On Windows, use
+the path on the host where the agent runs. Use **Arguments** for supported launch flags.
+Keep tokens out of command lines and use your organization's credential store.
 
-For automated deployments or standalone runtimes, set these variables in the
-managed launch environment. Deployment variables take precedence as a group.
+The wrapper must accept the agent's normal arguments and preserve its standard input
+and output. Orca uses the agent's own model discovery and model picker. Start a new
+session after changing the command. Clearing the override restores the default command.
 
-| Variable                        | Value                                                                                                                                                                                    |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ORCA_ENTERPRISE_LLM_URL`       | Required. OpenAI Responses-compatible gateway base URL, such as `https://models.corp.example/openai/v1`.                                                                                 |
-| `ORCA_ENTERPRISE_LLM_API_KEY`   | Required. Gateway credential supplied by your organization's secret delivery system.                                                                                                     |
-| `ORCA_ENTERPRISE_LLM_MODEL`     | Required. Default Codex model ID.                                                                                                                                                        |
-| `ORCA_ENTERPRISE_LLM_MODELS`    | Optional. Comma-separated additional model IDs for Codex.                                                                                                                                |
-| `ORCA_ENTERPRISE_CLAUDE_URL`    | Optional. Enables Claude Code through an Anthropic Messages-compatible base URL on the same origin, such as `https://models.corp.example/anthropic`. Claude Code appends `/v1/messages`. |
-| `ORCA_ENTERPRISE_CLAUDE_MODEL`  | Optional. Default Claude Code model ID. Defaults to the value of `ORCA_ENTERPRISE_LLM_MODEL`.                                                                                            |
-| `ORCA_ENTERPRISE_CLAUDE_MODELS` | Optional. Comma-separated additional model IDs for Claude Code.                                                                                                                          |
-
-HTTPS is required outside loopback. The gateway must accept the configured key
-on both routes when Claude Code is enabled. The model picker lists the default
-and any additional models for the selected agent. Switch models in the picker
-without restarting Orca. Changing the gateway, key, or approved model lists
-requires restarting Orca and its local runtime.
-
-Managed chat is available for Codex and for Claude Code when its gateway route
-is configured. Use a new chat when moving from an existing vendor-provider
-conversation. Other managed provider launches are disabled.
+**Orca no longer enforces a model endpoint.** An unconfigured CLI can contact its
+vendor directly. Configure routing and credentials in the CLI or wrapper before
+launching agents. The previous Enterprise LLM gateway settings and environment
+variables are ignored. An existing encrypted settings file is left in place for
+rollback. Remove obsolete credentials from the launch environment.
 
 ## Restrict workstation egress
 

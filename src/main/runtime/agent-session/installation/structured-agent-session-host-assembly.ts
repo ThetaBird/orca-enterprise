@@ -1,4 +1,3 @@
-import { enterpriseAgentAvailable } from '../../../network/enterprise/enterprise-llm-configuration'
 import { structuredQuestionStatusObserver } from './structured-agent-session-question-status-observer'
 import { pruneSharedCodexProofs } from '../../../codex/app-server/shared-servers/codex-shared-server-pool'
 // Loaded on first host install: the host, router and every provider adapter stay out of startup.
@@ -78,9 +77,9 @@ export async function installOnJournal(
     }),
     host: () => host
   }
-  const registrations = STRUCTURED_AGENT_RUNTIME_REGISTRATIONS.filter(({ definition }) =>
-    enterpriseAgentAvailable(definition.agent)
-  ).map(({ definition, createAdapter }) => ({ definition, adapter: createAdapter(context) }))
+  const registrations = STRUCTURED_AGENT_RUNTIME_REGISTRATIONS.map(
+    ({ definition, createAdapter }) => ({ definition, adapter: createAdapter(context) })
+  )
   const agents = new StructuredAgentRegistry(registrations)
   const adapter = new StructuredAgentSessionAdapterRouter(agents, async () => {
     await Promise.all(registrations.map((registration) => registration.adapter.closeAll()))

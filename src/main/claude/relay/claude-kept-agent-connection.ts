@@ -1,5 +1,3 @@
-import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
-import { providerRelayRunGate } from '../../provider-relay/provider-relay-run-liveness'
 import { finished } from 'node:stream/promises'
 import type { StructuredAgentSessionEventSink } from '../../native-chat/agent-session-wire/journal-ingress/structured-agent-session-event-sink'
 import type {
@@ -150,12 +148,6 @@ export async function openKeptClaudeAgentConnection(
   handlers: ClaudeStreamJsonConnectionHandlers = {},
   appBound?: true
 ): Promise<ClaudeKeptAgentConnection | null> {
-  if (isEnterpriseEdition()) {
-    if ((await providerRelayRunGate(chatKey, 'gone')) !== 'gone') {
-      throw new Error('Stop the existing Claude agent before starting an enterprise chat.')
-    }
-    return null
-  }
   let query: ClaudeKeptAgentQuery | null = null
   // Loaded before reattaching, so a failed load cannot strand the reattached agent.
   const [{ ClaudeKeptAgentQuery: KeptQuery }, { ClaudeKeptAgentResponder }] = await Promise.all([

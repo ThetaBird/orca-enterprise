@@ -19,8 +19,8 @@
 > **Orca Enterprise** is a fork of [upstream Orca](https://github.com/stablyai/orca) for local-first enterprise use.
 >
 > - Orca Mobile is removed. Public sign-in, telemetry, diagnostics uploads, automatic updates, managed Git remote operations, SSH, and cloud relay are disabled.
-> - Managed Codex and Claude Code chats use your configured enterprise gateway and support model switching in the UI.
-> - The build-time allowlist defaults to no provider accounts and approves Codex, Claude Code, and Pi. Pi appears in the catalog. Managed gateway chat currently supports Codex and Claude Code.
+> - Use **Settings → Agents → Command** to select each agent's CLI or wrapper. The agent controls its endpoint, credentials and available models.
+> - The build-time allowlist defaults to no provider accounts and approves Codex, Claude Code and Pi.
 >
 > The feature overview below describes upstream Orca. For this fork, see the [enterprise setup guide](docs/enterprise.md) and [enterprise releases](https://github.com/ThetaBird/orca-enterprise/releases).
 

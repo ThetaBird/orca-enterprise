@@ -1,3 +1,4 @@
+import { assertEnterpriseFrameworkApproved } from '#shared/enterprise/enterprise-allowlist'
 import type { ProviderProcessSpawner } from '../../provider-process/provider-process-spawn'
 import { spawnProcess } from '@orca/process-host'
 import { spawnManagedProviderProcess } from '../../provider-process/managed-provider-process'
@@ -28,11 +29,6 @@ import {
   openRelayedCodexAppServer,
   type CodexAppServerRelayAs
 } from './codex-app-server-relay'
-import {
-  enterpriseCodexRequest,
-  configuredEnterpriseLlm,
-  prepareEnterpriseCodexLaunch
-} from '../structured/launch/enterprise-codex-provider'
 
 // Structured chat needs a persistent transport for approvals and streamed turns.
 export type CodexAppServerLaunch = ProviderProcessLaunch
@@ -47,16 +43,11 @@ async function connectCodexAppServer(
   initialize: boolean,
   relayAs?: CodexAppServerRelayAs
 ): Promise<CodexAppServerConnection> {
-  const enterprise = configuredEnterpriseLlm()
-  launch = prepareEnterpriseCodexLaunch(launch, enterprise)
+  assertEnterpriseFrameworkApproved('codex')
   // Answers to this app's own requests pass a reattach's hold; everything else waits for the chat.
   let requestFloor = Number.POSITIVE_INFINITY
   const relayed = relayAs
-    ? await openRelayedCodexAppServer(
-        launch,
-        { ...relayAs, ...(enterprise ? { only: 'spawn' as const } : {}) },
-        () => requestFloor
-      )
+    ? await openRelayedCodexAppServer(launch, relayAs, () => requestFloor)
     : null
   const direct = () =>
     spawnManagedProviderProcess(launch, { spawnImpl, site: 'codex-app-server-teardown' })
@@ -180,11 +171,6 @@ async function connectCodexAppServer(
     params?: Record<string, unknown>,
     options: CodexAppServerRequestOptions = {}
   ): Promise<unknown> {
-    try {
-      params = enterpriseCodexRequest(method, params, enterprise)
-    } catch (error) {
-      return Promise.reject(error)
-    }
     if (closing) {
       return Promise.reject(new Error(`codex app-server connection is closed (${method})`))
     }
