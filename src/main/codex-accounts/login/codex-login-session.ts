@@ -5,12 +5,14 @@ import { withCliRuntimeOnPath } from '../../../shared/shell/command-resolution/n
 import { CODEX_LOGIN_CANCELLED_MESSAGE } from '../../../shared/agent-accounts/codex/codex-auth-errors'
 import { parseWslUncPath } from '../../../shared/file-access/wsl-paths'
 import { resolveCodexCommandAsync } from '../../codex-cli/command'
-import { codexSpawnEnoent } from '../../codex-cli/windows-only-agent-cli'
+import { CODEX_FILE_AUTH_STORE_ARGS } from '../../codex-cli/codex-read-only-app-server-args'
+import { codexLoginSpawnError } from './codex-login-spawn-error'
 import { getSpawnArgsForWindows } from '../../../shared/shell/launch/windows-batch-spawn'
 import { runWslProcess } from '../../wsl/execution/wsl-runner'
 import { parseCodexLoginAuthUrl } from './codex-login-auth-url'
 import { DEVICE_AUTH_TIMEOUT_MS, parseCodexDeviceAuthPrompt } from './codex-device-auth-prompt'
-import { hasOAuthDenialText, signInError } from '../../telemetry/account-sign-in-telemetry'
+import { hasOAuthDenialText } from '../../telemetry/account-sign-in-telemetry'
+import { HostCopyError } from '#shared/host-copy/host-copy-error'
 import {
   loginAuthChanged,
   readLoginAuthSnapshot,
@@ -223,9 +225,9 @@ async function runCodexLoginProcess(
       return true
     })
 
-    const timeoutMsg = 'Codex sign-in took too long to finish. Please try again.'
     timeout = setTimeout(() => {
-      settle(() => rejectPromise(signInError(timeoutMsg, 'timeout')), true)
+      const error = new HostCopyError('codexSignInTimedOut')
+      settle(() => rejectPromise(Object.assign(error, { signInOutcome: 'timeout' })), true)
     }, loginTimeoutMs)
 
     // After credentials change, stop lingering Windows login processes that hold home files open.
@@ -251,10 +253,9 @@ async function runCodexLoginProcess(
       settle(() => {
         const isEnoent = (error as NodeJS.ErrnoException).code === 'ENOENT'
         // ENOENT can mean the CLI or its Node interpreter is missing.
-        const message = isEnoent
-          ? codexSpawnEnoent(spawnConfig.codexCommand).message
-          : error.message
-        rejectPromise(new Error(message))
+        rejectPromise(
+          isEnoent ? codexLoginSpawnError(spawnConfig.codexCommand) : new Error(error.message)
+        )
       })
     }
 
@@ -293,7 +294,10 @@ async function runCodexLoginProcess(
 }
 
 function createHostLoginSpawn(managedHomePath: string, deviceAuth: boolean, codexCommand: string) {
-  const loginArgs = deviceAuth ? ['login', '--device-auth'] : ['login']
+  const loginArgs = [
+    ...CODEX_FILE_AUTH_STORE_ARGS,
+    ...(deviceAuth ? ['login', '--device-auth'] : ['login'])
+  ]
   // Windows login needs a console to read paste-code and device-auth prompts.
   const interactiveLogin =
     process.platform === 'win32'

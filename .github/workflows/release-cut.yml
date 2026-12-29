@@ -1285,6 +1285,7 @@ jobs:
       runner: ubuntu-latest
     secrets:
       ORCA_POSTHOG_WRITE_KEY: ${{ secrets.ORCA_POSTHOG_WRITE_KEY }}
+      ORCA_MOBILE_PAGE_SIGNING_KEYS: ${{ secrets.ORCA_MOBILE_PAGE_SIGNING_KEYS }}
 
   build:
     needs:

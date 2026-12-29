@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process'
 import { ipcMain, shell, systemPreferences } from 'electron'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
-import { isDesktopCoreOwnerBackend } from '../../../shared/backend/desktop-core-owner-switch'
+import { isDesktopCoreOwnerBackend } from '#shared/backend/desktop-core-owner-switch'
 import { getMacosFullDiskAccessStatus } from '../../macos-permissions/macos-full-disk-access-status'
 import { getRunningTerminalHostsFullDiskAccessStatus } from '../../daemon/permissions/daemon-full-disk-access-status'
 import { testLocalNetworkConnection } from './local-network-connection-test'
@@ -10,7 +10,7 @@ import type {
   DeveloperPermissionRequestResult,
   DeveloperPermissionState,
   DeveloperPermissionStatus
-} from '../../../shared/app-lifecycle/permissions/developer-permissions-types'
+} from '#shared/app-lifecycle/permissions/developer-permissions-types'
 
 const PRIVACY_PANE_URLS: Partial<Record<DeveloperPermissionId, string>> = {
   camera: 'x-apple.systempreferences:com.apple.preference.security?Privacy_Camera',

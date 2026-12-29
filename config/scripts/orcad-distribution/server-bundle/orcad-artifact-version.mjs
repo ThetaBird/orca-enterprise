@@ -3,7 +3,8 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   ORCAD_VERSION,
-  orcadArtifactFilenames
+  orcadArtifactFilenames,
+  orcadIdentityFilenames
 } from '../../../../src/shared/remote-runtime/orcad-distribution/orcad-artifacts.ts'
 import { orcadStandaloneArtifactFilenames } from '../../../../src/shared/remote-runtime/orcad-distribution/orcad-standalone-artifacts.ts'
 
@@ -16,6 +17,7 @@ export function computeOrcadFullVersion(
   const filenames = standalone
     ? orcadStandaloneArtifactFilenames(target, null)
     : orcadArtifactFilenames(target)
+  const identity = new Set(orcadIdentityFilenames(filenames))
   for (const filename of filenames) {
     const artifactPath = join(artifactDir, filename)
     if (!existsSync(artifactPath)) {
@@ -27,7 +29,9 @@ export function computeOrcadFullVersion(
           `but never emitted it. Add the build step, or drop it from ${manifestFile}.`
       )
     }
-    hash.update(readFileSync(artifactPath))
+    if (identity.has(filename)) {
+      hash.update(readFileSync(artifactPath))
+    }
   }
   if (agentBrowserFilename && existsSync(join(artifactDir, agentBrowserFilename))) {
     hash.update(readFileSync(join(artifactDir, agentBrowserFilename)))

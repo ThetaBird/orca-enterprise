@@ -4,7 +4,6 @@ import { getOptionalStringFlag } from '../arguments/flags'
 import { printResult } from '../output/command-result-output'
 import { RuntimeClientError } from '../runtime/connection/types'
 import type { RuntimeClient } from '../runtime/client'
-import type { RuntimeStatus } from '../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import { PAIRING_OFFER_CREATOR_RUNTIME_CAPABILITY } from '../../shared/remote-runtime/pairing/pairing-offer-creator-capability'
 import {
   PAIRING_CREATE_OFFER_METHOD,
@@ -14,8 +13,7 @@ import {
 import {
   PAIRING_LIST_DEVICES_METHOD,
   PAIRING_REVOKE_DEVICE_METHOD,
-  type PairingListDevicesResult,
-  type PairingRevokeDeviceResult
+  type PairingListDevicesResult
 } from '../../shared/remote-runtime/pairing/pairing-device-admin-contract'
 import { escapeTerminalControlCharacters } from '../../shared/terminal/output/terminal-control-character-escape'
 
@@ -27,7 +25,7 @@ async function callerTerminal(
   if (!handle) {
     return {}
   }
-  const status = await client.call<RuntimeStatus>('status.get')
+  const status = await client.call('status.get')
   return status.result.capabilities?.includes(PAIRING_OFFER_CREATOR_RUNTIME_CAPABILITY)
     ? { callerTerminalHandle: handle }
     : {}
@@ -109,10 +107,7 @@ export const PAIR_HANDLERS: Record<string, CommandHandler> = {
       rotate: flags.get('rotate') === true,
       ...(await callerTerminal(client))
     }
-    const response = await client.call<PairingCreateOfferResult>(
-      PAIRING_CREATE_OFFER_METHOD,
-      params
-    )
+    const response = await client.call(PAIRING_CREATE_OFFER_METHOD, params)
     printResult(response, json, formatPairingOffer)
     if (!response.result.available) {
       process.exitCode = 1
@@ -125,11 +120,11 @@ export const PAIR_HANDLERS: Record<string, CommandHandler> = {
     if (client.isRemote) {
       throw new RuntimeClientError(
         'invalid_argument',
-        'Run `orca pair mobile [target-host]` against your local Orca desktop (without --environment or --host) so the QR opens on screen.'
+        'Run `orca pair mobile [target-host]` against your local Orca desktop (with --environment local) so the QR opens on screen.'
       )
     }
     const targetHost = getOptionalStringFlag(flags, 'target-host')?.trim() || undefined
-    const response = await client.call<{ opened: boolean; host: string }>(
+    const response = await client.call(
       'desktop.openMobilePairing',
       targetHost ? { environmentId: targetHost } : {}
     )
@@ -144,7 +139,7 @@ export const PAIR_HANDLERS: Record<string, CommandHandler> = {
   },
   'pair devices': async ({ client, json }) => {
     requirePairingOwner(client)
-    const response = await client.call<PairingListDevicesResult>(PAIRING_LIST_DEVICES_METHOD)
+    const response = await client.call(PAIRING_LIST_DEVICES_METHOD)
     printResult(response, json, formatPairingDevices)
   },
   'pair revoke': async ({ client, flags, json }) => {
@@ -153,7 +148,7 @@ export const PAIR_HANDLERS: Record<string, CommandHandler> = {
       throw new RuntimeClientError('invalid_argument', 'Usage: orca pair revoke <id>')
     }
     requirePairingOwner(client)
-    const response = await client.call<PairingRevokeDeviceResult>(PAIRING_REVOKE_DEVICE_METHOD, {
+    const response = await client.call(PAIRING_REVOKE_DEVICE_METHOD, {
       deviceId
     })
     if (response.result.status === 'not_found') {

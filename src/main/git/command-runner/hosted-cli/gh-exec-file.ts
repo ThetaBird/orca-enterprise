@@ -14,6 +14,7 @@ import {
 import { extractExecError, parseRetryAfterMs } from '../process-capture/exec-error'
 import { resolveCommandAsync, type ResolvedCommand } from '../host-routing/wsl-command-resolution'
 import { resolveDefaultWslCliFallback } from './default-wsl-cli-fallback'
+import { noteDefaultWslCliUsed } from './default-wsl-cli-use'
 import {
   canFallBackToHostGitHubCli,
   isHostCommandMissing,
@@ -235,6 +236,9 @@ export async function ghExecFileWithScopeAsync(
       )
       if (lifetime) {
         await lifetime.waitPending(options.signal)
+      }
+      if (attemptedDefaultWslFallback && resolved.wsl) {
+        noteDefaultWslCliUsed('gh')
       }
       GhExecutableAbsenceBatch.recordSuccess(resolved, boundEnv ?? options.env ?? process.env)
       return {

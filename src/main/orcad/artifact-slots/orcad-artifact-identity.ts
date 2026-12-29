@@ -6,7 +6,8 @@ import { z } from 'zod'
 import {
   ORCAD_SERVER_TARGET_FILENAME,
   ORCAD_VERSION,
-  orcadArtifactFilenames
+  orcadArtifactFilenames,
+  orcadIdentityFilenames
 } from '../../../shared/remote-runtime/orcad-distribution/orcad-artifacts'
 import { orcadStandaloneArtifactFilenames } from '../../../shared/remote-runtime/orcad-distribution/orcad-standalone-artifacts'
 import {
@@ -85,5 +86,5 @@ export async function listOrcadArtifactFilenames(directory: string): Promise<str
   if (await pathExists(browser)) {
     filenames.push(browser)
   }
-  return filenames
+  return orcadIdentityFilenames(filenames)
 }

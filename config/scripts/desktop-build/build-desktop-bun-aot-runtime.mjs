@@ -6,6 +6,7 @@ import { assertEnterpriseNodePackaging } from '../../enterprise-runtime-policy.c
 // - `session-scanner-service-entry`
 // - `computer-sidecar`
 // `--core` builds a separate dev-only binary that also holds the desktop core and its workers.
+import '../test-runtime/environment/remove-live-orca-env.mjs'
 import { spawn, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
@@ -22,7 +23,6 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import process from 'node:process'
 import { DatabaseSync } from 'node:sqlite'
 import { gzipSync } from 'node:zlib'
 import { verifyNativeBinaryFormat } from '../native-build/native-binary-format.mjs'
