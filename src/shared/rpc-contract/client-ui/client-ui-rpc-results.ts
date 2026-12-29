@@ -5,7 +5,6 @@ import type { PairedUiState } from '../../remote-runtime/pairing/pairing-local-u
 import type { MayLack } from '../older-host-reply'
 
 type NewerUiField =
-  | 'activeView'
   | 'projectOrderBy'
   | 'rightSidebarExplorerView'
   | 'rightSidebarOpen'
@@ -13,8 +12,13 @@ type NewerUiField =
 
 /** `hideWorkspacesFromOtherDevices` goes only to the host's own phone. */
 export type HostUiReply = {
-  ui: MayLack<Omit<PairedUiState, 'releaseChannelOverride' | 'featureTipsSeenIds'>, NewerUiField> &
+  ui: MayLack<
+    Omit<PairedUiState, 'activeView' | 'releaseChannelOverride' | 'featureTipsSeenIds'>,
+    NewerUiField
+  > &
     Pick<PersistedUIState, 'hideWorkspacesFromOtherDevices'> & {
+      // Older profiles can report Mobile even though it is not a navigable view.
+      activeView?: PairedUiState['activeView'] | 'mobile'
       /** Older hosts still name a channel or tip that is gone. */
       releaseChannelOverride?: string | null
       featureTipsSeenIds?: string[]

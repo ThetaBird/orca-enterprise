@@ -1,3 +1,4 @@
+import { isTopLevelView } from '#shared/ui-chrome/top-level-view'
 import type { HostUiReply } from '#shared/rpc-contract/client-ui/client-ui-rpc-results'
 import {
   DEFAULT_AGENTS_READ_FILTER,
@@ -107,7 +108,10 @@ export function mergeHostWebUIState(
     usageMachine: local.usageMachine
   } satisfies Record<PairingLocalUiField, unknown> & Partial<PersistedUIState>
   return {
-    ...mergeWebUIState(local, incoming),
+    ...mergeWebUIState(local, {
+      ...incoming,
+      activeView: isTopLevelView(incoming.activeView) ? incoming.activeView : local.activeView
+    }),
     ...pinned,
     // Old hosts omit these fields; cached false values must not misclassify them or make strict ui.set reject writes.
     statusBarCompactChangeNoticeDismissed: incoming.statusBarCompactChangeNoticeDismissed !== false,

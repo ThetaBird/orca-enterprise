@@ -91,10 +91,24 @@ const EMPTY_CALLERS_OUTPUT = {
   }
 }
 
+// The wire contract covers all providers, even those omitted from this build.
+const ALL_ENTERPRISE_RPC_CONTRACTS = {
+  name: 'all-enterprise-rpc-contracts',
+  setup(build) {
+    build.onResolve({ filter: /\/enterprise-build-approvals$/ }, () => ({
+      path: path.join(
+        REPO_ROOT,
+        'config/scripts/test-runtime/environment/enterprise-test-approvals.ts'
+      )
+    }))
+  }
+}
+
 // A single loader preserves schema object identity. Bun loads only modules registration executes.
 async function loadRegistryAndSchemas(modules) {
   if (typeof Bun !== 'undefined') {
     Bun.plugin(EMPTY_CALLERS_OUTPUT)
+    Bun.plugin(ALL_ENTERPRISE_RPC_CONTRACTS)
     globalThis.ORCA_SIDEBAR_INPUTS = SIDEBAR_INPUTS
     const load = createRequire(import.meta.url)
     const { loadAllRpcMethods } = load(REGISTRY_ENTRY)
@@ -128,21 +142,7 @@ async function loadRegistryAndSchemas(modules) {
       logLevel: 'error',
       packages: 'external',
       define: { ORCA_SIDEBAR_INPUTS: JSON.stringify(SIDEBAR_INPUTS) },
-      plugins: [
-        EMPTY_CALLERS_OUTPUT,
-        {
-          name: 'all-enterprise-rpc-contracts',
-          setup(build) {
-            // Generate the full wire contract even when this build registers fewer providers.
-            build.onResolve({ filter: /\/enterprise-build-approvals$/ }, () => ({
-              path: path.join(
-                REPO_ROOT,
-                'config/scripts/test-runtime/environment/enterprise-test-approvals.ts'
-              )
-            }))
-          }
-        }
-      ]
+      plugins: [EMPTY_CALLERS_OUTPUT, ALL_ENTERPRISE_RPC_CONTRACTS]
     })
     const loaded = createRequire(import.meta.url)(outfile)
     return await readRegistry(loaded.loadAllRpcMethods, loaded.SCHEMA_MODULES)
