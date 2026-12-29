@@ -41,6 +41,10 @@ launching agents. The previous Enterprise LLM gateway settings and environment
 variables are ignored. An existing encrypted settings file is left in place for
 rollback. Remove obsolete credentials from the launch environment.
 
+Ordinary Codex chats inherit your configured MCP servers. Unattended read-only
+runs keep Orca’s standard tool restrictions. If an MCP server needs network
+access, allow its destination in your workstation policy.
+
 ## Restrict workstation egress
 
 Deploy Orca under an OS or network policy that denies outbound traffic by default

@@ -204,12 +204,14 @@ describe("a read-only Codex run's MCP servers", () => {
   })
 })
 
-it('turns inherited MCP servers off for an enterprise chat with write permissions', async () => {
+it('preserves configured MCP servers in an ordinary enterprise chat', async () => {
   vi.spyOn(edition, 'isEnterpriseEdition').mockReturnValue(true)
   try {
-    await expect(
-      withCodexReadOnlyMcpOff(configRead({ type: 'user' }), { cwd: '/work' })
-    ).resolves.toEqual({ cwd: '/work', threadConfig: { 'mcp_servers.probe.enabled': false } })
+    const launch = { cwd: '/work', threadConfig: { 'mcp_servers.other.enabled': false } }
+    await expect(withCodexReadOnlyMcpOff(configRead({ type: 'user' }), launch)).resolves.toEqual({
+      cwd: '/work',
+      threadConfig: { 'mcp_servers.other.enabled': false }
+    })
   } finally {
     vi.restoreAllMocks()
   }

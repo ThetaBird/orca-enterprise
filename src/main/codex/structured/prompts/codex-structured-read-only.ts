@@ -1,4 +1,3 @@
-import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 // A read-only Codex session (a bot's look-around or tidy-up): no MCP servers, plugins or web search, and every
 // approval answered by the host from Orca's allow-list instead of asking a person nobody is watching.
 import {
@@ -92,7 +91,7 @@ export async function withCodexReadOnlyMcpOff<
   launch: T,
   timeoutMs?: number
 ): Promise<T> {
-  if (!launch.readOnly && !isEnterpriseEdition()) {
+  if (!launch.readOnly) {
     return launch
   }
   const off = await codexReadOnlyMcpOff(connection, launch.cwd, timeoutMs)
