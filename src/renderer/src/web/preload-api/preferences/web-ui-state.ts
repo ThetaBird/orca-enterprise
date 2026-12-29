@@ -1,3 +1,5 @@
+import { isTopLevelView } from '#shared/ui-chrome/top-level-view'
+import type { HostUiReply } from '#shared/rpc-contract/client-ui/client-ui-rpc-results'
 import {
   DEFAULT_AGENTS_READ_FILTER,
   normalizeThreadReadFilter
@@ -17,10 +19,7 @@ import {
   type FeatureInteractionState
 } from '../../../../../shared/feature-education/interactions/feature-interactions'
 import type { FeatureInteractionId } from '../../../../../shared/feature-education/interactions/feature-interaction-catalog'
-import type {
-  PairedUiState,
-  PairingLocalUiField
-} from '../../../../../shared/remote-runtime/pairing/pairing-local-ui-fields'
+import type { PairingLocalUiField } from '../../../../../shared/remote-runtime/pairing/pairing-local-ui-fields'
 import type { PersistedUIState } from '../../../../../shared/orca-profiles/persisted-ui-state-types'
 import { normalizeStatusBarUsageMode } from '../../../../../shared/status-bar/status-bar-usage-mode'
 import { normalizeStatusBarUsageFormat } from '../../../../../shared/status-bar/status-bar-usage-format'
@@ -67,9 +66,10 @@ export function mergeWebUIState(
   }
 }
 
+/** An older host's channel or tip may be gone here; it is still merged, and checked when the store reads it. */
 export function mergeHostWebUIState(
   local: PersistedUIState,
-  incoming: PairedUiState
+  incoming: Omit<HostUiReply['ui'], 'releaseChannelOverride' | 'featureTipsSeenIds'>
 ): PersistedUIState {
   // All PersistedUIState members are optional; satisfies Record catches newly omitted keys that Pick would accept.
   const pinned = {
@@ -108,7 +108,10 @@ export function mergeHostWebUIState(
     usageMachine: local.usageMachine
   } satisfies Record<PairingLocalUiField, unknown> & Partial<PersistedUIState>
   return {
-    ...mergeWebUIState(local, incoming),
+    ...mergeWebUIState(local, {
+      ...incoming,
+      activeView: isTopLevelView(incoming.activeView) ? incoming.activeView : local.activeView
+    }),
     ...pinned,
     // Old hosts omit these fields; cached false values must not misclassify them or make strict ui.set reject writes.
     statusBarCompactChangeNoticeDismissed: incoming.statusBarCompactChangeNoticeDismissed !== false,
@@ -156,7 +159,7 @@ export function mergeContextualTourSeenIds(
 
 export function mergeOsc52ClipboardNoticePending(
   current: PersistedUIState,
-  incoming: PairedUiState
+  incoming: HostUiReply['ui']
 ): boolean {
   return (
     current.osc52ClipboardDefaultOnNoticePending === true ||

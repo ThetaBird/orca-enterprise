@@ -13,6 +13,7 @@ export const enterpriseBuildApprovals = {
     'grok',
     'minimax',
     'mistral-vibe',
+    'muse',
     'opencode',
     'zcode'
   ],

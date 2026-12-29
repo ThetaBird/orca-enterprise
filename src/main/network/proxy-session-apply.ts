@@ -4,7 +4,7 @@ import {
   getProxyUrlFromEnvironment,
   normalizeProxyUrl,
   type NetworkProxySettings
-} from '../../shared/network/network-proxy'
+} from '#shared/network/network-proxy'
 import {
   clearElectronProxyCredentialsForSession,
   haveSameElectronProxyCredentials,

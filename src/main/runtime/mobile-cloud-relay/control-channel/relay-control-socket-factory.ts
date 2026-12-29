@@ -1,7 +1,7 @@
 import { assertEnterpriseRuntimeUrl } from '#shared/enterprise/enterprise-local-host'
 import type { Agent } from 'node:http'
 import type WebSocket from 'ws'
-import { createEnvProxiedWebSocket } from '../../../../shared/network/websocket/env-proxy-websocket-agent'
+import { createEnvProxiedWebSocket } from '#shared/network/websocket/env-proxy-websocket-agent'
 import { RELAY_HOST_CAPABILITY_HEADERS } from './relay-control-protocol'
 
 /** Without an agent the socket honors the proxy environment. */

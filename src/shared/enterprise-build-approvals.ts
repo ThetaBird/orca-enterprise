@@ -12,6 +12,7 @@ type ProviderAccount =
   | 'grok'
   | 'minimax'
   | 'mistral-vibe'
+  | 'muse'
   | 'opencode'
   | 'zcode'
 
