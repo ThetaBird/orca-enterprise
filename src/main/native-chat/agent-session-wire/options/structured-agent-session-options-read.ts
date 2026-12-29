@@ -1,4 +1,3 @@
-import { enterpriseAgentModelCatalog } from '../../agent-model-catalog/enterprise-agent-model-catalog'
 import { supportsSessionAccountUsage } from '../../../../shared/agent-session/lifecycle/accounts/agent-session-account-usage'
 import { AGENT_MODEL_CATALOG_PICKER_WAIT_MS } from '../../agent-model-catalog/agent-model-catalog-listing-waiters'
 import {
@@ -156,7 +155,6 @@ export async function readStructuredAgentSessionOptions(
       current.serviceTier = projected.options.serviceTier
     }
   }
-  const enterprise = enterpriseAgentModelCatalog(agent)
   return {
     ...options,
     ...recovery,
@@ -174,13 +172,6 @@ export async function readStructuredAgentSessionOptions(
             ...row,
             efforts: []
           }))
-        }
-      : {}),
-    ...(enterprise.origin !== 'unknown'
-      ? {
-          models: enterprise.models,
-          modelsKnown: undefined,
-          listedModelIds: enterprise.models.map(({ id }) => id)
         }
       : {}),
     current: {

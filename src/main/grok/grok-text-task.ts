@@ -1,3 +1,4 @@
+import { assertEnterpriseFrameworkApproved } from '#shared/enterprise/enterprise-allowlist'
 import type { InitializeResponse } from '../acp/generated/acp-protocol.generated'
 import {
   resolveProviderChildEnv,
@@ -34,6 +35,7 @@ export async function runGrokTextTask(input: {
   signal: AbortSignal
   timeoutMs: number
 }): Promise<string> {
+  assertEnterpriseFrameworkApproved('grok')
   input.signal.throwIfAborted()
   const args = [
     ...input.launch.prefixArgs,

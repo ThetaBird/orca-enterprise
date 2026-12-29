@@ -1,4 +1,3 @@
-import * as enterpriseClaude from './structured/launch/enterprise-claude-provider'
 import { withOrcaClaudeChatEntrypoint } from '../../shared/agent-launch/startup/claude-chat-entrypoint'
 import { loadClaudeAgentSdk } from './claude-agent-sdk-loader'
 import { claudeStartupAnswerObservation } from './child-process/claude-startup-answer-observation'
@@ -115,7 +114,7 @@ export async function openClaudeStreamJsonConnection(
   const session = (queryImpl ?? query)({
     prompt: inbox.messages,
     options: {
-      ...enterpriseClaude.enterpriseClaudeOptions(launch.options),
+      ...launch.options,
       cwd: launch.cwd,
       env: withOrcaClaudeChatEntrypoint(env, process.platform),
       pathToClaudeCodeExecutable: launch.pathToClaudeCodeExecutable,

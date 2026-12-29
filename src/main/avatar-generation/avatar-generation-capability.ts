@@ -1,3 +1,4 @@
+import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 // Which installed agent can make an avatar right now: Codex, Grok, then Antigravity.
 import { access } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -112,6 +113,9 @@ const AGENT_PROBES: Record<
 export async function probeAvatarGenerationCapability(
   envFor: AvatarAgentEnv
 ): Promise<AvatarGenerationCapability> {
+  if (isEnterpriseEdition()) {
+    return { agents: [] }
+  }
   // One pass, so Codex's second call reuses its first lookup.
   const probes = await withCliCommandLookupPass(() =>
     Promise.all(

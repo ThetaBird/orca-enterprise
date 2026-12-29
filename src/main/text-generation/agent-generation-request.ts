@@ -1,3 +1,4 @@
+import { isEnterpriseFrameworkApproved } from '#shared/enterprise/enterprise-allowlist'
 import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import {
   generationArgumentText,
@@ -59,8 +60,14 @@ export async function runGenerationRequest(input: {
   spawnAgent: SpawnSourceControlAgent
   shouldExecute?: () => boolean
 }): Promise<InternalTextGenerationResult> {
-  if (isEnterpriseEdition()) {
-    return { success: false, error: 'Use enterprise chat for AI generation.' }
+  if (isEnterpriseEdition() && input.target.kind === 'remote') {
+    return { success: false, error: 'Remote generation is disabled in Orca Enterprise.' }
+  }
+  if (isEnterpriseEdition() && !isEnterpriseFrameworkApproved(input.params.agentId)) {
+    return {
+      success: false,
+      error: 'This agent framework is not approved for this enterprise build.'
+    }
   }
   const params = {
     ...input.params,

@@ -1,4 +1,3 @@
-import { enterpriseClaudeModel } from '../structured/launch/enterprise-claude-provider'
 import type {
   McpServerStatus,
   PermissionMode,
@@ -288,11 +287,7 @@ export function createClaudeControlSurface(query: ClaudeControlQuery): ClaudeCon
         options?.timeoutMs
       ).then((cancelled) => cancelled === true),
     setModel: (model, options) =>
-      run(
-        'set_model',
-        (query) => query.setModel(enterpriseClaudeModel(model)),
-        options?.timeoutMs
-      ).then(() => {}),
+      run('set_model', (query) => query.setModel(model), options?.timeoutMs).then(() => {}),
     setPermissionMode: (mode, options) =>
       run('set_permission_mode', (query) => query.setPermissionMode(mode), options?.timeoutMs).then(
         () => {}

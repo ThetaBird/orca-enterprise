@@ -89,7 +89,6 @@ function expandAgentSearchText(value: string): string[] {
 }
 
 type AgentsPaneSearchOptions = {
-  includeEnterpriseGateway?: boolean
   includeAgentAwake?: boolean
   includeDeleteAgentHistory?: boolean
   /** Chat UI's per-agent Chat | CLI choice, shown in the Installed list. */
@@ -115,20 +114,6 @@ const CODEX_TERMINAL_SERVER_ISOLATION_SEARCH_ENTRY_ID = 'codex-terminal-server-i
 const AGENT_CACHE_TIMER_DURATION_SEARCH_ENTRY_ID = 'agent-cache-timer-duration'
 
 const getAllAgentsPaneSearchEntries = createLocalizedCatalog(() => [
-  {
-    id: 'enterprise-gateway',
-    targetSectionId: 'enterprise-gateway',
-    title: translate('settings.enterpriseGateway.title', 'Enterprise LLM gateway'),
-    description: translate(
-      'settings.enterpriseGateway.description',
-      'Configure the endpoint and models for this local Orca profile. Save, then quit and reopen Orca to apply changes.'
-    ),
-    keywords: searchKeywords([
-      ['settings.enterpriseGateway.search.endpoint', 'endpoint'],
-      ['settings.enterpriseGateway.search.token', 'token'],
-      ['settings.enterpriseGateway.search.models', 'models']
-    ])
-  },
   {
     title: translate('auto.components.settings.agents.search.bb9ad95777', 'Agents'),
     description: translate(
@@ -259,7 +244,6 @@ const getAllAgentsPaneSearchEntries = createLocalizedCatalog(() => [
 ])
 
 export function getAgentsPaneSearchEntries({
-  includeEnterpriseGateway = true,
   includeAgentAwake = true,
   includeDeleteAgentHistory = true,
   includeAgentChatChoice = false,
@@ -269,7 +253,6 @@ export function getAgentsPaneSearchEntries({
   includeAgentCacheTimerDuration = false
 }: AgentsPaneSearchOptions = {}) {
   const hiddenRules: readonly (readonly [boolean, string])[] = [
-    [!includeEnterpriseGateway, 'enterprise-gateway'],
     [!isEnterpriseFrameworkApproved('claude'), 'claude-subagent-navigation'],
     [!isEnterpriseFrameworkApproved('codex'), 'codex-history-sharing'],
     [!isEnterpriseFrameworkApproved('codex'), CODEX_TERMINAL_SERVER_ISOLATION_SEARCH_ENTRY_ID],

@@ -1,4 +1,3 @@
-import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import type { GenerationArgument } from '../../../shared/source-control/ai/generation/generation-argument'
 import { wslDistroForCommand } from '../../../shared/file-access/wsl-paths'
 import { mergeCommandEnvironment } from '../../../shared/shell/launch/command-environment'
@@ -35,12 +34,6 @@ export function runLocalPlanForAgent(input: {
   /** How long the agent may run; the source-control default when absent. */
   timeoutMs?: number
 }): Promise<InternalTextGenerationResult> {
-  if (isEnterpriseEdition()) {
-    return Promise.resolve({
-      success: false,
-      error: 'Use Codex chat for AI generation in Orca Enterprise.'
-    })
-  }
   const needsPolicy = ['codex', 'kimi', 'dsh', 'antigravity', 'amp', 'muse'].includes(input.agentId)
   const wslDistro =
     input.plan.promptFile || input.plan.taskFiles?.length || needsPolicy

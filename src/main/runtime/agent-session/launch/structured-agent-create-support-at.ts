@@ -1,4 +1,4 @@
-import { enterpriseAgentAvailable } from '../../../network/enterprise/enterprise-llm-configuration'
+import { isEnterpriseFrameworkApproved } from '#shared/enterprise/enterprise-allowlist'
 import type { AgentSessionExecutionLocation } from '../../../../shared/agent-session/lifecycle/agent-session-record'
 import type { StructuredAgentId } from '../../../../shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle'
 import type { StructuredAgentCreateSupportReply } from '../../../../shared/agent-session/lifecycle/operations/structured-agent-create-support-reply'
@@ -24,7 +24,7 @@ export async function structuredAgentCreateSupportAt(
     chatToolIdentityGap?: string
   }
 > {
-  if (!enterpriseAgentAvailable(input.agent)) {
+  if (!isEnterpriseFrameworkApproved(input.agent)) {
     return { supported: false, reason: 'agent' }
   }
   const { resolveHostStructuredAgentCreateSupport: resolveSupport } =

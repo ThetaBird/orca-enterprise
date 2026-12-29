@@ -41,7 +41,7 @@ describe('runGenerationRequest on a pre-dontAsk Claude CLI under an enterprise M
   })
 })
 
-it('refuses internal generation before executing local or remote provider commands in enterprise', async () => {
+it('blocks unapproved local agents and remote generation before spawning in enterprise', async () => {
   vi.spyOn(edition, 'isEnterpriseEdition').mockReturnValue(true)
   const targets: CommitMessageGenerationTarget[] = [
     { kind: 'local', cwd: '/repo' },
@@ -61,7 +61,7 @@ it('refuses internal generation before executing local or remote provider comman
     for (const target of targets) {
       await expect(
         runGenerationRequest({
-          params: { agentId: 'claude', model: 'haiku' },
+          params: { agentId: target.kind === 'local' ? 'custom' : 'claude', model: 'haiku' },
           prompt: 'Clean this up.',
           target,
           operation: 'dictation-cleanup',
@@ -69,7 +69,13 @@ it('refuses internal generation before executing local or remote provider comman
             throw new Error('A provider process must not start')
           }
         })
-      ).resolves.toEqual({ success: false, error: 'Use enterprise chat for AI generation.' })
+      ).resolves.toEqual({
+        success: false,
+        error:
+          target.kind === 'local'
+            ? 'This agent framework is not approved for this enterprise build.'
+            : 'Remote generation is disabled in Orca Enterprise.'
+      })
     }
   } finally {
     vi.restoreAllMocks()
