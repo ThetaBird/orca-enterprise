@@ -13,7 +13,7 @@ const ALLOWED_PRIVILEGED_MAILTO_URLS = new Set(['mailto:help@stably.ai'])
 
 export function normalizePrivilegedExternalUrl(rawUrl: string): string | null {
   const trimmed = rawUrl.trim()
-  if (ALLOWED_PRIVILEGED_MAILTO_URLS.has(trimmed.toLowerCase())) {
+  if (!isEnterpriseEdition() && ALLOWED_PRIVILEGED_MAILTO_URLS.has(trimmed.toLowerCase())) {
     return trimmed
   }
   return normalizeExternalBrowserUrl(rawUrl)
@@ -28,7 +28,7 @@ export function installPrivilegedWindowNavigationPolicy(contents: WebContents): 
     }
     const { url } = details
     const externalUrl = normalizePrivilegedExternalUrl(url)
-    if (!isEnterpriseEdition() && externalUrl) {
+    if (externalUrl) {
       void shell.openExternal(externalUrl)
     }
     return { action: 'deny' }
@@ -47,7 +47,7 @@ export function installPrivilegedWindowNavigationPolicy(contents: WebContents): 
       return
     }
     const externalUrl = normalizePrivilegedExternalUrl(url)
-    if (!isEnterpriseEdition() && externalUrl) {
+    if (externalUrl) {
       void shell.openExternal(externalUrl)
     }
     event.preventDefault()

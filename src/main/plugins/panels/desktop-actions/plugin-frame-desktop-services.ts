@@ -1,4 +1,3 @@
-import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { openEnterpriseExternalUrl } from '../../../network/enterprise/enterprise-electron-egress'
 import { app, BrowserWindow, dialog, webContents } from 'electron'
 import { writeFile } from 'node:fs/promises'
@@ -184,7 +183,6 @@ export function installPluginDesktopFrameServices(
       const { click } = scope
       const parsed = new URL(url)
       if (
-        !isEnterpriseEdition() &&
         click !== undefined &&
         /^https?:$/.test(parsed.protocol) &&
         !window.isDestroyed() &&

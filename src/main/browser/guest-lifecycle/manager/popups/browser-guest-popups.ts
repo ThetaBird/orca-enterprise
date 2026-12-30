@@ -1,4 +1,3 @@
-import { isEnterpriseEdition } from '#shared/enterprise/enterprise-edition'
 import { normalizeExternalBrowserUrl } from '#shared/browser/navigation/browser-url'
 import {
   trackBrowserGuestInputGesture,
@@ -106,12 +105,7 @@ export class BrowserGuestPopups {
         openPopupInSystemBrowser(targetUrl, (origin) =>
           this.deps.guestEvents.reportPopup(guest.id, { origin, action: 'opened-external' })
         )
-      if (
-        !isEnterpriseEdition() &&
-        externalUrl &&
-        !shownToViewers &&
-        isSystemBrowserChordPopupRequest(request, observed)
-      ) {
+      if (externalUrl && !shownToViewers && isSystemBrowserChordPopupRequest(request, observed)) {
         openExternal(externalUrl)
         return { action: 'deny' }
       }
@@ -151,7 +145,6 @@ export class BrowserGuestPopups {
             )
         })
       } else if (
-        !isEnterpriseEdition() &&
         allowTab &&
         externalUrl &&
         !postBody &&

@@ -1,6 +1,6 @@
 import { openEnterpriseExternalUrl } from '../../network/enterprise/enterprise-electron-egress'
 import { translateMain } from '../../i18n/main-i18n'
-import { BrowserWindow, ipcMain } from 'electron'
+import { BrowserWindow, ipcMain, shell } from 'electron'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import { showSingleFlightOpenDialog } from '../dialogs/single-flight-open-dialog'
 import { readFile, stat } from 'node:fs/promises'
@@ -179,7 +179,7 @@ export function registerShellHandlers(
       return
     }
 
-    return openEnterpriseExternalUrl(parsed.toString())
+    return shell.openExternal(parsed.toString())
   })
 
   ipc.handle('shell:openMailto', (_event, rawUrl: string) => {
