@@ -2,7 +2,8 @@
 
 This fork keeps Orca's desktop, local CLI, editor, workspaces, and
 terminal workflows available. Orca's built-in browser and Node connections are
-restricted to loopback. Public sign-in, telemetry, diagnostics upload, app and agent
+restricted to loopback. HTTP and HTTPS links opened in the system browser use that browser’s network policy.
+Public sign-in, telemetry, diagnostics upload, app and agent
 updates, managed Git remote operations, SSH, cloud relay, and mobile pairing are
 disabled. Orca Mobile is unavailable in this edition, including for previously paired
 phones. The local Android and iOS emulator tools remain available. Local Git status, diffs, commits, and worktrees still work. Public
